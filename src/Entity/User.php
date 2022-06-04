@@ -4,6 +4,8 @@ namespace App\Entity;
 
 use ApiPlatform\Core\Annotation\ApiResource;
 use App\Repository\UserRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
@@ -70,6 +72,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      * @ORM\OneToOne(targetEntity=UserProfile::class, cascade={"persist", "remove"})
      */
     private $userProfile;
+
+    /**
+     * @ORM\ManyToMany(targetEntity=BlogArticle::class, mappedBy="author")
+     */
+    private $blogArticles;
+
+    public function __construct()
+    {
+        $this->blogArticles = new ArrayCollection();
+    }
 
 
     public function getId(): ?int
@@ -217,6 +229,33 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         }
 
         $this->userProfile = $userProfile;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, BlogArticle>
+     */
+    public function getBlogArticles(): Collection
+    {
+        return $this->blogArticles;
+    }
+
+    public function addBlogArticle(BlogArticle $blogArticle): self
+    {
+        if (!$this->blogArticles->contains($blogArticle)) {
+            $this->blogArticles[] = $blogArticle;
+            $blogArticle->addAuthor($this);
+        }
+
+        return $this;
+    }
+
+    public function removeBlogArticle(BlogArticle $blogArticle): self
+    {
+        if ($this->blogArticles->removeElement($blogArticle)) {
+            $blogArticle->removeAuthor($this);
+        }
 
         return $this;
     }
