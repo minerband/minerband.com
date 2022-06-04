@@ -5,7 +5,15 @@
         "@symfony/webpack-encore": "^2.0.0",
         "core-js": "^3.0.0",
         "regenerator-runtime": "^0.13.2",
-        "webpack-notifier": "^1.6.0"
+        "webpack-notifier": "^1.6.0",
+        "@vue/compiler-sfc": "^3.1.5",
+        "autoprefixer": "^10.3.1",
+        "glob-all": "^3.2.1",
+        "path": "^0.12.7",
+        "postcss-import": "^14.0.2",
+        "postcss-loader": "^5.3.0",
+        "purgecss-webpack-plugin": "^4.0.3",
+        "tailwindcss": "^3.0.24"
     },
     "license": "UNLICENSED",
     "private": true,
@@ -14,5 +22,24 @@
         "dev": "encore dev",
         "watch": "encore dev --watch",
         "build": "encore production --progress"
+    },
+    "dependencies": {
+        "@headlessui/vue": "^1.4.0",
+        "@heroicons/vue": "^1.0.3",
+        "copy-webpack-plugin": "^10.2.4",
+        "css-loader": "^6.2.0",
+        "portal-vue": "^3.0.0-beta.0",
+        "typewriter-effect": "^2.18.0",
+        "vue": "^3.1.5",
+        "vue-easy-slider": "^5.3.4",
+        "vue-image-zoomer": "^1.2.1",
+        "vue-inner-image-zoom": "^1.1.0",
+        "vue-loader": "^16.4.1",
+        "vue-router": "4",
+        "vue-typer": "^1.2.0",
+        "vue-zoomer": "^0.3.9",
+        "vue2-animate": "^2.1.4",
+        "webpack-dev-server": "4.0.0-beta.3",
+        "zoom-hover": "^1.1.0"
     }
 }
