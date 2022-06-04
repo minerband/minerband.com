@@ -1,7 +1,4 @@
 {
-    "api-platform/api-pack": {
-        "version": "v1.3.0"
-    },
     "api-platform/core": {
         "version": "2.6",
         "recipe": {
@@ -448,9 +445,6 @@
     "symfony/options-resolver": {
         "version": "v5.4.3"
     },
-    "symfony/orm-pack": {
-        "version": "v2.2.0"
-    },
     "symfony/password-hasher": {
         "version": "v5.4.8"
     },
@@ -550,9 +544,6 @@
     },
     "symfony/serializer": {
         "version": "v5.4.9"
-    },
-    "symfony/serializer-pack": {
-        "version": "v1.1.0"
     },
     "symfony/service-contracts": {
         "version": "v2.5.1"
@@ -662,6 +653,9 @@
     },
     "webmozart/assert": {
         "version": "1.11.0"
+    },
+    "webonyx/graphql-php": {
+        "version": "v14.11.6"
     },
     "willdurand/negotiation": {
         "version": "3.1.0"
