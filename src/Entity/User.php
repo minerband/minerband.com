@@ -55,7 +55,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public $confirmPassword;
 
     /**
-     * @ORM\OneToOne(targetEntity=UserProfile::class, cascade={"persist", "remove"})
+     * @ORM\OneToOne(targetEntity=UserProfile::class, mappedBy="user", cascade={"persist", "remove"})
      */
     private $userProfile;
 
