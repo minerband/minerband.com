@@ -5,8 +5,8 @@ namespace App\Entity;
 use ApiPlatform\Core\Annotation\ApiResource;
 use App\Repository\UserProfileRepository;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\HttpFoundation\File\File;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
 use Serializable;
 
@@ -45,7 +45,7 @@ class UserProfile
     private $avatarName;
 
     /**
-     * @var FILE|null
+     * @var File|null
      * @Assert\File(
      *     maxSize = "1024k",
      *     mimeTypes = {"image/jpeg", "image/png", "image/gif"}
@@ -129,7 +129,7 @@ class UserProfile
     /**
      * Get maxSize = "1024k",
      *
-     * @return  FILE|null
+     * @return  File|null
      */
     public function getAvatarFile(): ?File
     {
@@ -139,7 +139,7 @@ class UserProfile
     /**
      * Set maxSize = "1024k",
      *
-     * @param FILE|null $avatarFile maxSize = "1024k",
+     * @param File|null $avatarFile maxSize = "1024k",
      *
      * @return  self
      */
