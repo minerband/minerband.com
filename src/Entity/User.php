@@ -6,6 +6,7 @@ use App\Repository\UserRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * @ORM\Entity(repositoryClass=UserRepository::class)
@@ -26,6 +27,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private $username;
 
     /**
+     * @ORM\Column(type="string", length=255, unique=true)
+     */
+    private $email;
+
+    /**
      * @ORM\Column(type="json")
      */
     private $roles = [];
@@ -33,8 +39,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /**
      * @var string The hashed password
      * @ORM\Column(type="string")
+     * @Assert\Length(min=8,minMessage="Votre mot de passe doit faire {{ limit }} caracteres minimum")
      */
     private $password;
+
+    /**
+     * @Assert\IdenticalTo(propertyPath="password", message="Votre password n'est pas identique")
+     */
+    public $confirmPassword;
 
     /**
      * @ORM\Column(type="boolean")
@@ -48,8 +60,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     /**
      * @ORM\Column(type="boolean")
+     * Assert\IsTrue(label="Les conditions sont obligatoires"),
      */
     private $hasRgpd;
+
 
     public function getId(): ?int
     {
@@ -167,6 +181,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setHasRgpd(bool $hasRgpd): self
     {
         $this->hasRgpd = $hasRgpd;
+
+        return $this;
+    }
+
+    public function getEmail(): ?string
+    {
+        return $this->email;
+    }
+
+    public function setEmail(string $email): self
+    {
+        $this->email = $email;
 
         return $this;
     }
