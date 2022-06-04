@@ -12,7 +12,7 @@ use Serializable;
 
 /**
  * @ApiResource()
- * @ORM\Entity(repositoryClass="App\Repository\UserProfileRepository", repositoryClass=UserProfileRepository::class)
+ * @ORM\Entity(repositoryClass=UserProfileRepository::class)
  */
 class UserProfile implements Serializable
 {
