@@ -11,7 +11,7 @@ class MinerbandController extends AbstractController
 {
     /**
      * @Route("/", name="minerband")
-     * @Route("/{route}", name="minerband_pages", requirements={"route"="^((?!api)(?!register)(?!verify)(?!_profiler).)*$"})
+     * @Route("/{route}", name="minerband_pages", requirements={"route"="^((?!api)(?!register)(?!verify)(?!login)(?!logout).)*$"})
      */
     public function index(Request $request, string $route = ''): Response
     {
