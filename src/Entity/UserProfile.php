@@ -63,6 +63,15 @@ class UserProfile
      */
     private $updatedAt;
 
+    public function serialize() {
+        return serialize(array($this->id, $this->biography));
+    }
+
+    public function unserialize($data)
+    {
+        list($this->id, $this->biography) = unserialize($data);
+    }
+    
     public function getId(): ?int
     {
         return $this->id;
