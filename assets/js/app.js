@@ -1,0 +1,68 @@
+import '../bootstrap';
+
+import {createRouter, createWebHistory} from "vue-router";
+import homepage from "../vue/pages/homepage";
+import calculator from "../vue/pages/calculator";
+import error from "../vue/pages/error";
+import contact from "../vue/pages/contact";
+import download from "../vue/pages/download";
+import blog from "../vue/pages/blog";
+import login from "../vue/pages/login";
+import signup from "../vue/pages/signup";
+import article from "../vue/pages/article";
+import page from "../vue/pages/page";
+import brands from "../vue/pages/brands";
+import singleBrand from "../vue/pages/singleBrand";
+import singlePuce from "../vue/pages/singlePuce";
+import singleComponent from "../vue/pages/singleComponent";
+import constructors from "../vue/pages/constructors";
+import singleConstructor from "../vue/pages/singleConstructor";
+import puce from "../vue/pages/puce";
+import component from "../vue/pages/component";
+import singleBenchmark from "../vue/pages/singleBenchmark";
+import pool from "../vue/pages/pool";
+import singlePool from "../vue/pages/singlePool";
+import singleCoin from "../vue/pages/singleCoin";
+import coin from "../vue/pages/coin";
+import profile from "../vue/pages/profile";
+import compare from "../vue/pages/compare";
+
+const routes = [
+    {name: 'homePage', path: '/', component: homepage},
+    {name: 'calculatorPage', path: '/calculator', component: calculator},
+    {name: 'comparePage', path: '/compare', component: compare},
+    {name: 'comparePageVSwithout2', path: '/compare/:gpu1-vs-', component: compare},
+    {name: 'comparePageVS', path: '/compare/:gpu1-vs-:gpu2', component: compare},
+    {name: 'profilePage', path: '/profile/:username', component: profile},
+    {name: 'contactPage', path: '/contact', component: contact},
+    {name: 'brandsPage', path: '/brands', component: brands},
+    {name: 'singleBrand', path: '/brands/:slug', component: singleBrand},
+    {name: 'constructorPage', path: '/constructors', component: constructors},
+    {name: 'singleConstructor', path: '/constructors/:slug', component: singleConstructor},
+    {name: 'pucePage', path: '/puces', component: puce},
+    {name: 'singlePuce', path: '/puces/:slug', component: singlePuce},
+    {name: 'componentPage', path: '/components', component: component},
+    {name: 'singleComponent', path: '/components/:slug', component: singleComponent},
+    {path: '/benchmarks', redirect: {name: 'downloadPage'}},
+    {name: 'singleBenchmark', path: '/benchmarks/:id', component: singleBenchmark},
+    {name: 'poolPage', path: '/pools', component: pool},
+    {name: 'singlePool', path: '/pools/:slug', component: singlePool},
+    {name: 'coinPage', path: '/coins', component: coin},
+    {name: 'singleCoin', path: '/coins/:slug', component: singleCoin},
+    {name: 'algorithmPage', path: '/algorithms', component: pool},
+    {name: 'singleAlgorithm', path: '/algorithms/:slug', component: singleCoin},
+    {name: 'downloadPage', path: '/download', component: download},
+    {name: 'blogPage', path: '/blog', component: blog},
+    {name: 'singleArticle', path: '/blog/:slug', component: article},
+    {name: 'singlePage', path: '/page', component: page},
+    {name: 'loginPage', path: '/login', component: login},
+    {name: 'signupPage', path: '/signup', component: signup},
+    {path: '/:pathMatch(.*)*', component: error},
+]
+
+const router = createRouter({
+    history: createWebHistory(),
+    routes,
+})
+
+export default router
