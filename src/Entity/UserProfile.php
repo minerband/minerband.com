@@ -14,7 +14,7 @@ use Serializable;
  * @ApiResource()
  * @ORM\Entity(repositoryClass="App\Repository\UserProfileRepository", repositoryClass=UserProfileRepository::class)
  */
-class UserProfile
+class UserProfile implements Serializable
 {
     /**
      * @ORM\Id
@@ -64,7 +64,8 @@ class UserProfile
      */
     private $updatedAt;
 
-    public function serialize() {
+    public function serialize()
+    {
         return serialize(array($this->id, $this->biography));
     }
 
@@ -72,7 +73,7 @@ class UserProfile
     {
         list($this->id, $this->biography) = unserialize($data);
     }
-    
+
     public function getId(): ?int
     {
         return $this->id;
