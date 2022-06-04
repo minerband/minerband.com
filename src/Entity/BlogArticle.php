@@ -38,6 +38,7 @@ class BlogArticle
 
     /**
      * @ORM\ManyToMany(targetEntity=User::class, inversedBy="blogArticles")
+     * @ORM\JoinColumn(nullable=false)
      */
     private $author;
 
@@ -65,7 +66,6 @@ class BlogArticle
     public function __construct()
     {
         $this->category = new ArrayCollection();
-        $this->author = new ArrayCollection();
     }
 
     public function getId(): ?int
