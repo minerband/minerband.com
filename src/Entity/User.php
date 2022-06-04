@@ -25,29 +25,29 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      * @ORM\GeneratedValue
      * @ORM\Column(type="integer")
      */
-    private ?int $id;
+    private $id;
 
     /**
      * @ORM\Column(type="string", length=180, unique=true)
      */
-    private string $username;
+    private $username;
 
     /**
      * @ORM\Column(type="string", length=255, unique=true)
      */
-    private ?string $email;
+    private $email;
 
     /**
      * @ORM\Column(type="json")
      */
-    private array $roles = [];
+    private $roles = [];
 
     /**
      * @var string The hashed password
      * @ORM\Column(type="string")
      * @Assert\Length(min=8,minMessage="Votre mot de passe doit faire {{ limit }} caracteres minimum")
      */
-    private string $password;
+    private $password;
 
     /**
      * @Assert\IdenticalTo(propertyPath="password", message="Votre password n'est pas identique")
@@ -55,35 +55,24 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public $confirmPassword;
 
     /**
-     * @ORM\Column(type="string", length=255)
-     */
-    private ?string $validationCode;
-
-    /**
-     * @ORM\Column(type="boolean")
-     * Assert\IsTrue(label="Les conditions sont obligatoires"),
-     */
-    private $hasRgpd;
-
-    /**
      * @ORM\OneToOne(targetEntity=UserProfile::class, cascade={"persist", "remove"})
      */
-    private ?UserProfile $userProfile;
+    private $userProfile;
 
     /**
      * @ORM\ManyToMany(targetEntity=BlogArticle::class, mappedBy="author")
      */
-    private ArrayCollection $blogArticles;
+    private $blogArticles;
 
     /**
      * @ORM\OneToMany(targetEntity=BlogArticleComment::class, mappedBy="author")
      */
-    private ArrayCollection $blogArticleComments;
+    private $blogArticleComments;
 
     /**
      * @ORM\Column(type="boolean")
      */
-    private bool $isVerified = false;
+    private $isVerified = false;
 
     public function __construct()
     {
@@ -174,30 +163,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         // If you store any temporary, sensitive data on the user, clear it here
         // $this->plainPassword = null;
-    }
-
-    public function getValidationCode(): ?string
-    {
-        return $this->validationCode;
-    }
-
-    public function setValidationCode(string $validationCode): self
-    {
-        $this->validationCode = $validationCode;
-
-        return $this;
-    }
-
-    public function isHasRgpd(): ?bool
-    {
-        return $this->hasRgpd;
-    }
-
-    public function setHasRgpd(bool $hasRgpd): self
-    {
-        $this->hasRgpd = $hasRgpd;
-
-        return $this;
     }
 
     public function getEmail(): ?string
