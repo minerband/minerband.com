@@ -56,6 +56,12 @@ class BlogArticle
      */
     private $imageName;
 
+    /**
+     * @ORM\ManyToOne(targetEntity=BlogArticleStatus::class, inversedBy="articles")
+     * @ORM\JoinColumn(nullable=false)
+     */
+    private $blogArticleStatus;
+
     public function __construct()
     {
         $this->category = new ArrayCollection();
@@ -171,6 +177,18 @@ class BlogArticle
     public function setImageName(string $imageName): self
     {
         $this->imageName = $imageName;
+
+        return $this;
+    }
+
+    public function getBlogArticleStatus(): ?BlogArticleStatus
+    {
+        return $this->blogArticleStatus;
+    }
+
+    public function setBlogArticleStatus(?BlogArticleStatus $blogArticleStatus): self
+    {
+        $this->blogArticleStatus = $blogArticleStatus;
 
         return $this;
     }
