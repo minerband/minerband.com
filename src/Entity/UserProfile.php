@@ -11,7 +11,7 @@ use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 /**
  * @ApiResource()
- * @ORM\Entity(repositoryClass=UserProfileRepository::class)
+ * @ORM\Entity(repositoryClass="App\Repository\UserProfileRepository", repositoryClass=UserProfileRepository::class)
  */
 class UserProfile
 {
@@ -116,12 +116,24 @@ class UserProfile
         return $this;
     }
 
-    public function getAvatarFile(): ?string
+    /**
+     * Get maxSize = "1024k",
+     *
+     * @return  FILE|null
+     */
+    public function getAvatarFile(): ?File
     {
         return $this->avatarFile;
     }
 
-    public function setAvatarFile(?string $avatarFile): self
+    /**
+     * Set maxSize = "1024k",
+     *
+     * @param FILE|null $avatarFile maxSize = "1024k",
+     *
+     * @return  self
+     */
+    public function setAvatarFile(?File $avatarFile): UserProfile
     {
         $this->avatarFile = $avatarFile;
 
