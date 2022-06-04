@@ -78,9 +78,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     private $blogArticles;
 
+    /**
+     * @ORM\OneToMany(targetEntity=BlogArticleComment::class, mappedBy="author")
+     */
+    private $blogArticleComments;
+
     public function __construct()
     {
         $this->blogArticles = new ArrayCollection();
+        $this->blogArticleComments = new ArrayCollection();
     }
 
 
@@ -255,6 +261,36 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         if ($this->blogArticles->removeElement($blogArticle)) {
             $blogArticle->removeAuthor($this);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, BlogArticleComment>
+     */
+    public function getBlogArticleComments(): Collection
+    {
+        return $this->blogArticleComments;
+    }
+
+    public function addBlogArticleComment(BlogArticleComment $blogArticleComment): self
+    {
+        if (!$this->blogArticleComments->contains($blogArticleComment)) {
+            $this->blogArticleComments[] = $blogArticleComment;
+            $blogArticleComment->setAuthor($this);
+        }
+
+        return $this;
+    }
+
+    public function removeBlogArticleComment(BlogArticleComment $blogArticleComment): self
+    {
+        if ($this->blogArticleComments->removeElement($blogArticleComment)) {
+            // set the owning side to null (unless already changed)
+            if ($blogArticleComment->getAuthor() === $this) {
+                $blogArticleComment->setAuthor(null);
+            }
         }
 
         return $this;
