@@ -7,6 +7,7 @@ use App\Repository\UserRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -15,6 +16,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  * @ApiResource()
  * @ORM\Entity(repositoryClass=UserRepository::class)
  * @ORM\Table(name="`user`")
+ * @UniqueEntity(fields={"username"}, message="There is already an account with this username")
  */
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
@@ -23,29 +25,29 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      * @ORM\GeneratedValue
      * @ORM\Column(type="integer")
      */
-    private $id;
+    private ?int $id;
 
     /**
      * @ORM\Column(type="string", length=180, unique=true)
      */
-    private $username;
+    private string $username;
 
     /**
      * @ORM\Column(type="string", length=255, unique=true)
      */
-    private $email;
+    private ?string $email;
 
     /**
      * @ORM\Column(type="json")
      */
-    private $roles = [];
+    private array $roles = [];
 
     /**
      * @var string The hashed password
      * @ORM\Column(type="string")
      * @Assert\Length(min=8,minMessage="Votre mot de passe doit faire {{ limit }} caracteres minimum")
      */
-    private $password;
+    private string $password;
 
     /**
      * @Assert\IdenticalTo(propertyPath="password", message="Votre password n'est pas identique")
@@ -53,14 +55,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public $confirmPassword;
 
     /**
-     * @ORM\Column(type="boolean")
-     */
-    private $isValidate;
-
-    /**
      * @ORM\Column(type="string", length=255)
      */
-    private $validationCode;
+    private ?string $validationCode;
 
     /**
      * @ORM\Column(type="boolean")
@@ -71,17 +68,22 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /**
      * @ORM\OneToOne(targetEntity=UserProfile::class, cascade={"persist", "remove"})
      */
-    private $userProfile;
+    private ?UserProfile $userProfile;
 
     /**
      * @ORM\ManyToMany(targetEntity=BlogArticle::class, mappedBy="author")
      */
-    private $blogArticles;
+    private ArrayCollection $blogArticles;
 
     /**
      * @ORM\OneToMany(targetEntity=BlogArticleComment::class, mappedBy="author")
      */
-    private $blogArticleComments;
+    private ArrayCollection $blogArticleComments;
+
+    /**
+     * @ORM\Column(type="boolean")
+     */
+    private bool $isVerified = false;
 
     public function __construct()
     {
@@ -172,18 +174,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         // If you store any temporary, sensitive data on the user, clear it here
         // $this->plainPassword = null;
-    }
-
-    public function isIsValidate(): ?bool
-    {
-        return $this->isValidate;
-    }
-
-    public function setIsValidate(bool $isValidate): self
-    {
-        $this->isValidate = $isValidate;
-
-        return $this;
     }
 
     public function getValidationCode(): ?string
@@ -292,6 +282,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
                 $blogArticleComment->setAuthor(null);
             }
         }
+
+        return $this;
+    }
+
+    public function isVerified(): bool
+    {
+        return $this->isVerified;
+    }
+
+    public function setIsVerified(bool $isVerified): self
+    {
+        $this->isVerified = $isVerified;
 
         return $this;
     }
