@@ -13,6 +13,7 @@ use Serializable;
 /**
  * @ApiResource()
  * @ORM\Entity(repositoryClass=UserProfileRepository::class)
+ * @Vich\Uploadable
  */
 class UserProfile implements Serializable
 {
