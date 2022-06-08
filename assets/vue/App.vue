@@ -1,9 +1,9 @@
 <template>
   <navbar/>
   <router-view v-slot="{ Component }">
-  <Transition appear>
-    <Component :is="Component"/>
-  </Transition>
+    <Transition appear>
+      <Component :is="Component"/>
+    </Transition>
   </router-view>
   <footer-layout/>
 </template>
