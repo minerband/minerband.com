@@ -23,7 +23,7 @@
                 <router-link to="/">Fonctionnalités</router-link>
               </li>
               <li class="mb-2">
-                <router-link :to="{name:'signupPage'}">Connexion/Inscription</router-link>
+                <a :href="path.login">Connexion</a>/<a :href="path.register">Inscription</a>
               </li>
               <li class="mb-2">
                 <router-link to="/">Status des serveurs</router-link>
@@ -162,6 +162,11 @@
 <script>
 export default {
   name: "footerLayout",
+  data() {
+    return {
+      path: window.paths
+    }
+  },
   methods: {
     year() {
       const year = new Date
