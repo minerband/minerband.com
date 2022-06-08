@@ -7,8 +7,6 @@ import error from "../vue/pages/error";
 import contact from "../vue/pages/contact";
 import download from "../vue/pages/download";
 import blog from "../vue/pages/blog";
-import login from "../vue/pages/login";
-import signup from "../vue/pages/signup";
 import article from "../vue/pages/article";
 import page from "../vue/pages/page";
 import brands from "../vue/pages/brands";
@@ -55,8 +53,6 @@ const routes = [
     {name: 'blogPage', path: '/blog', component: blog},
     {name: 'singleArticle', path: '/blog/:slug', component: article},
     {name: 'singlePage', path: '/page', component: page},
-    {name: 'loginPage', path: '/login', component: login},
-    {name: 'signupPage', path: '/signup', component: signup},
     {path: '/:pathMatch(.*)*', component: error},
 ]
 
