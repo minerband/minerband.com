@@ -31,12 +31,12 @@
         </div>
         <div
             class="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0 space-x-4 hidden md:flex">
-          <router-link :to="{name: 'loginPage'}" class="rounded-md py-2 px-4 text-white">
+          <a :href="path.login" class="rounded-md py-2 px-4 text-white">
             Connexion
-          </router-link>
-          <router-link :to="{name: 'signupPage'}" class="rounded-md bg-gradient-to-br from-blue-500 to-indigo-700 py-2 px-4 text-white">
+          </a>
+          <a :href="path.register" class="rounded-md bg-gradient-to-br from-blue-500 to-indigo-700 py-2 px-4 text-white">
             Démarrer avec nous
-          </router-link>
+          </a>
         </div>
       </div>
     </div>
@@ -52,12 +52,12 @@
           <div class="h-0.5 opacity-25 mx-auto w-64 my-0 py-0 bg-minerband-cyan"></div>
         </div>
         <div class="flex items-center relative space-x-4 justify-center">
-          <router-link :to="{name: 'loginPage'}" class="rounded-md py-2 px-4 text-white">
+          <a :href="path.login" class="rounded-md py-2 px-4 text-white">
             Connexion
-          </router-link>
-          <router-link :to="{name: 'signupPage'}" class="rounded-md bg-gradient-to-br from-blue-500 to-indigo-700 py-2 px-4 text-white">
+          </a>
+          <a :href="path.register" class="rounded-md bg-gradient-to-br from-blue-500 to-indigo-700 py-2 px-4 text-white">
             Démarrer avec nous
-          </router-link>
+          </a>
         </div>
       </div>
     </DisclosurePanel>
@@ -87,6 +87,11 @@ export default {
     BellIcon,
     MenuIcon,
     XIcon,
+  },
+  data() {
+    return {
+      path: window.paths
+    }
   },
   setup() {
     return {

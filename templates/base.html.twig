@@ -20,5 +20,13 @@
 {% block javascripts %}
     {{ encore_entry_script_tags('app') }}
 {% endblock %}
+<script>
+    window.paths = {
+        login: '{{ path('app_login') }}',
+        register: '{{ path('app_register') }}',
+        logout: '{{ path('app_logout') }}'
+    }
+</script>
+
 </body>
 </html>
