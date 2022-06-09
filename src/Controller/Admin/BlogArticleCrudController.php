@@ -4,6 +4,10 @@ namespace App\Controller\Admin;
 
 use App\Entity\BlogArticle;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
 class BlogArticleCrudController extends AbstractCrudController
 {
@@ -12,14 +16,17 @@ class BlogArticleCrudController extends AbstractCrudController
         return BlogArticle::class;
     }
 
-    /*
     public function configureFields(string $pageName): iterable
     {
         return [
-            IdField::new('id'),
             TextField::new('title'),
-            TextEditorField::new('description'),
+            AssociationField::new('blogArticleStatus', 'BlogArticleStatus'),
+            TextEditorField::new('content'),
+            AssociationField::new('category'),
+            AssociationField::new('author'),
+            DateTimeField::new('created_at')->setValue(new \DateTime),
+            DateTimeField::new('updated_at')->setValue(new \DateTime),
+            TextField::new('image_name'),
         ];
     }
-    */
 }
