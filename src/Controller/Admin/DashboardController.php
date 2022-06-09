@@ -3,6 +3,8 @@
 namespace App\Controller\Admin;
 
 use App\Entity\BlogArticle;
+use App\Entity\BlogArticleComment;
+use App\Entity\BlogArticleStatus;
 use App\Entity\User;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
@@ -36,6 +38,8 @@ class DashboardController extends AbstractDashboardController
 
             MenuItem::section('Blog'),
             MenuItem::linkToCrud('Articles', 'fa fa-user', BlogArticle::class),
+            MenuItem::linkToCrud('Commentaires', 'fa fa-user', BlogArticleComment::class),
+            MenuItem::linkToCrud('Status', 'fa fa-user', BlogArticleStatus::class),
         ];
         // yield MenuItem::linkToCrud('The Label', 'fas fa-list', EntityClass::class);
     }
