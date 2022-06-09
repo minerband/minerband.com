@@ -124,7 +124,7 @@ class BlogArticle
     /**
      * @return Collection<int, User>
      */
-    public function getAuthor(): Collection
+    public function getAuthor(): ?Collection
     {
         return $this->author;
     }
