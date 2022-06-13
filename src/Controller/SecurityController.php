@@ -104,10 +104,7 @@ class SecurityController extends AbstractController
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
         if ($this->getUser()) {
-            $this->addFlash(
-                'notice',
-                'Your changes were saved!'
-            );
+            $this->addFlash('notice', 'Vous êtes déjà connecté en tant que '.$this->getUser()->getUsername());
             return $this->redirectToRoute('minerband');
         }
 
