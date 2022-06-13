@@ -67,7 +67,8 @@ class SecurityController extends AbstractController
             );
             // do anything else you need here, like send an email
 
-            return $this->redirectToRoute('minerband');
+            $this->addFlash('notice', 'Un mail vous a été envoyé afin de vérifier votre compte Minerband.');
+            return $this->redirectToRoute('app_login');
         }
 
         return $this->render('registration/register.html.twig', [
