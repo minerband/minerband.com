@@ -5,6 +5,7 @@ namespace App\Controller\Admin;
 use App\Entity\BlogArticle;
 use App\Entity\BlogArticleComment;
 use App\Entity\BlogArticleStatus;
+use App\Entity\BlogCategory;
 use App\Entity\User;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
@@ -40,6 +41,9 @@ class DashboardController extends AbstractDashboardController
             MenuItem::linkToCrud('Articles', 'fa fa-user', BlogArticle::class),
             MenuItem::linkToCrud('Commentaires', 'fa fa-user', BlogArticleComment::class),
             MenuItem::linkToCrud('Status', 'fa fa-user', BlogArticleStatus::class),
+            MenuItem::linkToCrud('Catégories', 'fa fa-user', BlogCategory::class),
+
+            MenuItem::linkToRoute('Homepage', 'fas fa-home', $this->generateUrl('minerband'))
         ];
         // yield MenuItem::linkToCrud('The Label', 'fas fa-list', EntityClass::class);
     }
