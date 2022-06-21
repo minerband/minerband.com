@@ -3,6 +3,7 @@
 namespace App\Controller\Admin;
 
 use App\Entity\BlogArticle;
+use App\Entity\Component;
 use App\Entity\BlogArticleComment;
 use App\Entity\BlogArticleStatus;
 use App\Entity\BlogCategory;
@@ -42,6 +43,9 @@ class DashboardController extends AbstractDashboardController
             MenuItem::linkToCrud('Commentaires', 'fa fa-user', BlogArticleComment::class),
             MenuItem::linkToCrud('Status', 'fa fa-user', BlogArticleStatus::class),
             MenuItem::linkToCrud('Catégories', 'fa fa-user', BlogCategory::class),
+
+            MenuItem::section('Hardware'),
+            MenuItem::linkToCrud('name', 'fa fa-user', Component::class),
 
             MenuItem::linkToRoute('Homepage', 'fas fa-home', $this->generateUrl('minerband'))
         ];

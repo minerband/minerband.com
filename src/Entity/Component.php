@@ -44,7 +44,7 @@ class Component
     private $chip;
 
     /**
-     * @ORM\Column(type="integer")
+     * @ORM\Column(type="integer", nullable=true)
      */
     private $freqOc;
 
@@ -54,7 +54,7 @@ class Component
     private $freqBase;
 
     /**
-     * @ORM\Column(type="integer")
+     * @ORM\Column(type="integer", nullable=true)
      */
     private $bandwidth;
 
