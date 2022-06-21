@@ -39,7 +39,7 @@ class BlogCategory
     /**
      * @ORM\Column(type="datetime")
      */
-    private $udpatedAt;
+    private $updatedAt;
 
     /**
      * @ORM\ManyToMany(targetEntity=BlogArticle::class, mappedBy="category")
@@ -97,14 +97,14 @@ class BlogCategory
         return $this;
     }
 
-    public function getUdpatedAt(): ?\DateTimeInterface
+    public function getUpdatedAt(): ?\DateTimeInterface
     {
-        return $this->udpatedAt;
+        return $this->updatedAt;
     }
 
-    public function setUdpatedAt(\DateTimeInterface $udpatedAt): self
+    public function setUpdatedAt(\DateTimeInterface $updatedAt): self
     {
-        $this->udpatedAt = $udpatedAt;
+        $this->updatedAt = $updatedAt;
 
         return $this;
     }
