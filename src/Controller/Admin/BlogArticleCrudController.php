@@ -23,7 +23,7 @@ class BlogArticleCrudController extends AbstractCrudController
             AssociationField::new('blogArticleStatus', 'BlogArticleStatus'),
             TextEditorField::new('content'),
             AssociationField::new('category'),
-            AssociationField::new('author', 'User'),
+            AssociationField::new('author'),
             DateTimeField::new('created_at')->setValue(new \DateTime),
             DateTimeField::new('updated_at')->setValue(new \DateTime),
             TextField::new('image_name'),
