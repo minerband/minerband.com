@@ -40,6 +40,12 @@ class BlogArticleComment
      */
     private $updatedAt;
 
+    /**
+     * @ORM\ManyToOne(targetEntity=BlogArticle::class, inversedBy="blogArticleComments")
+     * @ORM\JoinColumn(nullable=false)
+     */
+    private $blogArticle;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -89,6 +95,18 @@ class BlogArticleComment
     public function setUpdatedAt(\DateTimeInterface $updatedAt): self
     {
         $this->updatedAt = $updatedAt;
+
+        return $this;
+    }
+
+    public function getBlogArticle(): ?BlogArticle
+    {
+        return $this->blogArticle;
+    }
+
+    public function setBlogArticle(?BlogArticle $blogArticle): self
+    {
+        $this->blogArticle = $blogArticle;
 
         return $this;
     }
