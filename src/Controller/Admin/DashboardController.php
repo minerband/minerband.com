@@ -56,6 +56,7 @@ class DashboardController extends AbstractDashboardController
             MenuItem::linkToCrud('name', 'fa fa-user', Component::class),
 
             MenuItem::linkToRoute('Homepage', 'fas fa-home', $this->generateUrl('minerband'))
+
         ];
         // yield MenuItem::linkToCrud('The Label', 'fas fa-list', EntityClass::class);
     }
