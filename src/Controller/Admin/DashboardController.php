@@ -55,7 +55,6 @@ class DashboardController extends AbstractDashboardController
             MenuItem::section('Hardware'),
             MenuItem::linkToCrud('name', 'fa fa-user', Component::class),
 
-            MenuItem::linkToRoute('Homepage', 'fas fa-home', $this->generateUrl('minerband'))
 
             MenuItem::linkToLogout('Logout', 'fa fa-exit'),
             MenuItem::linkToExitImpersonation('Stop impersonation', 'fa fa-exit'),
