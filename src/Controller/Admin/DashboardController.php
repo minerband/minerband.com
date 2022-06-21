@@ -56,10 +56,20 @@ class DashboardController extends AbstractDashboardController
 
 
             MenuItem::section('Blog'),
-            MenuItem::linkToCrud('Articles', 'fa fa-user', BlogArticle::class),
+            MenuItem::subMenu('Article', 'fa fa-user')->setSubItems([
+                MenuItem::linkToCrud('Tout les Articles', 'fa fa-users', BlogArticle::class),
+                MenuItem::linkToCrud('Ajouter Article', 'fa fa-plus', BlogArticle::class)
+                    ->setAction('new'),
+
+            ]),
+            MenuItem::subMenu('Catégories', 'fa fa-user')->setSubItems([
+                MenuItem::linkToCrud('Toute les Catégories', 'fa fa-users', BlogCategory::class),
+                MenuItem::linkToCrud('Ajouter Catégories', 'fa fa-plus', BlogCategory::class)
+                    ->setAction('new'),
+
+            ]),
             MenuItem::linkToCrud('Commentaires', 'fa fa-user', BlogArticleComment::class),
             MenuItem::linkToCrud('Status', 'fa fa-user', BlogArticleStatus::class),
-            MenuItem::linkToCrud('Catégories', 'fa fa-user', BlogCategory::class),
 
             MenuItem::section('Hardware'),
             MenuItem::linkToCrud('Composant', 'fa fa-microchip', Component::class),
