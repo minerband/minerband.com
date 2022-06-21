@@ -48,10 +48,10 @@ class DashboardController extends AbstractDashboardController
             MenuItem::linkToCrud('Catégories', 'fa fa-user', BlogCategory::class),
 
             MenuItem::section('Hardware'),
-            MenuItem::linkToCrud('benchmark', 'fa fa-microchip', Component::class),
-            MenuItem::linkToCrud('Chip', 'fa fa-microchip', Chip::class),
-            MenuItem::linkToCrud('Constructor', 'fa fa-microchip', Constructor::class),
-            MenuItem::linkToCrud('Brand', 'fa fa-microchip', Brand::class),
+            MenuItem::linkToCrud('Composant', 'fa fa-microchip', Component::class),
+            MenuItem::linkToCrud('Puce', 'fa fa-microchip', Chip::class),
+            MenuItem::linkToCrud('Constructeur', 'fa fa-microchip', Constructor::class),
+            MenuItem::linkToCrud('marque', 'fa fa-microchip', Brand::class),
 
             MenuItem::linkToRoute('Homepage', 'fas fa-home', $this->generateUrl('minerband'))
         ];
