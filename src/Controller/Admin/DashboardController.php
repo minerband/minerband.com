@@ -57,6 +57,7 @@ class DashboardController extends AbstractDashboardController
 
             MenuItem::linkToRoute('Homepage', 'fas fa-home', $this->generateUrl('minerband'))
 
+            MenuItem::linkToLogout('Logout', 'fa fa-exit'),
         ];
         // yield MenuItem::linkToCrud('The Label', 'fas fa-list', EntityClass::class);
     }
