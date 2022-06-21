@@ -68,6 +68,11 @@ class BlogArticle
      */
     private $blogArticleComments;
 
+    public function __toString()
+    {
+        return $this->title;
+    }
+
     public function __construct()
     {
         $this->category = new ArrayCollection();
