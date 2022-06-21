@@ -1,0 +1,96 @@
+<?php
+
+namespace App\Entity;
+
+use ApiPlatform\Core\Annotation\ApiResource;
+use App\Repository\PoolRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * @ApiResource()
+ * @ORM\Entity(repositoryClass=PoolRepository::class)
+ */
+class Pool
+{
+    /**
+     * @ORM\Id
+     * @ORM\GeneratedValue
+     * @ORM\Column(type="integer")
+     */
+    private $id;
+
+    /**
+     * @ORM\Column(type="string", length=255)
+     */
+    private $name;
+
+    /**
+     * @ORM\Column(type="datetime")
+     */
+    private $foundedAt;
+
+    /**
+     * @ORM\ManyToMany(targetEntity=Coin::class, inversedBy="pools")
+     */
+    private $coin;
+
+    public function __construct()
+    {
+        $this->coin = new ArrayCollection();
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+
+    public function setName(string $name): self
+    {
+        $this->name = $name;
+
+        return $this;
+    }
+
+    public function getFoundedAt(): ?\DateTimeInterface
+    {
+        return $this->foundedAt;
+    }
+
+    public function setFoundedAt(\DateTimeInterface $foundedAt): self
+    {
+        $this->foundedAt = $foundedAt;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Coin>
+     */
+    public function getCoin(): Collection
+    {
+        return $this->coin;
+    }
+
+    public function addCoin(Coin $coin): self
+    {
+        if (!$this->coin->contains($coin)) {
+            $this->coin[] = $coin;
+        }
+
+        return $this;
+    }
+
+    public function removeCoin(Coin $coin): self
+    {
+        $this->coin->removeElement($coin);
+
+        return $this;
+    }
+}

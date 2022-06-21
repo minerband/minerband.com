@@ -1,0 +1,148 @@
+<?php
+
+namespace App\Entity;
+
+use ApiPlatform\Core\Annotation\ApiResource;
+use App\Repository\CoinRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * @ApiResource()
+ * @ORM\Entity(repositoryClass=CoinRepository::class)
+ */
+class Coin
+{
+    /**
+     * @ORM\Id
+     * @ORM\GeneratedValue
+     * @ORM\Column(type="integer")
+     */
+    private $id;
+
+    /**
+     * @ORM\Column(type="string", length=255)
+     */
+    private $name;
+
+    /**
+     * @ORM\ManyToMany(targetEntity=Algorithm::class, inversedBy="coins")
+     */
+    private $algorithm;
+
+    /**
+     * @ORM\ManyToMany(targetEntity=Pool::class, mappedBy="coin")
+     */
+    private $pools;
+
+    /**
+     * @ORM\OneToMany(targetEntity=Benchmark::class, mappedBy="coin")
+     */
+    private $benchmarks;
+
+    public function __construct()
+    {
+        $this->algorithm = new ArrayCollection();
+        $this->pools = new ArrayCollection();
+        $this->benchmarks = new ArrayCollection();
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+
+    public function setName(string $name): self
+    {
+        $this->name = $name;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Algorithm>
+     */
+    public function getAlgorithm(): Collection
+    {
+        return $this->algorithm;
+    }
+
+    public function addAlgorithm(Algorithm $algorithm): self
+    {
+        if (!$this->algorithm->contains($algorithm)) {
+            $this->algorithm[] = $algorithm;
+        }
+
+        return $this;
+    }
+
+    public function removeAlgorithm(Algorithm $algorithm): self
+    {
+        $this->algorithm->removeElement($algorithm);
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Pool>
+     */
+    public function getPools(): Collection
+    {
+        return $this->pools;
+    }
+
+    public function addPool(Pool $pool): self
+    {
+        if (!$this->pools->contains($pool)) {
+            $this->pools[] = $pool;
+            $pool->addCoin($this);
+        }
+
+        return $this;
+    }
+
+    public function removePool(Pool $pool): self
+    {
+        if ($this->pools->removeElement($pool)) {
+            $pool->removeCoin($this);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Benchmark>
+     */
+    public function getBenchmarks(): Collection
+    {
+        return $this->benchmarks;
+    }
+
+    public function addBenchmark(Benchmark $benchmark): self
+    {
+        if (!$this->benchmarks->contains($benchmark)) {
+            $this->benchmarks[] = $benchmark;
+            $benchmark->setCoin($this);
+        }
+
+        return $this;
+    }
+
+    public function removeBenchmark(Benchmark $benchmark): self
+    {
+        if ($this->benchmarks->removeElement($benchmark)) {
+            // set the owning side to null (unless already changed)
+            if ($benchmark->getCoin() === $this) {
+                $benchmark->setCoin(null);
+            }
+        }
+
+        return $this;
+    }
+}
