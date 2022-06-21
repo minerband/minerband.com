@@ -75,6 +75,7 @@ class BlogArticle
 
     public function __construct()
     {
+        $this->author = new ArrayCollection();
         $this->category = new ArrayCollection();
         $this->blogArticleComments = new ArrayCollection();
     }
