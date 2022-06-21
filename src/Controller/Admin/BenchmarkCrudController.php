@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Controller\Admin;
+
+use App\Entity\Benchmark;
+use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
+use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
+
+class BenchmarkCrudController extends AbstractCrudController
+{
+    public static function getEntityFqcn(): string
+    {
+        return Benchmark::class;
+    }
+
+    public function configureFields(string $pageName): iterable
+    {
+        return [
+            AssociationField::new('component'),
+            IntegerField::new('hash'),
+            AssociationField::new('user'),
+            DateTimeField::new('createdAt'),
+            AssociationField::new('algorithm'),
+            AssociationField::new('coin'),
+
+        ];
+    }
+}

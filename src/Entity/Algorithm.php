@@ -41,6 +41,10 @@ class Algorithm
         $this->benchmarks = new ArrayCollection();
         $this->coins = new ArrayCollection();
     }
+    public function __toString()
+    {
+        return $this->name;
+    }
 
     public function getId(): ?int
     {

@@ -27,7 +27,7 @@ class Benchmark
     private $component;
 
     /**
-     * @ORM\Column(type="string", length=255, nullable=true)
+     * @ORM\Column(type="integer", length=255, nullable=true)
      */
     private $hash;
 
@@ -87,12 +87,12 @@ class Benchmark
         return $this;
     }
 
-    public function getHash(): ?string
+    public function getHash(): ?int
     {
         return $this->hash;
     }
 
-    public function setHash(?string $hash): self
+    public function setHash(?int $hash): self
     {
         $this->hash = $hash;
 

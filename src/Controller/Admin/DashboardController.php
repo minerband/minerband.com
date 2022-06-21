@@ -2,6 +2,8 @@
 
 namespace App\Controller\Admin;
 
+use App\Entity\Algorithm;
+use App\Entity\Benchmark;
 use App\Entity\Chip;
 use App\Entity\User;
 use App\Entity\Brand;
@@ -11,6 +13,8 @@ use App\Entity\Constructor;
 use App\Entity\BlogCategory;
 use App\Entity\BlogArticleStatus;
 use App\Entity\BlogArticleComment;
+use App\Entity\Coin;
+use App\Entity\Pool;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
@@ -37,6 +41,8 @@ class DashboardController extends AbstractDashboardController
     {
         return [
             MenuItem::linkToDashboard('Dashboard', 'fa fa-home'),
+            MenuItem::linkToCrud('Benchmark', 'fa fa-coins', Benchmark::class),
+
 
             MenuItem::section('Users'),
             MenuItem::linkToCrud('Users', 'fa fa-user', User::class),
@@ -52,6 +58,12 @@ class DashboardController extends AbstractDashboardController
             MenuItem::linkToCrud('Puce', 'fa fa-microchip', Chip::class),
             MenuItem::linkToCrud('Constructeur', 'fa fa-microchip', Constructor::class),
             MenuItem::linkToCrud('marque', 'fa fa-microchip', Brand::class),
+
+            MenuItem::section('Mining'),
+            MenuItem::linkToCrud('Algorithm', 'fa fa-coins', Algorithm::class),
+            MenuItem::linkToCrud('Monnaie', 'fa fa-coins', Coin::class),
+            MenuItem::linkToCrud('Pool de minage', 'fa fa-coins', Pool::class),
+
 
             MenuItem::linkToRoute('Homepage', 'fas fa-home', $this->generateUrl('minerband'))
         ];
