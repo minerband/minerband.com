@@ -63,9 +63,15 @@ class BlogArticle
      */
     private $blogArticleStatus;
 
+    /**
+     * @ORM\OneToMany(targetEntity=BlogArticleComment::class, mappedBy="blogArticle")
+     */
+    private $blogArticleComments;
+
     public function __construct()
     {
         $this->category = new ArrayCollection();
+        $this->blogArticleComments = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -189,6 +195,36 @@ class BlogArticle
     public function setBlogArticleStatus(?BlogArticleStatus $blogArticleStatus): self
     {
         $this->blogArticleStatus = $blogArticleStatus;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, BlogArticleComment>
+     */
+    public function getBlogArticleComments(): Collection
+    {
+        return $this->blogArticleComments;
+    }
+
+    public function addBlogArticleComment(BlogArticleComment $blogArticleComment): self
+    {
+        if (!$this->blogArticleComments->contains($blogArticleComment)) {
+            $this->blogArticleComments[] = $blogArticleComment;
+            $blogArticleComment->setBlogArticle($this);
+        }
+
+        return $this;
+    }
+
+    public function removeBlogArticleComment(BlogArticleComment $blogArticleComment): self
+    {
+        if ($this->blogArticleComments->removeElement($blogArticleComment)) {
+            // set the owning side to null (unless already changed)
+            if ($blogArticleComment->getBlogArticle() === $this) {
+                $blogArticleComment->setBlogArticle(null);
+            }
+        }
 
         return $this;
     }
