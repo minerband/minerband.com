@@ -1,0 +1,120 @@
+<?php
+
+namespace App\Entity;
+
+use ApiPlatform\Core\Annotation\ApiResource;
+use App\Repository\ChipRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * @ApiResource()
+ * @ORM\Entity(repositoryClass=ChipRepository::class)
+ */
+class Chip
+{
+    /**
+     * @ORM\Id
+     * @ORM\GeneratedValue
+     * @ORM\Column(type="integer")
+     */
+    private $id;
+
+    /**
+     * @ORM\Column(type="string", length=255)
+     */
+    private $name;
+
+    /**
+     * @ORM\ManyToOne(targetEntity=Constructor::class, inversedBy="chips")
+     * @ORM\JoinColumn(nullable=false)
+     */
+    private $constructor;
+
+    /**
+     * @ORM\Column(type="datetime")
+     */
+    private $productedAt;
+
+    /**
+     * @ORM\OneToMany(targetEntity=Component::class, mappedBy="chip")
+     */
+    private $components;
+
+    public function __construct()
+    {
+        $this->components = new ArrayCollection();
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+
+    public function setName(string $name): self
+    {
+        $this->name = $name;
+
+        return $this;
+    }
+
+    public function getConstructor(): ?Constructor
+    {
+        return $this->constructor;
+    }
+
+    public function setConstructor(?Constructor $constructor): self
+    {
+        $this->constructor = $constructor;
+
+        return $this;
+    }
+
+    public function getProductedAt(): ?\DateTimeInterface
+    {
+        return $this->productedAt;
+    }
+
+    public function setProductedAt(\DateTimeInterface $productedAt): self
+    {
+        $this->productedAt = $productedAt;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Component>
+     */
+    public function getComponents(): Collection
+    {
+        return $this->components;
+    }
+
+    public function addComponent(Component $component): self
+    {
+        if (!$this->components->contains($component)) {
+            $this->components[] = $component;
+            $component->setChip($this);
+        }
+
+        return $this;
+    }
+
+    public function removeComponent(Component $component): self
+    {
+        if ($this->components->removeElement($component)) {
+            // set the owning side to null (unless already changed)
+            if ($component->getChip() === $this) {
+                $component->setChip(null);
+            }
+        }
+
+        return $this;
+    }
+}

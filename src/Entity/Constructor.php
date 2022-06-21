@@ -1,0 +1,102 @@
+<?php
+
+namespace App\Entity;
+
+use ApiPlatform\Core\Annotation\ApiResource;
+use App\Repository\ConstructorRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * @ApiResource()
+ * @ORM\Entity(repositoryClass=ConstructorRepository::class)
+ */
+class Constructor
+{
+    /**
+     * @ORM\Id
+     * @ORM\GeneratedValue
+     * @ORM\Column(type="integer")
+     */
+    private $id;
+
+    /**
+     * @ORM\Column(type="string", length=255)
+     */
+    private $name;
+
+    /**
+     * @ORM\Column(type="string", length=255, nullable=true)
+     */
+    private $description;
+
+    /**
+     * @ORM\OneToMany(targetEntity=Chip::class, mappedBy="constructor")
+     */
+    private $chips;
+
+    public function __construct()
+    {
+        $this->chips = new ArrayCollection();
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+
+    public function setName(string $name): self
+    {
+        $this->name = $name;
+
+        return $this;
+    }
+
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    public function setDescription(?string $description): self
+    {
+        $this->description = $description;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Chip>
+     */
+    public function getChips(): Collection
+    {
+        return $this->chips;
+    }
+
+    public function addChip(Chip $chip): self
+    {
+        if (!$this->chips->contains($chip)) {
+            $this->chips[] = $chip;
+            $chip->setConstructor($this);
+        }
+
+        return $this;
+    }
+
+    public function removeChip(Chip $chip): self
+    {
+        if ($this->chips->removeElement($chip)) {
+            // set the owning side to null (unless already changed)
+            if ($chip->getConstructor() === $this) {
+                $chip->setConstructor(null);
+            }
+        }
+
+        return $this;
+    }
+}

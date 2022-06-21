@@ -74,6 +74,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     private $isVerified = false;
 
+    /**
+     * @ORM\OneToMany(targetEntity=Benchmark::class, mappedBy="user")
+     */
+    private $benchmarks;
+
     public function __toString()
     {
         return $this->username;
@@ -83,6 +88,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         $this->blogArticles = new ArrayCollection();
         $this->blogArticleComments = new ArrayCollection();
+        $this->benchmarks = new ArrayCollection();
     }
 
 
@@ -264,6 +270,36 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setIsVerified(bool $isVerified): self
     {
         $this->isVerified = $isVerified;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Benchmark>
+     */
+    public function getBenchmarks(): Collection
+    {
+        return $this->benchmarks;
+    }
+
+    public function addBenchmark(Benchmark $benchmark): self
+    {
+        if (!$this->benchmarks->contains($benchmark)) {
+            $this->benchmarks[] = $benchmark;
+            $benchmark->setUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeBenchmark(Benchmark $benchmark): self
+    {
+        if ($this->benchmarks->removeElement($benchmark)) {
+            // set the owning side to null (unless already changed)
+            if ($benchmark->getUser() === $this) {
+                $benchmark->setUser(null);
+            }
+        }
 
         return $this;
     }

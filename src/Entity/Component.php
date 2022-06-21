@@ -1,0 +1,220 @@
+<?php
+
+namespace App\Entity;
+
+use ApiPlatform\Core\Annotation\ApiResource;
+use App\Repository\ComponentRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * @ApiResource()
+ * @ORM\Entity(repositoryClass=ComponentRepository::class)
+ */
+class Component
+{
+    /**
+     * @ORM\Id
+     * @ORM\GeneratedValue
+     * @ORM\Column(type="integer")
+     */
+    private $id;
+
+    /**
+     * @ORM\Column(type="string", length=255)
+     */
+    private $name;
+
+    /**
+     * @ORM\Column(type="datetime")
+     */
+    private $productedAt;
+
+    /**
+     * @ORM\ManyToOne(targetEntity=Brand::class, inversedBy="components")
+     * @ORM\JoinColumn(nullable=false)
+     */
+    private $brand;
+
+    /**
+     * @ORM\ManyToOne(targetEntity=Chip::class, inversedBy="components")
+     * @ORM\JoinColumn(nullable=false)
+     */
+    private $chip;
+
+    /**
+     * @ORM\Column(type="integer")
+     */
+    private $freqOc;
+
+    /**
+     * @ORM\Column(type="integer", nullable=true)
+     */
+    private $freqBase;
+
+    /**
+     * @ORM\Column(type="integer")
+     */
+    private $bandwidth;
+
+    /**
+     * @ORM\Column(type="integer", nullable=true)
+     */
+    private $memoryInterface;
+
+    /**
+     * @ORM\Column(type="integer", nullable=true)
+     */
+    private $power;
+
+    /**
+     * @ORM\ManyToMany(targetEntity=Benchmark::class, mappedBy="component")
+     */
+    private $benchmarks;
+
+    public function __construct()
+    {
+        $this->benchmarks = new ArrayCollection();
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+
+    public function setName(string $name): self
+    {
+        $this->name = $name;
+
+        return $this;
+    }
+
+    public function getProductedAt(): ?\DateTimeInterface
+    {
+        return $this->productedAt;
+    }
+
+    public function setProductedAt(\DateTimeInterface $productedAt): self
+    {
+        $this->productedAt = $productedAt;
+
+        return $this;
+    }
+
+    public function getBrand(): ?Brand
+    {
+        return $this->brand;
+    }
+
+    public function setBrand(Brand $brand): self
+    {
+        $this->brand = $brand;
+
+        return $this;
+    }
+
+    public function getChip(): ?Chip
+    {
+        return $this->chip;
+    }
+
+    public function setChip(?Chip $chip): self
+    {
+        $this->chip = $chip;
+
+        return $this;
+    }
+
+    public function getFreqOc(): ?int
+    {
+        return $this->freqOc;
+    }
+
+    public function setFreqOc(int $freqOc): self
+    {
+        $this->freqOc = $freqOc;
+
+        return $this;
+    }
+
+    public function getFreqBase(): ?int
+    {
+        return $this->freqBase;
+    }
+
+    public function setFreqBase(?int $freqBase): self
+    {
+        $this->freqBase = $freqBase;
+
+        return $this;
+    }
+
+    public function getBandwidth(): ?int
+    {
+        return $this->bandwidth;
+    }
+
+    public function setBandwidth(int $bandwidth): self
+    {
+        $this->bandwidth = $bandwidth;
+
+        return $this;
+    }
+
+    public function getMemoryInterface(): ?int
+    {
+        return $this->memoryInterface;
+    }
+
+    public function setMemoryInterface(?int $memoryInterface): self
+    {
+        $this->memoryInterface = $memoryInterface;
+
+        return $this;
+    }
+
+    public function getPower(): ?int
+    {
+        return $this->power;
+    }
+
+    public function setPower(?int $power): self
+    {
+        $this->power = $power;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Benchmark>
+     */
+    public function getBenchmarks(): Collection
+    {
+        return $this->benchmarks;
+    }
+
+    public function addBenchmark(Benchmark $benchmark): self
+    {
+        if (!$this->benchmarks->contains($benchmark)) {
+            $this->benchmarks[] = $benchmark;
+            $benchmark->addComponent($this);
+        }
+
+        return $this;
+    }
+
+    public function removeBenchmark(Benchmark $benchmark): self
+    {
+        if ($this->benchmarks->removeElement($benchmark)) {
+            $benchmark->removeComponent($this);
+        }
+
+        return $this;
+    }
+}
