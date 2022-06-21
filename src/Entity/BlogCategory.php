@@ -46,6 +46,11 @@ class BlogCategory
      */
     private $blogArticles;
 
+    public function __toString()
+    {
+        return $this->title;
+    }
+
     public function __construct()
     {
         $this->blogArticles = new ArrayCollection();
