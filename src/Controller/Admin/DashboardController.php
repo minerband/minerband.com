@@ -81,11 +81,10 @@ class DashboardController extends AbstractDashboardController
             MenuItem::linkToCrud('Algorithm', 'fa fa-coins', Algorithm::class),
             MenuItem::linkToCrud('Monnaie', 'fa fa-coins', Coin::class),
             MenuItem::linkToCrud('Pool de minage', 'fa fa-coins', Pool::class),
+            MenuItem::section(),
 
-
-
-            MenuItem::linkToLogout('Logout', 'fa fa-exit'),
             MenuItem::linkToExitImpersonation('Stop impersonation', 'fa fa-exit'),
+            MenuItem::linkToLogout('Logout', 'fa fa-exit'),
         ];
         // yield MenuItem::linkToCrud('The Label', 'fas fa-list', EntityClass::class);
     }
