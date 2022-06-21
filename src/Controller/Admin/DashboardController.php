@@ -41,8 +41,9 @@ class DashboardController extends AbstractDashboardController
     {
         return [
             MenuItem::linkToDashboard('Dashboard', 'fa fa-home'),
-            MenuItem::linkToCrud('Benchmark', 'fa fa-coins', Benchmark::class),
+            MenuItem::section(),
 
+            MenuItem::linkToCrud('Benchmark', 'fa fa-coins', Benchmark::class),
 
             MenuItem::section('Users'),
             MenuItem::subMenu('Users', 'fa fa-user')->setSubItems([
