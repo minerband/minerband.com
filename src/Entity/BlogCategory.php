@@ -63,7 +63,7 @@ class BlogCategory
 
     public function getTitle(): ?string
     {
-        return $this->Title;
+        return $this->title;
     }
 
     public function setTitle(string $title): self
