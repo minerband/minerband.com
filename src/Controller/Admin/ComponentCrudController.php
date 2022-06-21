@@ -27,6 +27,9 @@ class ComponentCrudController extends AbstractCrudController
             AssociationField::new('brand'),
             AssociationField::new('chip'),
             IntegerField::new('freqBase'),
+            IntegerField::new('bandwidth'),
+            IntegerField::new('memoryInterface'),
+            IntegerField::new('power'),
             DateTimeField::new('productedAt'),
         ];
     }

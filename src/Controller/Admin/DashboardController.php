@@ -2,17 +2,20 @@
 
 namespace App\Controller\Admin;
 
-use App\Entity\BlogArticle;
-use App\Entity\Component;
-use App\Entity\BlogArticleComment;
-use App\Entity\BlogArticleStatus;
-use App\Entity\BlogCategory;
+use App\Entity\Chip;
 use App\Entity\User;
-use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
-use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
-use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
+use App\Entity\Brand;
+use App\Entity\Component;
+use App\Entity\BlogArticle;
+use App\Entity\Constructor;
+use App\Entity\BlogCategory;
+use App\Entity\BlogArticleStatus;
+use App\Entity\BlogArticleComment;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
+use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
 
 class DashboardController extends AbstractDashboardController
 {
@@ -45,7 +48,10 @@ class DashboardController extends AbstractDashboardController
             MenuItem::linkToCrud('Catégories', 'fa fa-user', BlogCategory::class),
 
             MenuItem::section('Hardware'),
-            MenuItem::linkToCrud('name', 'fa fa-user', Component::class),
+            MenuItem::linkToCrud('benchmark', 'fa fa-microchip', Component::class),
+            MenuItem::linkToCrud('Chip', 'fa fa-microchip', Chip::class),
+            MenuItem::linkToCrud('Constructor', 'fa fa-microchip', Constructor::class),
+            MenuItem::linkToCrud('Brand', 'fa fa-microchip', Brand::class),
 
             MenuItem::linkToRoute('Homepage', 'fas fa-home', $this->generateUrl('minerband'))
         ];
