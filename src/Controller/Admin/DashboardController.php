@@ -37,6 +37,7 @@ class DashboardController extends AbstractDashboardController
 
             MenuItem::section('Users'),
             MenuItem::subMenu('Users', 'fa fa-user')->setSubItems([
+                MenuItem::linkToCrud('All users', 'fa fa-users', User::class),
             ]),
 
 
