@@ -43,9 +43,9 @@ class DashboardController extends AbstractDashboardController
             MenuItem::linkToDashboard('Dashboard', 'fa fa-dashboard'),
             MenuItem::section(),
 
-            MenuItem::subMenu('Users', 'fa fa-user')->setSubItems([
-                MenuItem::linkToCrud('All users', 'fa fa-users', User::class),
-                MenuItem::linkToCrud('Add new', 'fa fa-plus', User::class)
+            MenuItem::subMenu('Utilisateurs', 'fa fa-user')->setSubItems([
+                MenuItem::linkToCrud('Tous les utilisateurs', 'fa fa-users', User::class),
+                MenuItem::linkToCrud('Ajouter un nouvel utilisateur', 'fa fa-plus', User::class)
                     ->setAction('new'),
                 MenuItem::linkToCrud('Profile', 'fa fa-user', User::class)
                     ->setAction('detail')
@@ -54,7 +54,7 @@ class DashboardController extends AbstractDashboardController
 
 
             MenuItem::section('Blog'),
-            MenuItem::subMenu('Article', 'fa fa-user')->setSubItems([
+            MenuItem::subMenu('Articles', 'fa fa-user')->setSubItems([
                 MenuItem::linkToCrud('Tout les Articles', 'fa fa-users', BlogArticle::class),
                 MenuItem::linkToCrud('Ajouter Article', 'fa fa-plus', BlogArticle::class)
                     ->setAction('new'),
