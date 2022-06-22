@@ -1,11 +1,47 @@
-<h1>Hi! Please confirm your email!</h1>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<body style="padding: 0; margin: 0; background-color: #f6f5f8; color: #2e3555; font-family: 'Poppins', sans-serif;">
+<div style="max-width: 28rem; margin-left: auto; margin-right: auto; text-align: center; padding: 0 .5rem;">
 
-<p>
-    Please confirm your email address by clicking the following link: <br><br>
-    <a href="{{ signedUrl }}">Confirm my Email</a>.
-    This link will expire in {{ expiresAtMessageKey|trans(expiresAtMessageData, 'VerifyEmailBundle') }}.
-</p>
+    <img src="https://www.minerband.com/{{ asset('assets/images/minerband_colored_wordmark.svg') }}"
+         alt="Logo de Minerband"
+         style="width: 33.333333%; padding: 1rem;"
+    >
 
-<p>
-    Cheers!
-</p>
+    <div style="
+                background-color: #fff;
+                border-radius: 0.75rem;
+                filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.1)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.06));"
+    >
+        <div style="border-radius: 0.75rem 0.75rem 0 0; min-height: 250px; width: 100%; background-image: url(https://www.minerband.com/{{ asset('assets/images/minerband_email_background.png') }}); background-repeat: no-repeat; background-position: center; background-size: cover;">
+            <div style="padding: 2rem; color: white;">
+                <h1 style="margin: 0; font-size: 1.875rem; line-height: 2.25rem;">Bienvenue sur minerband</h1>
+                <p>Calculez la rentabilité de votre PC et informez vous sur les dernière actualités de la crypto et des NFT !</p>
+            </div>
+        </div>
+        <div style="padding: 2rem; text-align: left;">
+            <h2 style="margin: 0;">Confirmez votre adresse email</h2>
+            <p style="margin: 1rem 0;">Merci pour votre inscription à minerband.</p>
+            <p style="margin: 1rem 0 2rem 0;">Vous avez récemment créé votre compte minerband avec cette adresse mail.
+                Pour vérifier que vous avez
+                demandé cette requête nous vous envoyons un email de confirmation.</p>
+            <a href="{{ signedUrl }}"
+               style="color: #fff; padding: 0.75rem 1rem; background-color: #4338ca; border-radius: 0.375rem; text-decoration: inherit; margin: 1rem auto;"
+            >Confirmer mon email</a>
+            <p style="margin: 2rem 0 1rem 0;">Si le bouton ne fonctionne pas vous pouvez copier/coller l'URL suivante
+                dans votre navigateur:</p>
+            <a href="{{ signedUrl }}"
+               style="font-size: 0.875rem; line-height: 1.5rem; background-color: #eeefef; padding: 0.25rem 0; margin: 0.5rem 0; word-break: break-all;">{{ signedUrl }}</a>
+            <p style="margin: 1rem 0;">
+                Cordialement,<br>
+                L'équipe minerband
+            </p>
+        </div>
+    </div>
+    <div style="padding: 2rem 0 5rem 0; color: #7e8296; font-size: 0.75rem; line-height: 1rem;">
+        <p>Si vous n'êtes pas à l'origine de ce mail, <strong>ignorez-le</strong>.</p>
+        <p><strong><a href="https://minerband.com/" style="color: #7e8296; text-decoration: none;">minerband</a></strong> • France, Lyon 69000</p>
+    </div>
+</div>
+</body>
