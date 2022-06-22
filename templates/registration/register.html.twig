@@ -27,25 +27,25 @@
                         {{ form_start(registrationForm) }}
                         <div class="mt-4">
                             <label class="block mb-2 text-sm font-medium text-gray-600 dark:text-gray-200"
-                                   for="LoggingEmailAddress">Nom d'utilisateur</label>
+                                   for="registration_form_username">Nom d'utilisateur</label>
                             {{ form_row(registrationForm.username) }}
                         </div>
 
                         <div class="mt-4">
                             <label class="block mb-2 text-sm font-medium text-gray-600 dark:text-gray-200"
-                                   for="LoggingEmailAddress">Adresse email</label>
+                                   for="registration_form_email">Adresse email</label>
                             {{ form_row(registrationForm.email) }}
                         </div>
 
                         <div class="mt-4">
                             <label class="block mb-2 text-sm font-medium text-gray-600 dark:text-gray-200"
-                                   for="LoggingEmailAddress">Mot de passe</label>
+                                   for="registration_form_plainPassword_first">Mot de passe</label>
                             {{ form_row(registrationForm.plainPassword.first) }}
                         </div>
 
                         <div class="mt-4">
                             <label class="block mb-2 text-sm font-medium text-gray-600 dark:text-gray-200"
-                                   for="LoggingEmailAddress">Confirmer le mot de passe</label>
+                                   for="registration_form_plainPassword_second">Confirmer le mot de passe</label>
                             {{ form_row(registrationForm.plainPassword.second) }}
                         </div>
 
