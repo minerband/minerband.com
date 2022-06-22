@@ -1,9 +1,58 @@
-<h1>Hi!</h1>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
+      integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g=="
+      crossorigin="anonymous" referrerpolicy="no-referrer"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<body style="padding: 0; margin: 0; background-color: #f6f5f8; color: #2e3555; font-family: 'Poppins', sans-serif;">
+<div style="max-width: 28rem; margin-left: auto; margin-right: auto; text-align: center; padding: 0 .5rem;">
 
-<p>To reset your password, please visit the following link</p>
+    <img src="https://www.minerband.com/{{ asset('assets/images/minerband_colored_wordmark.svg') }}"
+         alt="Logo de Minerband"
+         style="width: 33.333333%; padding: 1rem;"
+    >
 
-<a href="{{ url('app_reset_password', {token: resetToken.token}) }}">{{ url('app_reset_password', {token: resetToken.token}) }}</a>
-
-<p>This link will expire in {{ resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') }}.</p>
-
-<p>Cheers!</p>
+    <div style="
+                background-color: #fff;
+                border-radius: 0.75rem;
+                filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.1)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.06));"
+    >
+        <div style="padding: 2rem; text-align: left;">
+            <h1 style="margin: 0;">Réinitialisez votre mot de passe</h1>
+            <p style="margin: 1rem 0 2rem 0;">Vous avez récemment fait une demande à minerband pour modifier votre mot
+                de passe. Cliquez sur le lien suivant pour le réinitaliser.</p>
+            <a href="{{ url('app_reset_password', {token: resetToken.token}) }}"
+               style="color: #fff; padding: 0.75rem 1rem; background-color: #4338ca; border-radius: 0.375rem; text-decoration: inherit; margin: 1rem auto;"
+            >Réinitialiser mon mot de passe</a>
+            <p style="margin: 2rem 0 1rem 0;">Si le bouton ne fonctionne pas vous pouvez copier/coller l'URL suivante
+                dans votre navigateur:</p>
+            <a href="{{ url('app_reset_password', {token: resetToken.token}) }}"
+               style="font-size: 0.875rem; line-height: 1.5rem; background-color: #eeefef; padding: 0.25rem 0; margin: 0.5rem 0; word-break: break-all;">{{ url('app_reset_password', {token: resetToken.token}) }}</a>
+            <p style="margin: 1rem 0;">
+                Cordialement,<br>
+                L'équipe minerband
+            </p>
+        </div>
+    </div>
+    <div style="padding: 2rem 0 10rem 0; color: #7e8296; font-size: 0.75rem; line-height: 1rem;">
+        <span style="font-size: 2.5rem;">
+            <a href="https://twitter.com/minerbandcom" style="color: #7e8296; text-decoration: none;" target="_blank"><i
+                        class="fa-brands fa-twitter"></i></a>
+            <a href="https://linkedin.com/company/77574778" style="color: #7e8296; text-decoration: none;"
+               target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://github.com/minerband" style="color: #7e8296; text-decoration: none;" target="_blank"><i
+                        class="fa-brands fa-github"></i></a>
+        </span>
+        <p>Si vous n'êtes pas à l'origine de cette demande <strong>connectez-vous</strong> à votre compte minerband et
+            <strong>modifiez votre mot de passe</strong>.</p>
+        <p>
+            <strong>
+                <a href="https://minerband.com/"
+                   style="color: #7e8296; text-decoration: none;"
+                >minerband
+                </a>
+            </strong> • France, Lyon 69000
+        </p>
+    </div>
+</div>
+</body>
