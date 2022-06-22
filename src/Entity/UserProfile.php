@@ -11,7 +11,10 @@ use Vich\UploaderBundle\Mapping\Annotation as Vich;
 use Serializable;
 
 /**
- * @ApiResource()
+ *  @ApiResource(
+ *     collectionOperations={"get","post"},
+ *     itemOperations={"get"}
+ * )
  * @ORM\Entity(repositoryClass=UserProfileRepository::class)
  * @Vich\Uploadable
  */

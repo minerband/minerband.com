@@ -7,18 +7,81 @@
         <div class="alert alert-danger bg-black" role="alert">{{ flash_error }}</div>
     {% endfor %}
 
-    <h1>Register</h1>
 
-    {{ form_start(registrationForm) }}
-        {{ form_row(registrationForm.username) }}
-        {{ form_row(registrationForm.email) }}
-        {{ form_row(registrationForm.plainPassword, {
-            label: 'Password',
-            class: 'bg-black'
-        }) }}
-        {{ form_row(registrationForm.confirmPassword) }}
-        {{ form_row(registrationForm.agreeTerms) }}
+    
+    <div class="flex items-center justify-center h-screen max-w-sm lg:max-w-4xl mx-auto px-3">
+        <div class="block w-full space-y-1">
+            <span><a href="{{ path('minerband') }}" class="text-xs uppercase text-gray-400 hover:underline">Retour à l'accueil</a> </span>
+            <div class="block w-full">
+                <div class="flex w-full overflow-hidden rounded-lg shadow-lg bg-gray-800">
+                    <div class="hidden bg-cover lg:block lg:w-1/2"
+                    style="background-image:url('{{ asset('assets/images/pexels-alesia-kozik-6770845.jpg') }}')">
+                </div>
+                <div class="w-full px-6 py-8 md:px-8 lg:w-1/2">
+                    <h2 class="text-2xl font-semibold text-center text-gray-700 dark:text-white">Brand</h2>
+                    <p class="text-xl text-center text-gray-600 dark:text-gray-200">Bienvenue !</p>
 
-        <button type="submit" class="btn">Register</button>
-    {{ form_end(registrationForm) }}
+                    {{ form_start(registrationForm) }}
+                        <div class="mt-4">
+                            <label class="block mb-2 text-sm font-medium text-gray-600 dark:text-gray-200"
+                                for="LoggingEmailAddress">Nom d'utilistaur</label>
+                            {{ form_row(registrationForm.username) }}
+                        </div>
+
+                        <div class="mt-4">
+                            <label class="block mb-2 text-sm font-medium text-gray-600 dark:text-gray-200"
+                                for="LoggingEmailAddress">Mail</label>
+                            {{ form_row(registrationForm.email) }}
+                        </div>
+
+                        <div class="mt-4">
+                            <label class="block mb-2 text-sm font-medium text-gray-600 dark:text-gray-200"
+                                for="LoggingEmailAddress">Mot de passe</label>
+                            {{ form_row(registrationForm.plainPassword) }}
+                        </div>
+
+                        <div class="mt-4">
+                            <label class="block mb-2 text-sm font-medium text-gray-600 dark:text-gray-200"
+                                for="LoggingEmailAddress">Confirmer le mot de passe</label>
+                            {{ form_row(registrationForm.confirmPassword) }}
+                        </div>
+
+                        <div class="checkbox mt-4">
+                            <label>
+                                {% form_theme registrationForm.agreeTerms _self %}
+
+                                {%- block form_row -%}
+                                        {{- form_errors(registrationForm.agreeTerms) -}}
+                                        {{- form_widget(registrationForm.agreeTerms) -}}
+                                {%- endblock form_row -%} &nbsp; 
+                                Accepter les termes
+                            </label>
+                        </div>
+                
+                        <div class="mt-8">
+                            <button class="w-full px-4 py-2 tracking-wide text-white transition-colors duration-200 transform bg-gray-700 rounded hover:bg-gray-600 focus:outline-none focus:bg-gray-600">
+                                Inscrivez-vous
+                            </button>
+                        </div>
+                        
+                    {{ form_end(registrationForm) }}
+
+                        <div class="flex items-center justify-between mt-4">
+                            <span class="w-1/5 border-b border-gray-600 md:w-1/4"></span>
+
+                            <a href="{{ path('app_login') }}" class="text-xs uppercase text-gray-400 hover:underline">ou
+                                connectez vous</a>
+
+                            <span class="w-1/5 border-b dark:border-gray-600 md:w-1/4"></span>
+                        </div>
+                    
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
 {% endblock %}

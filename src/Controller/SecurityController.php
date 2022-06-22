@@ -33,6 +33,11 @@ class SecurityController extends AbstractController
      */
     public function register(EntityManagerInterface $manager, Request $request, UserPasswordHasherInterface $userPasswordHasher, EntityManagerInterface $entityManager): Response
     {
+        if ($this->getUser()) {
+            $this->addFlash('notice', 'Vous êtes déjà connecté en tant que '.$this->getUser()->getUsername());
+            return $this->redirectToRoute('minerband');
+        }
+
         $user = new User();
         $form = $this->createForm(RegistrationFormType::class, $user);
         $form->handleRequest($request);
