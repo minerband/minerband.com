@@ -17,10 +17,6 @@
                         <p class="text-xl text-center text-gray-600 dark:text-gray-200">Content de vous revoir !</p>
 
                         <form method="post">
-                            {% if error %}
-                                <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
-                            {% endif %}
-
                             <a href="#"
                             class="flex items-center justify-center mt-4 text-gray-600 transition-colors duration-200 transform border rounded-lg dark:border-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600">
                                 <div class="px-4 py-2">
@@ -206,6 +202,10 @@
                             <input type="hidden" name="_csrf_token"
                                 value="{{ csrf_token('authenticate') }}"
                             >
+
+                            {% if error %}
+                                <div class="alert alert-danger text-red-600 font-bold text-center mt-4">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                            {% endif %}
 
                             <div class="mt-8">
                                 <button class="w-full px-4 py-2 tracking-wide text-white transition-colors duration-200 transform bg-gray-700 rounded hover:bg-gray-600 focus:outline-none focus:bg-gray-600">
