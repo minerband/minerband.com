@@ -41,7 +41,6 @@ class BlogArticleStatus
 
     public function __construct()
     {
-        $this->articles = new ArrayCollection();
         $this->blogArticles = new ArrayCollection();
     }
 
