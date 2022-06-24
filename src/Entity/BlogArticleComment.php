@@ -10,7 +10,8 @@ use Doctrine\ORM\Mapping as ORM;
 /**
  * @ApiResource(
  *     collectionOperations={"get", "post"},
- *     itemOperations={"get", "put"}
+ *     itemOperations={"get", "put"},
+ *     normalizationContext={"groups"={"comments_listing:read"}},
  * )
  * @ORM\Entity(repositoryClass=BlogArticleCommentRepository::class)
  */
