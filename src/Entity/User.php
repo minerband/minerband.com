@@ -53,11 +53,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private $password;
 
     /**
-     * @Assert\IdenticalTo(propertyPath="password", message="Votre password n'est pas identique")
-     */
-    public $confirmPassword;
-
-    /**
      * @ORM\OneToOne(targetEntity=UserProfile::class, mappedBy="user", cascade={"persist", "remove"})
      */
     private $userProfile;
