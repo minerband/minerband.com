@@ -20,7 +20,7 @@ class BlogArticleCrudController extends AbstractCrudController
     {
         return [
             TextField::new('title'),
-            AssociationField::new('blogArticleStatus', 'BlogArticleStatus'),
+            AssociationField::new('status', 'BlogArticleStatus'),
             TextEditorField::new('content'),
             AssociationField::new('category'),
             AssociationField::new('author'),
