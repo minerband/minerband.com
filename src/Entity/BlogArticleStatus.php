@@ -30,9 +30,9 @@ class BlogArticleStatus
     private $internalName;
 
     /**
-     * @ORM\OneToMany(targetEntity=BlogArticle::class, mappedBy="blogArticleStatus")
+     * @ORM\OneToMany(targetEntity=BlogArticle::class, mappedBy="status")
      */
-    private $articles;
+    private $blogArticles;
 
     public function __toString()
     {
@@ -42,6 +42,7 @@ class BlogArticleStatus
     public function __construct()
     {
         $this->articles = new ArrayCollection();
+        $this->blogArticles = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -76,27 +77,27 @@ class BlogArticleStatus
     /**
      * @return Collection<int, BlogArticle>
      */
-    public function getArticles(): Collection
+    public function getBlogArticles(): Collection
     {
-        return $this->articles;
+        return $this->blogArticles;
     }
 
-    public function addArticle(BlogArticle $article): self
+    public function addBlogArticle(BlogArticle $blogArticle): self
     {
-        if (!$this->articles->contains($article)) {
-            $this->articles[] = $article;
-            $article->setBlogArticleStatus($this);
+        if (!$this->blogArticles->contains($blogArticle)) {
+            $this->blogArticles[] = $blogArticle;
+            $blogArticle->setStatus($this);
         }
 
         return $this;
     }
 
-    public function removeArticle(BlogArticle $article): self
+    public function removeBlogArticle(BlogArticle $blogArticle): self
     {
-        if ($this->articles->removeElement($article)) {
+        if ($this->blogArticles->removeElement($blogArticle)) {
             // set the owning side to null (unless already changed)
-            if ($article->getBlogArticleStatus() === $this) {
-                $article->setBlogArticleStatus(null);
+            if ($blogArticle->getStatus() === $this) {
+                $blogArticle->setStatus(null);
             }
         }
 

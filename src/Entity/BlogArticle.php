@@ -2,12 +2,14 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Core\Annotation\ApiFilter;
 use ApiPlatform\Core\Annotation\ApiResource;
 use App\Repository\BlogArticleRepository;
 use Carbon\Carbon;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use ApiPlatform\Core\Serializer\Filter\PropertyFilter;
 use Symfony\Component\Serializer\Annotation\SerializedName;
 
 /**
@@ -64,15 +66,15 @@ class BlogArticle
     private $imageName;
 
     /**
-     * @ORM\ManyToOne(targetEntity=BlogArticleStatus::class, inversedBy="articles")
-     * @ORM\JoinColumn(nullable=false)
-     */
-    private $blogArticleStatus;
-
-    /**
      * @ORM\OneToMany(targetEntity=BlogArticleComment::class, mappedBy="blogArticle")
      */
     private $blogArticleComments;
+
+    /**
+     * @ORM\ManyToOne(targetEntity=BlogArticleStatus::class, inversedBy="blogArticles")
+     * @ORM\JoinColumn(nullable=false)
+     */
+    private $status;
 
     public function __toString()
     {
@@ -207,18 +209,6 @@ class BlogArticle
         return $this;
     }
 
-    public function getBlogArticleStatus(): ?BlogArticleStatus
-    {
-        return $this->blogArticleStatus;
-    }
-
-    public function setBlogArticleStatus(?BlogArticleStatus $blogArticleStatus): self
-    {
-        $this->blogArticleStatus = $blogArticleStatus;
-
-        return $this;
-    }
-
     /**
      * @return Collection<int, BlogArticleComment>
      */
@@ -245,6 +235,18 @@ class BlogArticle
                 $blogArticleComment->setBlogArticle(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getStatus(): ?BlogArticleStatus
+    {
+        return $this->status;
+    }
+
+    public function setStatus(?BlogArticleStatus $status): self
+    {
+        $this->status = $status;
 
         return $this;
     }
