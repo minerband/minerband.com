@@ -16,7 +16,12 @@ use Symfony\Component\Validator\Constraints as Assert;
 /**
  *  @ApiResource(
  *     collectionOperations={"get"},
- *     itemOperations={"get", "put"},
+ *     itemOperations={
+ *          "get"={
+ *               "normalization_context"={"groups"={"user:read", "user:item:get"}}
+ *          },
+ *          "put"
+ *     },
  *     normalizationContext={"groups"={"user:read"}},
  *     denormalizationContext={"groups"={"user:write"}}
  * )
