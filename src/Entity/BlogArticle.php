@@ -86,6 +86,9 @@ class BlogArticle
         $this->author = new ArrayCollection();
         $this->category = new ArrayCollection();
         $this->blogArticleComments = new ArrayCollection();
+
+        $this->createdAt = new \DateTime();
+        $this->updatedAt = new \DateTime();
     }
 
     public function getId(): ?int
