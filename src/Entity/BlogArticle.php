@@ -109,8 +109,6 @@ class BlogArticle
 
         $this->createdAt = new \DateTime();
         $this->updatedAt = new \DateTime();
-
-        $this->status = 3;
     }
 
     public function getId(): ?int
