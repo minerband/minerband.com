@@ -9,7 +9,7 @@ use Carbon\Carbon;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use ApiPlatform\Core\Serializer\Filter\PropertyFilter;
+use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
 use Symfony\Component\Serializer\Annotation\SerializedName;
 
 /**
@@ -19,6 +19,7 @@ use Symfony\Component\Serializer\Annotation\SerializedName;
  *     shortName="articles"
  * )
  * @ORM\Entity(repositoryClass=BlogArticleRepository::class)
+ * @ApiFilter(SearchFilter::class, properties={"title": "partial"})
  */
 class BlogArticle
 {
