@@ -6,13 +6,16 @@ use ApiPlatform\Core\Annotation\ApiResource;
 use App\Repository\BlogArticleCommentRepository;
 use Carbon\Carbon;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Annotation\Groups;
 use Symfony\Component\Serializer\Annotation\SerializedName;
 
 /**
  * @ApiResource(
  *     collectionOperations={"get", "post"},
  *     itemOperations={"get", "put"},
- *     shortName="comments"
+ *     shortName="comments",
+ *     normalizationContext={"groups"={"comment:read"}},
+ *     denormalizationContext={"groups"={"comment:write"}}
  * )
  * @ORM\Entity(repositoryClass=BlogArticleCommentRepository::class)
  */
@@ -27,28 +30,33 @@ class BlogArticleComment
 
     /**
      * @ORM\Column(type="text")
+     * @Groups({"comment:read", "comment:write", "article:read"})
      */
     private $content;
 
     /**
      * @ORM\ManyToOne(targetEntity=User::class, inversedBy="blogArticleComments")
      * @ORM\JoinColumn(nullable=false)
+     * @Groups({"comment:read", "comment:write", "article:read"})
      */
     private $author;
 
     /**
      * @ORM\Column(type="datetime")
+     * @Groups("comment:read")
      */
     private $createdAt;
 
     /**
      * @ORM\Column(type="datetime")
+     * @Groups("comment:read")
      */
     private $updatedAt;
 
     /**
      * @ORM\ManyToOne(targetEntity=BlogArticle::class, inversedBy="blogArticleComments")
      * @ORM\JoinColumn(nullable=false)
+     * @Groups("comment:read")
      */
     private $blogArticle;
 
