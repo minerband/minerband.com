@@ -16,7 +16,11 @@ use Symfony\Component\Serializer\Annotation\SerializedName;
 /**
  * @ApiResource(
  *     collectionOperations={"get"},
- *     itemOperations={"get"},
+ *     itemOperations={
+ *          "get"={
+ *               "normalization_context"={"groups"={"article:read", "article:item:get"}}
+ *          }
+ *     },
  *     normalizationContext={"groups"={"article:read"}},
  *     denormalizationContext={"groups"={"article:write"}},
  *     shortName="articles",
