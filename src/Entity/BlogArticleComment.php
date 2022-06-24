@@ -6,6 +6,7 @@ use ApiPlatform\Core\Annotation\ApiResource;
 use App\Repository\BlogArticleCommentRepository;
 use Carbon\Carbon;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Annotation\SerializedName;
 
 /**
  * @ApiResource(
@@ -66,6 +67,12 @@ class BlogArticleComment
     {
         return $this->content;
     }
+
+    /**
+     * @param string $content
+     * @return $this
+     * @SerializedName("description")
+     */
 
     public function setTextContent(string $content): self
     {
