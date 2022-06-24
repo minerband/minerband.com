@@ -12,7 +12,6 @@ use Symfony\Component\Serializer\Annotation\SerializedName;
  * @ApiResource(
  *     collectionOperations={"get", "post"},
  *     itemOperations={"get", "put"},
- *     normalizationContext={"groups"={"comments_listing:read"}},
  *     shortName="comments"
  * )
  * @ORM\Entity(repositoryClass=BlogArticleCommentRepository::class)
