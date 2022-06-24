@@ -88,7 +88,9 @@ class BlogArticleComment
         return $this->createdAt;
     }
 
+    public function getCreatedAtAgo(): string
     {
+        return Carbon::instance($this->getCreatedAt())->diffForHumans();
     }
 
     public function getUpdatedAt(): ?\DateTimeInterface
