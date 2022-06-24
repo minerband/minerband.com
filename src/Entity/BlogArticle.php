@@ -7,6 +7,7 @@ use App\Repository\BlogArticleRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Annotation\SerializedName;
 
 /**
  *  @ApiResource(
@@ -103,6 +104,18 @@ class BlogArticle
     public function getContent(): ?string
     {
         return $this->content;
+    }
+
+    /**
+     * @param string $content
+     * @return $this
+     * @SerializedName("description")
+     */
+    public function getTextContent(string $content): self
+    {
+        $this->content = nl2br($content);
+
+        return $this;
     }
 
     public function setContent(string $content): self
