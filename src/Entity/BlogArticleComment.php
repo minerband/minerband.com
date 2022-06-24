@@ -56,6 +56,7 @@ class BlogArticleComment
     public function __construct()
     {
         $this->createdAt = new \DateTime();
+        $this->updatedAt = new \DateTime();
     }
 
     public function getId(): ?int
@@ -108,11 +109,9 @@ class BlogArticleComment
         return $this->updatedAt;
     }
 
-    public function setUpdatedAt(\DateTimeInterface $updatedAt): self
+    public function getUpdatedAtAgo(): string
     {
-        $this->updatedAt = $updatedAt;
-
-        return $this;
+        return Carbon::instance($this->getUpdatedAt())->diffForHumans();
     }
 
     public function getBlogArticle(): ?BlogArticle
