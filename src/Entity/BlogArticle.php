@@ -13,7 +13,7 @@ use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
 use Symfony\Component\Serializer\Annotation\SerializedName;
 
 /**
- *  @ApiResource(
+ * @ApiResource(
  *     collectionOperations={"get"},
  *     itemOperations={"get"},
  *     shortName="articles"
@@ -124,6 +124,15 @@ class BlogArticle
         $this->content = nl2br($content);
 
         return $this;
+    }
+
+    public function getShortContent(): ?string
+    {
+        if (strlen($this->content) < 40) {
+            return $this->content;
+        }
+
+        return substr($this->content, 0, 40) . '...';
     }
 
     public function setContent(string $content): self
