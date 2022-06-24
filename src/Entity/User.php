@@ -343,11 +343,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->avatarUrl;
     }
 
-    public function setAvatarUrl(string $avatarUrl): self
+    public function getCreatedAt(): ?\DateTimeInterface
     {
-        $this->avatarUrl = $avatarUrl;
-
-        return $this;
+        return $this->createdAt;
     }
 
     public function getCreatedAtAgo(): string
