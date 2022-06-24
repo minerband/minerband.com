@@ -30,14 +30,14 @@ class BlogArticleComment
 
     /**
      * @ORM\Column(type="text")
-     * @Groups({"comment:read", "comment:write", "article:read"})
+     * @Groups({"comment:read", "comment:write", "article:item:get"})
      */
     private $content;
 
     /**
      * @ORM\ManyToOne(targetEntity=User::class, inversedBy="blogArticleComments")
      * @ORM\JoinColumn(nullable=false)
-     * @Groups({"comment:read", "comment:write", "article:read"})
+     * @Groups({"comment:read", "comment:write", "article:item:get"})
      */
     private $author;
 
