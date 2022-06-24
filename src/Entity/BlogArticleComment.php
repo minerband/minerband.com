@@ -12,6 +12,7 @@ use Doctrine\ORM\Mapping as ORM;
  *     collectionOperations={"get", "post"},
  *     itemOperations={"get", "put"},
  *     normalizationContext={"groups"={"comments_listing:read"}},
+ *     shortName="comments"
  * )
  * @ORM\Entity(repositoryClass=BlogArticleCommentRepository::class)
  */
