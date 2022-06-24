@@ -29,19 +29,9 @@ class BlogArticleStatus
      */
     private $internalName;
 
-    /**
-     * @ORM\OneToMany(targetEntity=BlogArticle::class, mappedBy="status")
-     */
-    private $blogArticles;
-
     public function __toString()
     {
         return $this->label;
-    }
-
-    public function __construct()
-    {
-        $this->blogArticles = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -69,36 +59,6 @@ class BlogArticleStatus
     public function setInternalName(string $internalName): self
     {
         $this->internalName = $internalName;
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, BlogArticle>
-     */
-    public function getBlogArticles(): Collection
-    {
-        return $this->blogArticles;
-    }
-
-    public function addBlogArticle(BlogArticle $blogArticle): self
-    {
-        if (!$this->blogArticles->contains($blogArticle)) {
-            $this->blogArticles[] = $blogArticle;
-            $blogArticle->setStatus($this);
-        }
-
-        return $this;
-    }
-
-    public function removeBlogArticle(BlogArticle $blogArticle): self
-    {
-        if ($this->blogArticles->removeElement($blogArticle)) {
-            // set the owning side to null (unless already changed)
-            if ($blogArticle->getStatus() === $this) {
-                $blogArticle->setStatus(null);
-            }
-        }
 
         return $this;
     }
