@@ -16,7 +16,10 @@ use Symfony\Component\Serializer\Annotation\SerializedName;
  * @ApiResource(
  *     collectionOperations={"get"},
  *     itemOperations={"get"},
- *     shortName="articles"
+ *     shortName="articles",
+ *     attributes={
+ *          "pagination_items_per_page"=10
+ *     }
  * )
  * @ORM\Entity(repositoryClass=BlogArticleRepository::class)
  * @ApiFilter(SearchFilter::class, properties={"title": "partial"})
