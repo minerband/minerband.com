@@ -13,7 +13,8 @@ use Symfony\Component\Serializer\Annotation\SerializedName;
 /**
  *  @ApiResource(
  *     collectionOperations={"get"},
- *     itemOperations={"get"}
+ *     itemOperations={"get"},
+ *     shortName="articles"
  * )
  * @ORM\Entity(repositoryClass=BlogArticleRepository::class)
  */
