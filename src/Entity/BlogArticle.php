@@ -71,7 +71,7 @@ class BlogArticle
     private $blogArticleComments;
 
     /**
-     * @ORM\ManyToOne(targetEntity=BlogArticleStatus::class, inversedBy="blogArticles")
+     * @ORM\ManyToOne(targetEntity=BlogArticleStatus::class)
      * @ORM\JoinColumn(nullable=false)
      */
     private $status;
