@@ -68,11 +68,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private $password;
 
     /**
-     * @ORM\OneToOne(targetEntity=UserProfile::class, mappedBy="user", cascade={"persist", "remove"})
-     */
-    private $userProfile;
-
-    /**
      * @ORM\ManyToMany(targetEntity=BlogArticle::class, mappedBy="author")
      */
     private $blogArticles;
@@ -220,23 +215,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setEmail(string $email): self
     {
         $this->email = $email;
-
-        return $this;
-    }
-
-    public function getUserProfile(): ?UserProfile
-    {
-        return $this->userProfile;
-    }
-
-    public function setUserProfile(UserProfile $userProfile): self
-    {
-        // set the owning side of the relation if necessary
-        if ($userProfile->getUser() !== $this) {
-            $userProfile->setUser($this);
-        }
-
-        $this->userProfile = $userProfile;
 
         return $this;
     }
