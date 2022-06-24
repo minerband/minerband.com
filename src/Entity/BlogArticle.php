@@ -18,7 +18,7 @@ use Symfony\Component\Serializer\Annotation\SerializedName;
  *     itemOperations={"get"},
  *     shortName="articles",
  *     attributes={
- *          "pagination_items_per_page"=10
+ *          "pagination_items_per_page"=12
  *     }
  * )
  * @ORM\Entity(repositoryClass=BlogArticleRepository::class)
