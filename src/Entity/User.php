@@ -121,6 +121,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
         $this->createdAt = new \DateTime();
         $this->updatedAt = new \DateTime();
+
+        $this->avatarUrl = "https://robohash.org/".$this->username;
     }
 
 
