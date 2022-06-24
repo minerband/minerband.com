@@ -64,9 +64,9 @@ class BlogArticleComment
         return $this->content;
     }
 
-    public function setContent(string $content): self
+    public function setTextContent(string $content): self
     {
-        $this->content = $content;
+        $this->content = nl2br($content);
 
         return $this;
     }
