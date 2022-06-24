@@ -8,6 +8,7 @@ use Carbon\Carbon;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Annotation\Groups;
 use Symfony\Component\Serializer\Annotation\SerializedName;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * @ApiResource(
@@ -38,6 +39,7 @@ class BlogArticleComment
      * @ORM\ManyToOne(targetEntity=User::class, inversedBy="blogArticleComments")
      * @ORM\JoinColumn(nullable=false)
      * @Groups({"comment:read", "comment:write", "article:item:get"})
+     * @Assert\Valid()
      */
     private $author;
 
@@ -57,6 +59,7 @@ class BlogArticleComment
      * @ORM\ManyToOne(targetEntity=BlogArticle::class, inversedBy="blogArticleComments")
      * @ORM\JoinColumn(nullable=false)
      * @Groups("comment:read")
+     * @Assert\Valid()
      */
     private $blogArticle;
 
