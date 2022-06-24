@@ -15,7 +15,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  *  @ApiResource(
- *     collectionOperations={"get"},
+ *     collectionOperations={},
  *     itemOperations={
  *          "get"={
  *               "normalization_context"={"groups"={"user:read", "user:item:get"}}
