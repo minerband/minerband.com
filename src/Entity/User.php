@@ -323,6 +323,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->biography;
     }
 
+    public function getTextBiography(string $biography): self
+    {
+        $this->biography = nl2br($biography);
+
+        return $this;
+    }
+
     public function setBiography(?string $biography): self
     {
         $this->biography = $biography;
