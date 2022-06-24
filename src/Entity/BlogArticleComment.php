@@ -7,9 +7,9 @@ use App\Repository\BlogArticleCommentRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- *  @ApiResource(
- *     collectionOperations={"get","post"},
- *     itemOperations={"get"}
+ * @ApiResource(
+ *     collectionOperations={"get", "post"},
+ *     itemOperations={"get", "put"}
  * )
  * @ORM\Entity(repositoryClass=BlogArticleCommentRepository::class)
  */
