@@ -46,7 +46,7 @@ class Chip
     /**
      * @ORM\ManyToOne(targetEntity=Constructor::class, inversedBy="chips")
      * @ORM\JoinColumn(nullable=false)
-     * @Groups({"chip:read", "constructor:item:get"})
+     * @Groups({"chip:read"})
      * @Assert\NotBlank()
      * @Assert\Valid()
      */
