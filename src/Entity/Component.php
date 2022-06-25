@@ -7,6 +7,7 @@ use App\Repository\ComponentRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Annotation\Groups;
 
 /**
  *  @ApiResource(
@@ -31,58 +32,70 @@ class Component
 
     /**
      * @ORM\Column(type="string", length=255)
+     * @Groups({"component:read"})
      */
     private $name;
 
     /**
      * @ORM\Column(type="datetime")
+     * @Groups({"component:read"})
      */
     private $productedAt;
 
     /**
      * @ORM\ManyToOne(targetEntity=Brand::class, inversedBy="components")
      * @ORM\JoinColumn(nullable=false)
+     * @Groups({"component:read"})
      */
     private $brand;
 
     /**
      * @ORM\ManyToOne(targetEntity=Chip::class, inversedBy="components")
      * @ORM\JoinColumn(nullable=false)
+     * @Groups({"component:read"})
      */
     private $chip;
 
     /**
      * @ORM\Column(type="integer", nullable=true)
+     * @Groups({"component:item:get"})
      */
     private $freqOc;
 
     /**
      * @ORM\Column(type="integer", nullable=true)
+     * @Groups({"component:item:get"})
      */
     private $freqBase;
 
     /**
      * @ORM\Column(type="integer", nullable=true)
+     * @Groups({"component:item:get"})
      */
     private $bandwidth;
 
     /**
      * @ORM\Column(type="integer", nullable=true)
+     * @Groups({"component:item:get"})
      */
     private $memoryInterface;
 
     /**
      * @ORM\Column(type="integer", nullable=true)
+     * @Groups({"component:item:get"})
      */
     private $power;
 
     /**
      * @ORM\ManyToMany(targetEntity=Benchmark::class, mappedBy="component")
+     * @Groups({"component:item:get"})
      */
     private $benchmarks;
 
     /**
      * @ORM\Column(type="integer", nullable=true)
+     * @Groups({"component:read"})
+     * @Groups({"component:item:get"})
      */
     private $price;
 
