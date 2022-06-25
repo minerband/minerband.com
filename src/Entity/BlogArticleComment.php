@@ -42,6 +42,7 @@ class BlogArticleComment
      * @ORM\JoinColumn(nullable=false)
      * @Groups({"comment:read", "comment:write", "article:item:get"})
      * @Assert\Valid()
+     * @Assert\NotBlank()
      */
     private $author;
 
