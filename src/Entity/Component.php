@@ -33,13 +33,13 @@ class Component
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups({"component:read", "benchmark:read"})
+     * @Groups({"component:read", "benchmark:read", "brand:item:get"})
      */
     private $name;
 
     /**
      * @ORM\Column(type="datetime")
-     * @Groups({"component:read"})
+     * @Groups({"component:read", "brand:item:get"})
      */
     private $productedAt;
 
@@ -55,7 +55,7 @@ class Component
     /**
      * @ORM\ManyToOne(targetEntity=Chip::class, inversedBy="components")
      * @ORM\JoinColumn(nullable=false)
-     * @Groups({"component:read", "benchmark:read"})
+     * @Groups({"component:read", "benchmark:read", "brand:item:get"})
      * @Assert\Valid()
      * @Assert\NotBlank()
      */
@@ -98,7 +98,7 @@ class Component
 
     /**
      * @ORM\Column(type="integer", nullable=true)
-     * @Groups({"component:read", "component:item:get"})
+     * @Groups({"component:read", "component:item:get", "brand:item:get"})
      */
     private $price;
 
