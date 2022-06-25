@@ -121,7 +121,7 @@ class BlogArticleComment
 
     /**
      * @return string
-     * @Groups({"article:item:get"})
+     * @Groups({"comment:read"})
      */
     public function getCreatedAtAgo(): string
     {
@@ -135,7 +135,7 @@ class BlogArticleComment
 
     /**
      * @return string
-     * @Groups({"article:item:get"})
+     * @Groups({"comment:read"})
      */
     public function getUpdatedAtAgo(): string
     {
