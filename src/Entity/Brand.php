@@ -40,7 +40,7 @@ class Brand
     /**
      * @ORM\Column(type="string", length=255)
      * @Assert\NotBlank()
-     * @Groups({"brand:read", "component:item:get"})
+     * @Groups({"brand:read", "component:read"})
      */
     private $name;
 
