@@ -33,13 +33,13 @@ class Component
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups({"component:read", "benchmark:read", "brand:item:get", "constructor:item:get"})
+     * @Groups({"chip:item:get", "component:read", "benchmark:read", "brand:item:get", "constructor:item:get"})
      */
     private $name;
 
     /**
      * @ORM\Column(type="datetime")
-     * @Groups({"component:read", "brand:item:get", "constructor:item:get"})
+     * @Groups({"chip:item:get", "component:read", "brand:item:get", "constructor:item:get"})
      */
     private $productedAt;
 
@@ -98,7 +98,7 @@ class Component
 
     /**
      * @ORM\Column(type="integer", nullable=true)
-     * @Groups({"component:read", "component:item:get", "brand:item:get", "constructor:item:get"})
+     * @Groups({"chip:item:get", "component:read", "component:item:get", "brand:item:get", "constructor:item:get"})
      */
     private $price;
 
