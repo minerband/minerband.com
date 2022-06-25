@@ -2,12 +2,16 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Core\Annotation\ApiFilter;
 use App\Entity\Component;
 use Doctrine\ORM\Mapping as ORM;
+use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
 use App\Repository\BrandRepository;
 use Doctrine\Common\Collections\Collection;
 use ApiPlatform\Core\Annotation\ApiResource;
 use Doctrine\Common\Collections\ArrayCollection;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  *  @ApiResource(
@@ -15,6 +19,8 @@ use Doctrine\Common\Collections\ArrayCollection;
  *     itemOperations={"get"}
  * )
  * @ORM\Entity(repositoryClass=BrandRepository::class)
+ * @UniqueEntity(fields={"name"}, message="Cette marque est déjà répertioriée")
+ * @ApiFilter(SearchFilter::class, properties={"name": "partial"})
  */
 class Brand
 {
@@ -27,6 +33,7 @@ class Brand
 
     /**
      * @ORM\Column(type="string", length=255)
+     * @Assert\NotBlank()
      */
     private $name;
 
