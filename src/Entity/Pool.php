@@ -32,13 +32,13 @@ class Pool
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups({"benchmark:read", "pool:read"})
+     * @Groups({"coin:item:get", "benchmark:read", "pool:read"})
      */
     private $name;
 
     /**
      * @ORM\Column(type="datetime")
-     * @Groups({"pool:read"})
+     * @Groups({"coin:item:get", "pool:read"})
      */
     private $foundedAt;
 
@@ -121,6 +121,15 @@ class Pool
     public function getBenchmarks(): Collection
     {
         return $this->benchmarks;
+    }
+
+    /**
+     * @return int
+     * @Groups({"coin:item:get"})
+     */
+    public function getBenchmarksNumber(): int
+    {
+        return count($this->benchmarks);
     }
 
     public function addBenchmark(Benchmark $benchmark): self
