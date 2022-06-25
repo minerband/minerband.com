@@ -42,7 +42,7 @@ class BlogArticle
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups({"article:read", "comment:read"})
+     * @Groups({"article:read", "comment:read", "user:item:get"})
      * @Assert\NotBlank()
      */
     private $title;
@@ -56,7 +56,7 @@ class BlogArticle
 
     /**
      * @ORM\ManyToMany(targetEntity=BlogCategory::class, inversedBy="blogArticles")
-     * @Groups({"article:read"})
+     * @Groups({"article:read", "user:item:get"})
      */
     private $category;
 
@@ -150,7 +150,7 @@ class BlogArticle
 
     /**
      * @return string|null
-     * @Groups("article:read")
+     * @Groups({"article:read", "user:item:get"})
      */
 
     public function getShortContent(): ?string
@@ -224,7 +224,7 @@ class BlogArticle
 
     /**
      * @return string
-     * @Groups({"article:item:get"})
+     * @Groups({"article:item:get", "user:item:get"})
      */
     public function getCreatedAtAgo(): string
     {
