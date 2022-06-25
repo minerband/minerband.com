@@ -39,9 +39,15 @@ class Pool
      */
     private $coin;
 
+    /**
+     * @ORM\OneToMany(targetEntity=Benchmark::class, mappedBy="pool", orphanRemoval=true)
+     */
+    private $benchmarks;
+
     public function __construct()
     {
         $this->coin = new ArrayCollection();
+        $this->benchmarks = new ArrayCollection();
     }
     public function __toString()
     {
@@ -97,6 +103,36 @@ class Pool
     public function removeCoin(Coin $coin): self
     {
         $this->coin->removeElement($coin);
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Benchmark>
+     */
+    public function getBenchmarks(): Collection
+    {
+        return $this->benchmarks;
+    }
+
+    public function addBenchmark(Benchmark $benchmark): self
+    {
+        if (!$this->benchmarks->contains($benchmark)) {
+            $this->benchmarks[] = $benchmark;
+            $benchmark->setPool($this);
+        }
+
+        return $this;
+    }
+
+    public function removeBenchmark(Benchmark $benchmark): self
+    {
+        if ($this->benchmarks->removeElement($benchmark)) {
+            // set the owning side to null (unless already changed)
+            if ($benchmark->getPool() === $this) {
+                $benchmark->setPool(null);
+            }
+        }
 
         return $this;
     }
