@@ -23,7 +23,6 @@ use Symfony\Component\Validator\Constraints as Assert;
  *          }
  *     },
  *     normalizationContext={"groups"={"article:read"}},
- *     denormalizationContext={"groups"={"article:write"}},
  *     shortName="articles",
  *     attributes={
  *          "pagination_items_per_page"=12
