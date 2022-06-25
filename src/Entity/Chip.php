@@ -2,11 +2,15 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Core\Annotation\ApiFilter;
 use ApiPlatform\Core\Annotation\ApiResource;
 use App\Repository\ChipRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  *  @ApiResource(
@@ -14,6 +18,8 @@ use Doctrine\ORM\Mapping as ORM;
  *     itemOperations={"get"}
  * )
  * @ORM\Entity(repositoryClass=ChipRepository::class)
+ * @UniqueEntity(fields={"name"}, message="Cette puce est déjà répertiorié")
+ * @ApiFilter(SearchFilter::class, properties={"name": "partial"})
  */
 class Chip
 {
@@ -26,12 +32,15 @@ class Chip
 
     /**
      * @ORM\Column(type="string", length=255)
+     * @Assert\NotBlank()
      */
     private $name;
 
     /**
      * @ORM\ManyToOne(targetEntity=Constructor::class, inversedBy="chips")
      * @ORM\JoinColumn(nullable=false)
+     * @Assert\NotBlank()
+     * @Assert\Valid()
      */
     private $constructor;
 
