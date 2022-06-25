@@ -136,7 +136,7 @@ class Benchmark
 
     /**
      * @return string
-     * @Groups({"benchmark:item:get", "user:item:get"})
+     * @Groups({"benchmark:item:get"})
      */
     public function getCreatedAtAgo(): string
     {
