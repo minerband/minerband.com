@@ -34,11 +34,6 @@ class Algorithm
     private $name;
 
     /**
-     * @ORM\OneToMany(targetEntity=Benchmark::class, mappedBy="algorithm")
-     */
-    private $benchmarks;
-
-    /**
      * @ORM\ManyToMany(targetEntity=Coin::class, mappedBy="algorithm")
      */
     private $coins;
@@ -66,36 +61,6 @@ class Algorithm
     public function setName(string $name): self
     {
         $this->name = $name;
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, Benchmark>
-     */
-    public function getBenchmarks(): Collection
-    {
-        return $this->benchmarks;
-    }
-
-    public function addBenchmark(Benchmark $benchmark): self
-    {
-        if (!$this->benchmarks->contains($benchmark)) {
-            $this->benchmarks[] = $benchmark;
-            $benchmark->setAlgorithm($this);
-        }
-
-        return $this;
-    }
-
-    public function removeBenchmark(Benchmark $benchmark): self
-    {
-        if ($this->benchmarks->removeElement($benchmark)) {
-            // set the owning side to null (unless already changed)
-            if ($benchmark->getAlgorithm() === $this) {
-                $benchmark->setAlgorithm(null);
-            }
-        }
 
         return $this;
     }
