@@ -11,7 +11,12 @@ use Doctrine\ORM\Mapping as ORM;
 /**
  *  @ApiResource(
  *     collectionOperations={"get"},
- *     itemOperations={"get"}
+ *     itemOperations={
+ *          "get"={
+ *               "normalization_context"={"groups"={"component:read", "component:item:get"}}
+ *          }
+ *     },
+ *     normalizationContext={"groups"={"component:read"}},
  * )
  * @ORM\Entity(repositoryClass=ComponentRepository::class)
  */
@@ -75,6 +80,11 @@ class Component
      * @ORM\ManyToMany(targetEntity=Benchmark::class, mappedBy="component")
      */
     private $benchmarks;
+
+    /**
+     * @ORM\Column(type="integer", nullable=true)
+     */
+    private $price;
 
     public function __construct()
     {
@@ -221,6 +231,18 @@ class Component
         if ($this->benchmarks->removeElement($benchmark)) {
             $benchmark->removeComponent($this);
         }
+
+        return $this;
+    }
+
+    public function getPrice(): ?int
+    {
+        return $this->price;
+    }
+
+    public function setPrice(?int $price): self
+    {
+        $this->price = $price;
 
         return $this;
     }
