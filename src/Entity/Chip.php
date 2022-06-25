@@ -60,7 +60,7 @@ class Chip
 
     /**
      * @ORM\OneToMany(targetEntity=Component::class, mappedBy="chip")
-     * @Groups({"chip:read", "constructor:item:get"})
+     * @Groups({"chip:item:get", "constructor:item:get"})
      */
     private $components;
 
