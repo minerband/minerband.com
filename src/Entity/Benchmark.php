@@ -34,19 +34,19 @@ class Benchmark
 
     /**
      * @ORM\ManyToMany(targetEntity=Component::class, inversedBy="benchmarks")
-     * @Groups({"benchmark:read"})
+     * @Groups({"benchmark:read", "benchmark:write"})
      */
     private $component;
 
     /**
      * @ORM\Column(type="integer", length=255, nullable=true)
-     * @Groups({"benchmark:read"})
+     * @Groups({"benchmark:read", "benchmark:write"})
      */
     private $hash;
 
     /**
      * @ORM\ManyToOne(targetEntity=User::class, inversedBy="benchmarks")
-     * @Groups({"benchmark:read"})
+     * @Groups({"benchmark:read", "benchmark:write"})
      */
     private $user;
 
@@ -58,7 +58,7 @@ class Benchmark
     /**
      * @ORM\ManyToOne(targetEntity=Coin::class, inversedBy="benchmarks")
      * @ORM\JoinColumn(nullable=false)
-     * @Groups({"benchmark:read"})
+     * @Groups({"benchmark:read", "benchmark:write"})
      */
     private $coin;
 
@@ -126,6 +126,10 @@ class Benchmark
         return $this->createdAt;
     }
 
+    /**
+     * @return string
+     * @Groups({"benchmark:item:get", "user:item:get"})
+     */
     public function getCreatedAtAgo(): string
     {
         return Carbon::instance($this->getCreatedAt())->diffForHumans();
