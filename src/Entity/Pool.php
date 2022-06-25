@@ -7,11 +7,17 @@ use App\Repository\PoolRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Annotation\Groups;
 
 /**
  *  @ApiResource(
  *     collectionOperations={"get"},
- *     itemOperations={"get"}
+ *     itemOperations={
+ *          "get"={
+ *               "normalization_context"={"groups"={"pool:read", "pool:item:get"}}
+ *          }
+ *     },
+ *     normalizationContext={"groups"={"pool:read"}},
  * )
  * @ORM\Entity(repositoryClass=PoolRepository::class)
  */
@@ -26,6 +32,7 @@ class Pool
 
     /**
      * @ORM\Column(type="string", length=255)
+     * @Groups({"benchmark:read"})
      */
     private $name;
 
