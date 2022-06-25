@@ -20,7 +20,6 @@ class AlgorithmCrudController extends AbstractCrudController
     {
         return [
             TextField::new('name'),
-            AssociationField::new('benchmarks'),
         ];
     }   
 }
