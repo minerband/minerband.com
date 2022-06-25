@@ -33,7 +33,7 @@ class Component
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups({"chip:item:get", "component:read", "benchmark:read", "brand:item:get", "constructor:item:get"})
+     * @Groups({"user:item:get", "chip:item:get", "component:read", "benchmark:read", "brand:item:get", "constructor:item:get"})
      */
     private $name;
 
@@ -46,7 +46,7 @@ class Component
     /**
      * @ORM\ManyToOne(targetEntity=Brand::class, inversedBy="components")
      * @ORM\JoinColumn(nullable=false)
-     * @Groups({"component:read"})
+     * @Groups({"user:item:get", "component:read"})
      * @Assert\Valid()
      * @Assert\NotBlank()
      */
@@ -55,7 +55,7 @@ class Component
     /**
      * @ORM\ManyToOne(targetEntity=Chip::class, inversedBy="components")
      * @ORM\JoinColumn(nullable=false)
-     * @Groups({"pool:item:get", "coin:item:get", "component:read", "benchmark:read", "brand:item:get"})
+     * @Groups({"user:item:get", "pool:item:get", "coin:item:get", "component:read", "benchmark:read", "brand:item:get"})
      * @Assert\Valid()
      * @Assert\NotBlank()
      */
