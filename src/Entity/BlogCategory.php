@@ -33,12 +33,13 @@ class BlogCategory
     /**
      * @ORM\Column(type="string", length=255)
      * @Assert\NotBlank()
-     * @Groups("article:read")
+     * @Groups({"article:read", "category:read"})
      */
     private $title;
 
     /**
-     * @ORM\Column(type="string", length=255)
+     * @ORM\Column(type="string", length=255).
+     * @Groups({"category:read"})
      */
     private $description;
 
