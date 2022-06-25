@@ -42,7 +42,7 @@ class BlogArticle
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups({"article:read"})
+     * @Groups({"article:read", "comment:read"})
      * @Assert\NotBlank()
      */
     private $title;
