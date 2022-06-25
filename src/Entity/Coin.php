@@ -32,7 +32,7 @@ class Coin
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups({"benchmark:read"})
+     * @Groups({"benchmark:read", "algorithm:item:get"})
      */
     private $name;
 
@@ -113,6 +113,15 @@ class Coin
         return $this->pools;
     }
 
+    /**
+     * @return int
+     * @Groups({"algorithm:item:get"})
+     */
+    public function getPoolsNumber(): int
+    {
+        return count($this->pools);
+    }
+
     public function addPool(Pool $pool): self
     {
         if (!$this->pools->contains($pool)) {
@@ -138,6 +147,15 @@ class Coin
     public function getBenchmarks(): Collection
     {
         return $this->benchmarks;
+    }
+
+    /**
+     * @return int
+     * @Groups({"algorithm:item:get"})
+     */
+    public function getBenchmarksNumber(): int
+    {
+        return count($this->benchmarks);
     }
 
     public function addBenchmark(Benchmark $benchmark): self
