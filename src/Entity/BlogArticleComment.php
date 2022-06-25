@@ -12,8 +12,16 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * @ApiResource(
- *     collectionOperations={"get", "post"},
- *     itemOperations={"get", "put"},
+ *     collectionOperations={
+ *          "get",
+ *          "post"={
+ *              "denormalization_context"={"groups"={"comment:write", "comment:collection:post"}}
+ *          }
+ *     },
+ *     itemOperations={
+ *          "get",
+ *          "put"
+ *     },
  *     shortName="comments",
  *     normalizationContext={"groups"={"comment:read"}},
  *     denormalizationContext={"groups"={"comment:write"}}
@@ -58,7 +66,7 @@ class BlogArticleComment
     /**
      * @ORM\ManyToOne(targetEntity=BlogArticle::class, inversedBy="blogArticleComments")
      * @ORM\JoinColumn(nullable=false)
-     * @Groups({"comment:read", "comment:write"})
+     * @Groups({"comment:read", "comment:collection:post"})
      * @Assert\Valid()
      * @Assert\NotBlank()
      */
