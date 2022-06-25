@@ -126,6 +126,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
         $this->createdAt = new \DateTime();
         $this->updatedAt = new \DateTime();
+        $this->lastConnexionAt = new \DateTime();
 
         $this->avatarUrl = "https://robohash.org/".$this->username;
     }
@@ -375,10 +376,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->lastConnexionAt;
     }
 
-    public function setLastConnexionAt(\DateTimeInterface $lastConnexionAt): self
+    public function getLastConnexionAtAgo(): string
     {
-        $this->lastConnexionAt = $lastConnexionAt;
-
-        return $this;
+        return Carbon::instance($this->getLastConnexionAt())->diffForHumans();
     }
 }
