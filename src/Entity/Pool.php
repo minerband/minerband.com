@@ -32,12 +32,13 @@ class Pool
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups({"benchmark:read"})
+     * @Groups({"benchmark:read", "pool:read"})
      */
     private $name;
 
     /**
      * @ORM\Column(type="datetime")
+     * @Groups({"pool:read"})
      */
     private $foundedAt;
 
