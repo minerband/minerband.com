@@ -42,54 +42,51 @@ class BlogArticle
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups({"article:read", "article:write"})
+     * @Groups({"article:read"})
      * @Assert\NotBlank()
      */
     private $title;
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups({"article:read", "article:write"})
+     * @Groups({"article:item:get"})
      * @Assert\NotBlank()
      */
     private $content;
 
     /**
      * @ORM\ManyToMany(targetEntity=BlogCategory::class, inversedBy="blogArticles")
-     * @Groups({"article:read", "article:write"})
+     * @Groups({"article:read"})
      */
     private $category;
 
     /**
      * @ORM\ManyToMany(targetEntity=User::class, inversedBy="blogArticles")
      * @ORM\JoinColumn(nullable=false)
-     * @Groups({"article:read", "article:write"})
+     * @Groups({"article:item:get"})
      * @Assert\NotBlank()
      */
     private $author;
 
     /**
      * @ORM\Column(type="datetime")
-     * @Groups({"article:read"})
      */
     private $createdAt;
 
     /**
      * @ORM\Column(type="datetime")
-     * @Groups({"article:read"})
      */
     private $updatedAt;
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups({"article:read", "article:write"})
      * @Assert\NotBlank()
      */
     private $imageName;
 
     /**
      * @ORM\OneToMany(targetEntity=BlogArticleComment::class, mappedBy="blogArticle")
-     * @Groups({"article:read"})
+     * @Groups({"article:item:get"})
      */
     private $blogArticleComments;
 
@@ -142,6 +139,7 @@ class BlogArticle
      * @param string $content
      * @return $this
      * @SerializedName("description")
+     * @Groups("article:read")
      */
     public function getTextContent(string $content): self
     {
@@ -149,6 +147,11 @@ class BlogArticle
 
         return $this;
     }
+
+    /**
+     * @return string|null
+     * @Groups("article:read")
+     */
 
     public function getShortContent(): ?string
     {
