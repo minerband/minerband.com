@@ -61,6 +61,7 @@ class BlogArticleComment
      * @ORM\JoinColumn(nullable=false)
      * @Groups({"comment:read", "comment:write"})
      * @Assert\Valid()
+     * @Assert\NotBlank()
      */
     private $blogArticle;
 
