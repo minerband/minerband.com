@@ -81,13 +81,21 @@ class BlogArticleComment
         return $this->content;
     }
 
+    public function setContent(string $content): self
+    {
+        $this->content = $content;
+
+        return $this;
+    }
+
     /**
      * @param string $content
      * @return $this
      * @SerializedName("description")
+     * @Groups({"comment:read", "articles:read"})
      */
 
-    public function setTextContent(string $content): self
+    public function getTextContent(string $content): self
     {
         $this->content = nl2br($content);
 
