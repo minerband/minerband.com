@@ -55,13 +55,6 @@ class Benchmark
     private $createdAt;
 
     /**
-     * @ORM\ManyToOne(targetEntity=Algorithm::class, inversedBy="benchmarks")
-     * @ORM\JoinColumn(nullable=false)
-     * @Groups({"benchmark:read"})
-     */
-    private $algorithm;
-
-    /**
      * @ORM\ManyToOne(targetEntity=Coin::class, inversedBy="benchmarks")
      * @ORM\JoinColumn(nullable=false)
      * @Groups({"benchmark:read"})
@@ -134,18 +127,6 @@ class Benchmark
     public function setCreatedAt(\DateTimeInterface $createdAt): self
     {
         $this->createdAt = $createdAt;
-
-        return $this;
-    }
-
-    public function getAlgorithm(): ?Algorithm
-    {
-        return $this->algorithm;
-    }
-
-    public function setAlgorithm(Algorithm $algorithm): self
-    {
-        $this->algorithm = $algorithm;
 
         return $this;
     }
