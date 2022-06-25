@@ -10,12 +10,18 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Serializer\Annotation\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  *  @ApiResource(
  *     collectionOperations={"get"},
- *     itemOperations={"get"}
+ *     itemOperations={
+ *          "get"={
+ *               "normalization_context"={"groups"={"chip:read", "chip:item:get"}}
+ *          }
+ *     },
+ *     normalizationContext={"groups"={"chip:read"}},
  * )
  * @ORM\Entity(repositoryClass=ChipRepository::class)
  * @UniqueEntity(fields={"name"}, message="Cette puce est déjà répertiorié")
@@ -33,12 +39,14 @@ class Chip
     /**
      * @ORM\Column(type="string", length=255)
      * @Assert\NotBlank()
+     * @Groups({"chip:read"})
      */
     private $name;
 
     /**
      * @ORM\ManyToOne(targetEntity=Constructor::class, inversedBy="chips")
      * @ORM\JoinColumn(nullable=false)
+     * @Groups({"chip:read"})
      * @Assert\NotBlank()
      * @Assert\Valid()
      */
@@ -46,11 +54,13 @@ class Chip
 
     /**
      * @ORM\Column(type="datetime")
+     * @Groups({"chip:read"})
      */
     private $productedAt;
 
     /**
      * @ORM\OneToMany(targetEntity=Component::class, mappedBy="chip")
+     * @Groups({"chip:read"})
      */
     private $components;
 
