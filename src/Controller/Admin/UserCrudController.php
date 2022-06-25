@@ -29,6 +29,7 @@ class UserCrudController extends AbstractCrudController
             TextEditorField::new('biography'),
             DateTimeField::new('createdAt')->hideOnForm(),
             DateTimeField::new('updatedAt')->hideOnForm(),
+            DateTimeField::new('lastConnexionAt')->hideOnForm(),
         ];
     }
 }
