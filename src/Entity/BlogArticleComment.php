@@ -33,6 +33,7 @@ class BlogArticleComment
      * @ORM\Column(type="text")
      * @Groups({"comment:read", "comment:write", "article:item:get"})
      * @Assert\Valid()
+     * @Assert\NotBlank()
      */
     private $content;
 
