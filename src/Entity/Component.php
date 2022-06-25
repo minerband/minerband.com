@@ -98,8 +98,7 @@ class Component
 
     /**
      * @ORM\Column(type="integer", nullable=true)
-     * @Groups({"component:read"})
-     * @Groups({"component:item:get"})
+     * @Groups({"component:read", "component:item:get"})
      */
     private $price;
 
