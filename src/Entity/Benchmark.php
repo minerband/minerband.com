@@ -29,19 +29,19 @@ class Benchmark
      * @ORM\Id
      * @ORM\GeneratedValue
      * @ORM\Column(type="integer")
-     * @Groups({"pool:item:get", "coin:item:get"})
+     * @Groups({"user:item:get", "pool:item:get", "coin:item:get"})
      */
     private $id;
 
     /**
      * @ORM\ManyToMany(targetEntity=Component::class, inversedBy="benchmarks")
-     * @Groups({"pool:item:get", "coin:item:get", "benchmark:read", "benchmark:write"})
+     * @Groups({"user:item:get", "pool:item:get", "coin:item:get", "benchmark:read", "benchmark:write"})
      */
     private $component;
 
     /**
      * @ORM\Column(type="integer", length=255, nullable=true)
-     * @Groups({"benchmark:read", "benchmark:write"})
+     * @Groups({"user:item:get", "benchmark:read", "benchmark:write"})
      */
     private $hash;
 
