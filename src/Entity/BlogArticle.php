@@ -12,6 +12,7 @@ use Doctrine\ORM\Mapping as ORM;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
 use Symfony\Component\Serializer\Annotation\Groups;
 use Symfony\Component\Serializer\Annotation\SerializedName;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * @ApiResource(
@@ -43,12 +44,14 @@ class BlogArticle
     /**
      * @ORM\Column(type="string", length=255)
      * @Groups({"article:read", "article:write"})
+     * @Assert\NotBlank()
      */
     private $title;
 
     /**
      * @ORM\Column(type="string", length=255)
      * @Groups({"article:read", "article:write"})
+     * @Assert\NotBlank()
      */
     private $content;
 
@@ -62,6 +65,7 @@ class BlogArticle
      * @ORM\ManyToMany(targetEntity=User::class, inversedBy="blogArticles")
      * @ORM\JoinColumn(nullable=false)
      * @Groups({"article:read", "article:write"})
+     * @Assert\NotBlank()
      */
     private $author;
 
@@ -93,6 +97,7 @@ class BlogArticle
      * @ORM\ManyToOne(targetEntity=BlogArticleStatus::class)
      * @ORM\JoinColumn(nullable=false)
      * @Groups({"article:read"})
+     * @Assert\NotBlank()
      */
     private $status;
 
