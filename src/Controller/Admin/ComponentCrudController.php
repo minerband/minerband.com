@@ -23,14 +23,15 @@ class ComponentCrudController extends AbstractCrudController
     {
         return [
             TextField::new('name'),
-            IntegerField::new('freqOc'),
             AssociationField::new('brand'),
             AssociationField::new('chip'),
+            IntegerField::new('price'),
+            DateTimeField::new('productedAt'),
             IntegerField::new('freqBase'),
+            IntegerField::new('freqOc'),
             IntegerField::new('bandwidth'),
             IntegerField::new('memoryInterface'),
             IntegerField::new('power'),
-            DateTimeField::new('productedAt'),
         ];
     }
 
