@@ -16,7 +16,12 @@ use Symfony\Component\Validator\Constraints as Assert;
 /**
  *  @ApiResource(
  *     collectionOperations={"get"},
- *     itemOperations={"get"}
+ *     itemOperations={
+ *          "get"={
+ *               "normalization_context"={"groups"={"constructor:read", "constructor:item:get"}}
+ *          }
+ *     },
+ *     normalizationContext={"groups"={"constructor:read"}},
  * )
  * @ORM\Entity(repositoryClass=ConstructorRepository::class)
  * @UniqueEntity(fields={"name"}, message="Ce constructeur est déjà répertiorié")
@@ -34,17 +39,19 @@ class Constructor
     /**
      * @ORM\Column(type="string", length=255)
      * @Assert\NotBlank()
-     * @Groups({"chip:read"})
+     * @Groups({"constructor:read", "chip:read"})
      */
     private $name;
 
     /**
      * @ORM\Column(type="string", length=255, nullable=true)
+     * @Groups({"constructor:item:get"})
      */
     private $description;
 
     /**
      * @ORM\OneToMany(targetEntity=Chip::class, mappedBy="constructor")
+     * @Groups({"constructor:item:get"})
      */
     private $chips;
 
