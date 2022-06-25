@@ -36,7 +36,7 @@ class Algorithm
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups({"benchmark:read", "algorithm:read"})
+     * @Groups({"coin:read", "benchmark:read", "algorithm:read"})
      */
     private $name;
 
