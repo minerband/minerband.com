@@ -22,8 +22,6 @@ class BlogArticleCommentCrudController extends AbstractCrudController
             TextEditorField::new('content'),
             AssociationField::new('blogArticle', 'Blog Article'),
             AssociationField::new('author'),
-            DateTimeField::new('created_at')->setValue(new \DateTime),
-            DateTimeField::new('updated_at')->setValue(new \DateTime),
         ];
     }
 }
