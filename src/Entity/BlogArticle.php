@@ -138,8 +138,8 @@ class BlogArticle
     /**
      * @param string $content
      * @return $this
-     * @SerializedName("description")
-     * @Groups("article:read")
+     * @SerializedName("content")
+     * @Groups("article:item:get")
      */
     public function getTextContent(string $content): self
     {
