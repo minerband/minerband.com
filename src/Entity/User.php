@@ -93,7 +93,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     /**
      * @ORM\Column(type="text", nullable=true)
-     * @Groups({"user:item:get", "user:write"})
+     * @Groups({"user:item:get", "user:write", "benchmark:read"})
      */
     private $biography;
 
@@ -362,7 +362,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     /**
      * @return string
-     * @Groups({"user:item:get"})
+     * @Groups({"user:item:get", "benchmark:read"})
      */
     public function getCreatedAtAgo(): string
     {
