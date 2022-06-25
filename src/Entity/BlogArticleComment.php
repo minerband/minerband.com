@@ -59,7 +59,7 @@ class BlogArticleComment
     /**
      * @ORM\ManyToOne(targetEntity=BlogArticle::class, inversedBy="blogArticleComments")
      * @ORM\JoinColumn(nullable=false)
-     * @Groups("comment:read")
+     * @Groups({"comment:read", "comment:write"})
      * @Assert\Valid()
      */
     private $blogArticle;
