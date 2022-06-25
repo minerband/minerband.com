@@ -20,7 +20,8 @@ use Symfony\Component\Validator\Constraints as Assert;
  *     },
  *     itemOperations={
  *          "get",
- *          "put"
+ *          "put",
+ *          "delete"
  *     },
  *     shortName="comments",
  *     normalizationContext={"groups"={"comment:read"}},
