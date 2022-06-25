@@ -50,6 +50,7 @@ class Coin
 
     /**
      * @ORM\OneToMany(targetEntity=Benchmark::class, mappedBy="coin")
+     * @Groups({"coin:item:get"})
      */
     private $benchmarks;
 
