@@ -11,7 +11,13 @@ use Doctrine\ORM\Mapping as ORM;
 /**
  *  @ApiResource(
  *     collectionOperations={"get","post"},
- *     itemOperations={"get"}
+ *     itemOperations={
+ *          "get"={
+ *               "normalization_context"={"groups"={"benchmark:read", "benchmark:item:get"}}
+ *          }
+ *     },
+ *     normalizationContext={"groups"={"benchmark:read"}},
+ *     denormalizationContext={"groups"={"benchmark:write"}},
  * )
  * @ORM\Entity(repositoryClass=BenchmarkRepository::class)
  */
