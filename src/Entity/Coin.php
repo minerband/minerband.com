@@ -44,6 +44,7 @@ class Coin
 
     /**
      * @ORM\ManyToMany(targetEntity=Pool::class, mappedBy="coin")
+     * @Groups({"coin:item:get"})
      */
     private $pools;
 
