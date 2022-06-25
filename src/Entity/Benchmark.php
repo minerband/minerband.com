@@ -7,6 +7,7 @@ use App\Repository\BenchmarkRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Annotation\Groups;
 
 /**
  *  @ApiResource(
@@ -32,16 +33,19 @@ class Benchmark
 
     /**
      * @ORM\ManyToMany(targetEntity=Component::class, inversedBy="benchmarks")
+     * @Groups({"benchmark:read"})
      */
     private $component;
 
     /**
      * @ORM\Column(type="integer", length=255, nullable=true)
+     * @Groups({"benchmark:read"})
      */
     private $hash;
 
     /**
      * @ORM\ManyToOne(targetEntity=User::class, inversedBy="benchmarks")
+     * @Groups({"benchmark:read"})
      */
     private $user;
 
@@ -52,13 +56,15 @@ class Benchmark
 
     /**
      * @ORM\ManyToOne(targetEntity=Algorithm::class, inversedBy="benchmarks")
-     *  @ORM\JoinColumn(nullable=false)
+     * @ORM\JoinColumn(nullable=false)
+     * @Groups({"benchmark:read"})
      */
     private $algorithm;
 
     /**
      * @ORM\ManyToOne(targetEntity=Coin::class, inversedBy="benchmarks")
-     *  @ORM\JoinColumn(nullable=false)
+     * @ORM\JoinColumn(nullable=false)
+     * @Groups({"benchmark:read"})
      */
     private $coin;
 
