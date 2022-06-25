@@ -99,6 +99,15 @@ class Pool
         return $this->coin;
     }
 
+    /**
+     * @return int
+     * @Groups({"pool:read"})
+     */
+    public function getCoinNumber(): int
+    {
+        return count($this->coin);
+    }
+
     public function addCoin(Coin $coin): self
     {
         if (!$this->coin->contains($coin)) {
