@@ -222,6 +222,10 @@ class BlogArticle
         return $this->createdAt;
     }
 
+    /**
+     * @return string
+     * @Groups({"article:item:get"})
+     */
     public function getCreatedAtAgo(): string
     {
         return Carbon::instance($this->getCreatedAt())->diffForHumans();
@@ -232,6 +236,10 @@ class BlogArticle
         return $this->updatedAt;
     }
 
+    /**
+     * @return string
+     * @Groups({"article:item:get"})
+     */
     public function getUpdatedAtAgo(): string
     {
         return Carbon::instance($this->getUpdatedAt())->diffForHumans();
