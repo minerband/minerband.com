@@ -11,12 +11,18 @@ use Doctrine\Common\Collections\Collection;
 use ApiPlatform\Core\Annotation\ApiResource;
 use Doctrine\Common\Collections\ArrayCollection;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Serializer\Annotation\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  *  @ApiResource(
  *     collectionOperations={"get"},
- *     itemOperations={"get"}
+ *     itemOperations={
+ *          "get"={
+ *               "normalization_context"={"groups"={"brand:read", "brand:item:get"}}
+ *          }
+ *     },
+ *     normalizationContext={"groups"={"brand:read"}},
  * )
  * @ORM\Entity(repositoryClass=BrandRepository::class)
  * @UniqueEntity(fields={"name"}, message="Cette marque est déjà répertioriée")
@@ -39,11 +45,13 @@ class Brand
 
     /**
      * @ORM\Column(type="string", length=255, nullable=true)
+     * @Groups({"brand:item:get"})
      */
     private $description;
 
     /**
      * @ORM\OneToMany(targetEntity=Component::class, mappedBy="brand")
+     * @Groups({"brand:item:get"})
      */
     private $components;
 
