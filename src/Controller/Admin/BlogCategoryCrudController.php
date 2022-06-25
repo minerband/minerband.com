@@ -20,8 +20,6 @@ class BlogCategoryCrudController extends AbstractCrudController
         return [
             TextField::new('title'),
             TextEditorField::new('description'),
-            DateTimeField::new('created_at')->setValue(new \DateTime),
-            DateTimeField::new('updated_at')->setValue(new \DateTime),
         ];
     }
 }
