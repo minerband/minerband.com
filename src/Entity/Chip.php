@@ -39,14 +39,14 @@ class Chip
     /**
      * @ORM\Column(type="string", length=255)
      * @Assert\NotBlank()
-     * @Groups({"chip:read"})
+     * @Groups({"chip:read", "constructor:item:get"})
      */
     private $name;
 
     /**
      * @ORM\ManyToOne(targetEntity=Constructor::class, inversedBy="chips")
      * @ORM\JoinColumn(nullable=false)
-     * @Groups({"chip:read"})
+     * @Groups({"chip:read", "constructor:item:get"})
      * @Assert\NotBlank()
      * @Assert\Valid()
      */
@@ -54,7 +54,7 @@ class Chip
 
     /**
      * @ORM\Column(type="datetime")
-     * @Groups({"chip:read"})
+     * @Groups({"chip:read", "constructor:item:get"})
      */
     private $productedAt;
 
