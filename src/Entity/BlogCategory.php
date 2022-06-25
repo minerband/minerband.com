@@ -60,6 +60,9 @@ class BlogCategory
     public function __construct()
     {
         $this->blogArticles = new ArrayCollection();
+
+        $this->createdAt = new \DateTime();
+        $this->updatedAt = new \DateTime();
     }
 
     public function getId(): ?int
