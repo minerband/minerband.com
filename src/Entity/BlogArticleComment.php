@@ -48,13 +48,11 @@ class BlogArticleComment
 
     /**
      * @ORM\Column(type="datetime")
-     * @Groups("comment:read")
      */
     private $createdAt;
 
     /**
      * @ORM\Column(type="datetime")
-     * @Groups("comment:read")
      */
     private $updatedAt;
 
