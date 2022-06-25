@@ -88,7 +88,6 @@ class Component
 
     /**
      * @ORM\ManyToMany(targetEntity=Benchmark::class, mappedBy="component")
-     * @Groups({"component:item:get"})
      */
     private $benchmarks;
 
