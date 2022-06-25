@@ -421,7 +421,7 @@
 
 <script>
 export default {
-  name: "poolPage"
+  name: "algorithmPage"
 }
 </script>
 
