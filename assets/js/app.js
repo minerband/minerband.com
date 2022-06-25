@@ -25,6 +25,7 @@ import coin from "../vue/pages/coin";
 import profile from "../vue/pages/profile";
 import compare from "../vue/pages/compare";
 import algorithm from "@/vue/pages/algorithm";
+import singleAlgorithm from "@/vue/pages/singleAlgorithm";
 
 const routes = [
     {name: 'homePage', path: '/', component: homepage},
@@ -49,7 +50,7 @@ const routes = [
     {name: 'coinPage', path: '/coins', component: coin},
     {name: 'singleCoin', path: '/coins/:slug', component: singleCoin},
     {name: 'algorithmPage', path: '/algorithms', component: algorithm},
-    {name: 'singleAlgorithm', path: '/algorithms/:slug', component: singleCoin},
+    {name: 'singleAlgorithm', path: '/algorithms/:slug', component: singleAlgorithm},
     {name: 'downloadPage', path: '/download', component: download},
     {name: 'blogPage', path: '/blog', component: blog},
     {name: 'singleArticle', path: '/blog/:slug', component: article},
