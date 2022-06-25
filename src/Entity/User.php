@@ -42,7 +42,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     /**
      * @ORM\Column(type="string", length=180, unique=true)
-     * @Groups({"user:read", "user:write", "comment:read", "article:read"})
+     * @Groups({"user:read", "user:write", "comment:read", "article:read", "benchmark:read"})
      * @Assert\NotBlank()
      */
     private $username;
