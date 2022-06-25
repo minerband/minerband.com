@@ -49,7 +49,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     /**
      * @ORM\Column(type="string", length=255, unique=true)
-     * @Groups({"user:read", "user:write"})
+     * @Groups({"user:item:get", "user:write"})
      * @Assert\NotBlank()
      * @Assert\Email()
      */
@@ -70,11 +70,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     /**
      * @ORM\ManyToMany(targetEntity=BlogArticle::class, mappedBy="author")
+     * @Groups({"user:item:get"})
      */
     private $blogArticles;
 
     /**
      * @ORM\OneToMany(targetEntity=BlogArticleComment::class, mappedBy="author")
+     * @Groups({"user:item:get"})
      */
     private $blogArticleComments;
 
@@ -85,11 +87,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     /**
      * @ORM\OneToMany(targetEntity=Benchmark::class, mappedBy="user")
+     * @Groups({"user:item:get"})
      */
     private $benchmarks;
 
     /**
      * @ORM\Column(type="text", nullable=true)
+     * @Groups({"user:item:get", "user:write"})
      */
     private $biography;
 
@@ -356,6 +360,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->createdAt;
     }
 
+    /**
+     * @return string
+     * @Groups({"user:item:get"})
+     */
     public function getCreatedAtAgo(): string
     {
         return Carbon::instance($this->getCreatedAt())->diffForHumans();
@@ -366,6 +374,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->updatedAt;
     }
 
+    /**
+     * @return string
+     * @Groups({"user:item:get"})
+     */
     public function getUpdatedAtAgo(): string
     {
         return Carbon::instance($this->getUpdatedAt())->diffForHumans();
@@ -376,6 +388,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->lastConnexionAt;
     }
 
+    /**
+     * @return string
+     * @Groups({"user:item:get"})
+     */
     public function getLastConnexionAtAgo(): string
     {
         return Carbon::instance($this->getLastConnexionAt())->diffForHumans();
