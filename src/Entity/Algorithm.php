@@ -47,7 +47,6 @@ class Algorithm
 
     public function __construct()
     {
-        $this->benchmarks = new ArrayCollection();
         $this->coins = new ArrayCollection();
     }
     public function __toString()
