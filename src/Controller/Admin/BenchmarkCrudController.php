@@ -21,13 +21,11 @@ class BenchmarkCrudController extends AbstractCrudController
     public function configureFields(string $pageName): iterable
     {
         return [
-            AssociationField::new('component'),
-            IntegerField::new('hash'),
             AssociationField::new('user'),
-            DateTimeField::new('createdAt'),
-            AssociationField::new('algorithm'),
+            IntegerField::new('hash'),
+            AssociationField::new('component'),
             AssociationField::new('coin'),
-
+            DateTimeField::new('createdAt')->hideOnForm(),
         ];
     }
 }
