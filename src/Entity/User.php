@@ -42,7 +42,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     /**
      * @ORM\Column(type="string", length=180, unique=true)
-     * @Groups({"user:read", "user:write", "comment:read", "article:read", "benchmark:read"})
+     * @Groups({"user:read", "user:write", "comment:read", "article:read", "benchmark:item:get"})
      * @Assert\NotBlank()
      */
     private $username;
@@ -93,13 +93,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     /**
      * @ORM\Column(type="text", nullable=true)
-     * @Groups({"user:item:get", "user:write", "benchmark:read"})
+     * @Groups({"user:item:get", "user:write", "benchmark:item:get"})
      */
     private $biography;
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups({"user:item:get", "benchmark:read", "comment:read", "article:read"})
+     * @Groups({"user:item:get", "benchmark:item:get", "comment:read", "article:read"})
      */
     private $avatarUrl;
 
@@ -308,6 +308,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getBenchmarks(): Collection
     {
         return $this->benchmarks;
+    }
+
+    /**
+     * @return int
+     * @Groups({"user:read", "benchmark:item:get"})
+     */
+    public function getBenchmarksNumber(): int
+    {
+        return count($this->benchmarks);
     }
 
     public function addBenchmark(Benchmark $benchmark): self
