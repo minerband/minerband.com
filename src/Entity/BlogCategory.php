@@ -8,6 +8,7 @@ use Carbon\Carbon;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Annotation\SerializedName;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
@@ -92,6 +93,27 @@ class BlogCategory
         $this->description = $description;
 
         return $this;
+    }
+
+    /**
+     * @param string $description
+     * @return $this
+     * @SerializedName("description")
+     */
+    public function getTextDescription(string $description): self
+    {
+        $this->description = nl2br($description);
+
+        return $this;
+    }
+
+    public function getShortDescription(): ?string
+    {
+        if (strlen($this->description) < 40) {
+            return $this->description;
+        }
+
+        return substr($this->description, 0, 40) . '...';
     }
 
     public function getCreatedAt(): ?\DateTimeInterface
