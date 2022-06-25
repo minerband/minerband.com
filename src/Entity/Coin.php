@@ -32,13 +32,13 @@ class Coin
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups({"coin:read", "benchmark:read", "algorithm:item:get"})
+     * @Groups({"pool:item:get", "coin:read", "benchmark:read", "algorithm:item:get"})
      */
     private $name;
 
     /**
      * @ORM\ManyToMany(targetEntity=Algorithm::class, inversedBy="coins")
-     * @Groups({"coin:read", "benchmark:read"})
+     * @Groups({"pool:item:get", "coin:read", "benchmark:read"})
      */
     private $algorithm;
 
@@ -117,7 +117,7 @@ class Coin
 
     /**
      * @return int
-     * @Groups({"coin:read", "algorithm:item:get"})
+     * @Groups({"pool:item:get", "coin:read", "algorithm:item:get"})
      */
     public function getPoolsNumber(): int
     {
@@ -153,7 +153,7 @@ class Coin
 
     /**
      * @return int
-     * @Groups({"coin:read", "algorithm:item:get"})
+     * @Groups({"pool:item:get", "coin:read", "algorithm:item:get"})
      */
     public function getBenchmarksNumber(): int
     {
