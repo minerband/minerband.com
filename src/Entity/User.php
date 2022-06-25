@@ -372,7 +372,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     /**
      * @return string
-     * @Groups({"user:item:get", "benchmark:read"})
+     * @Groups({"user:item:get", "benchmark:item:get"})
      */
     public function getCreatedAtAgo(): string
     {
