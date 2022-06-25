@@ -108,6 +108,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     private $updatedAt;
 
+    /**
+     * @ORM\Column(type="datetime", nullable=true)
+     */
+    private $lastConnexionAt;
+
     public function __toString()
     {
         return $this->username;
@@ -363,5 +368,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getUpdatedAtAgo(): string
     {
         return Carbon::instance($this->getUpdatedAt())->diffForHumans();
+    }
+
+    public function getLastConnexionAt(): ?\DateTimeInterface
+    {
+        return $this->lastConnexionAt;
+    }
+
+    public function setLastConnexionAt(\DateTimeInterface $lastConnexionAt): self
+    {
+        $this->lastConnexionAt = $lastConnexionAt;
+
+        return $this;
     }
 }
