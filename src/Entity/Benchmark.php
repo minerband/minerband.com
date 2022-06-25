@@ -65,6 +65,7 @@ class Benchmark
     /**
      * @ORM\ManyToOne(targetEntity=Pool::class, inversedBy="benchmarks")
      * @ORM\JoinColumn(nullable=false)
+     * @Groups({"benchmark:read", "benchmark:write"})
      */
     private $pool;
 
