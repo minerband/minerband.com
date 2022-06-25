@@ -66,7 +66,7 @@ class BlogArticleComment
     /**
      * @ORM\ManyToOne(targetEntity=BlogArticle::class, inversedBy="blogArticleComments")
      * @ORM\JoinColumn(nullable=false)
-     * @Groups({"comment:read", "comment:collection:post"})
+     * @Groups({"comment:read", "comment:collection:post", "user:item:get"})
      * @Assert\Valid()
      * @Assert\NotBlank()
      */
