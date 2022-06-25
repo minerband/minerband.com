@@ -33,7 +33,7 @@ class Component
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups({"component:read"})
+     * @Groups({"component:read", "benchmark:read"})
      */
     private $name;
 
@@ -55,7 +55,7 @@ class Component
     /**
      * @ORM\ManyToOne(targetEntity=Chip::class, inversedBy="components")
      * @ORM\JoinColumn(nullable=false)
-     * @Groups({"component:read"})
+     * @Groups({"component:read", "benchmark:read"})
      * @Assert\Valid()
      * @Assert\NotBlank()
      */
