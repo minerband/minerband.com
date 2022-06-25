@@ -55,7 +55,7 @@ class Component
     /**
      * @ORM\ManyToOne(targetEntity=Chip::class, inversedBy="components")
      * @ORM\JoinColumn(nullable=false)
-     * @Groups({"component:read", "benchmark:read", "brand:item:get", "constructor:item:get"})
+     * @Groups({"coin:item:get", "component:read", "benchmark:read", "brand:item:get", "constructor:item:get"})
      * @Assert\Valid()
      * @Assert\NotBlank()
      */
