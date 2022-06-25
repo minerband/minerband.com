@@ -39,7 +39,7 @@ class Constructor
     /**
      * @ORM\Column(type="string", length=255)
      * @Assert\NotBlank()
-     * @Groups({"constructor:read", "chip:read"})
+     * @Groups({"constructor:read", "chip:read", "component:read"})
      */
     private $name;
 
