@@ -62,6 +62,12 @@ class Benchmark
      */
     private $coin;
 
+    /**
+     * @ORM\ManyToOne(targetEntity=Pool::class, inversedBy="benchmarks")
+     * @ORM\JoinColumn(nullable=false)
+     */
+    private $pool;
+
     public function __construct()
     {
         $this->component = new ArrayCollection();
@@ -143,6 +149,18 @@ class Benchmark
     public function setCoin(Coin $coin): self
     {
         $this->coin = $coin;
+
+        return $this;
+    }
+
+    public function getPool(): ?Pool
+    {
+        return $this->pool;
+    }
+
+    public function setPool(?Pool $pool): self
+    {
+        $this->pool = $pool;
 
         return $this;
     }
