@@ -39,7 +39,7 @@ class Chip
     /**
      * @ORM\Column(type="string", length=255)
      * @Assert\NotBlank()
-     * @Groups({"coin:item:get", "chip:read", "constructor:item:get", "component:read", "benchmark:read", "brand:item:get"})
+     * @Groups({"pool:item:get", "coin:item:get", "chip:read", "constructor:item:get", "component:read", "benchmark:read", "brand:item:get"})
      */
     private $name;
 
