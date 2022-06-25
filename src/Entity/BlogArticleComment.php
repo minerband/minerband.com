@@ -39,7 +39,7 @@ class BlogArticleComment
 
     /**
      * @ORM\Column(type="text")
-     * @Groups({"comment:read", "comment:write", "article:item:get"})
+     * @Groups({"comment:read", "comment:write", "article:item:get", "user:item:get"})
      * @Assert\NotBlank()
      */
     private $content;
