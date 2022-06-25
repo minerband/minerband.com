@@ -4,6 +4,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\BlogCategory;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
@@ -19,6 +20,8 @@ class BlogCategoryCrudController extends AbstractCrudController
         return [
             TextField::new('title'),
             TextEditorField::new('description'),
+            DateTimeField::new('created_at')->hideOnForm(),
+            DateTimeField::new('updated_at')->hideOnForm(),
         ];
     }
 }
