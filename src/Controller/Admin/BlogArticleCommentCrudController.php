@@ -22,6 +22,8 @@ class BlogArticleCommentCrudController extends AbstractCrudController
             TextEditorField::new('content'),
             AssociationField::new('blogArticle', 'Blog Article'),
             AssociationField::new('author'),
+            DateTimeField::new('created_at')->hideOnForm(),
+            DateTimeField::new('updated_at')->hideOnForm(),
         ];
     }
 }
