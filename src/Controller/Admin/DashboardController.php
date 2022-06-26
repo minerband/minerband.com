@@ -5,6 +5,7 @@ namespace App\Controller\Admin;
 use App\Entity\Algorithm;
 use App\Entity\Benchmark;
 use App\Entity\Chip;
+use App\Entity\Posts;
 use App\Entity\User;
 use App\Entity\Brand;
 use App\Entity\Component;
@@ -41,8 +42,7 @@ class DashboardController extends AbstractDashboardController
     {
         return [
             MenuItem::linkToDashboard('Dashboard', 'fa fa-dashboard'),
-            MenuItem::section(),
-
+            MenuItem::linkToCrud('Posts', 'fa fa-users', Posts::class),
             MenuItem::subMenu('Utilisateurs', 'fa fa-user')->setSubItems([
                 MenuItem::linkToCrud('Tous les utilisateurs', 'fa fa-users', User::class),
                 MenuItem::linkToCrud('Ajouter un nouvel utilisateur', 'fa fa-plus', User::class)
