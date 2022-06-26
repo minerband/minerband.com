@@ -2,10 +2,24 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Core\Annotation\ApiResource;
 use App\Repository\PostsRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Annotation\Groups;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
+ *  @ApiResource(
+ *     collectionOperations={},
+ *     itemOperations={
+ *          "get"={
+ *               "normalization_context"={"groups"={"posts:read", "posts:item:get"}}
+ *          }
+ *     },
+ *     normalizationContext={"groups"={"posts:read"}},
+ *     shortName="posts",
+ * )
+
  * @ORM\Entity(repositoryClass=PostsRepository::class)
  */
 class Posts
@@ -19,11 +33,15 @@ class Posts
 
     /**
      * @ORM\Column(type="string", length=255)
+     * @Groups({"posts:item:get"})
+     * @Assert\NotBlank()
      */
     private $title;
 
     /**
      * @ORM\Column(type="text")
+     * @Groups({"posts:item:get"})
+     * @Assert\NotBlank()
      */
     private $content;
 
@@ -46,7 +64,13 @@ class Posts
     /**
      * @ORM\Column(type="boolean")
      */
-    private $isPublished;
+    private $isPublished = false;
+
+    public function __construct()
+    {
+        $this->createdAt = new \DateTime();
+        $this->updatedAt = new \DateTime();
+    }
 
     public function getId(): ?int
     {
@@ -94,23 +118,9 @@ class Posts
         return $this->createdAt;
     }
 
-    public function setCreatedAt(\DateTimeInterface $createdAt): self
-    {
-        $this->createdAt = $createdAt;
-
-        return $this;
-    }
-
     public function getUpdatedAt(): ?\DateTimeInterface
     {
         return $this->updatedAt;
-    }
-
-    public function setUpdatedAt(\DateTimeInterface $updatedAt): self
-    {
-        $this->updatedAt = $updatedAt;
-
-        return $this;
     }
 
     public function isIsPublished(): ?bool
