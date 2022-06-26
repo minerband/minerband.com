@@ -6,6 +6,7 @@ use App\Entity\Posts;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
@@ -22,9 +23,9 @@ class PostsCrudController extends AbstractCrudController
             TextField::new('title'),
             TextEditorField::new('content'),
             BooleanField::new('is_published'),
-            AssociationField::new('author')->hideOnForm(),
-            AssociationField::new('created_at')->hideOnForm(),
-            AssociationField::new('updated_at')->hideOnForm(),
+            AssociationField::new('author'),
+            DateTimeField::new('created_at')->hideOnForm(),
+            DateTimeField::new('updated_at')->hideOnForm(),
         ];
     }
 }
