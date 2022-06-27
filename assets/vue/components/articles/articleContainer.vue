@@ -8,6 +8,7 @@
         Aucun article trouvé
       </span>
     <article-card
+        class="flex w-full"
         v-for="(article, index) in articles"
         v-show="!loading"
         :key="index"

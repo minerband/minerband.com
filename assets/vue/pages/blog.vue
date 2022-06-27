@@ -13,12 +13,11 @@
         </h1>
       </div>
 
-      <div class="grid grid-cols-1 xl:grid-cols-3 md:grid-cols-2 gap-8 md:gap-3">
-        <article-container
+      <article-container
+          class="grid grid-cols-1 xl:grid-cols-3 md:grid-cols-2 gap-8 md:gap-3"
           :loading="loading"
           :articles="articles"
-        />
-      </div>
+      />
     </div>
   </div>
 </template>
