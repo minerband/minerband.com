@@ -50,7 +50,7 @@ export default {
         this.loading = false;
         return;
       }
-      this.constructors = response.data;
+      this.constructors = response.data["hydra:member"];
     },
   },
 }
