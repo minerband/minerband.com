@@ -50,7 +50,7 @@ export default {
         this.loading = false;
         return;
       }
-      this.brand = response.data;
+      this.brands = response.data["hydra:member"];
     },
   },
 }
