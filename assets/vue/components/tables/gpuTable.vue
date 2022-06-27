@@ -49,8 +49,8 @@
           </thead>
           <tbody>
           <tr>
-            <td colspan="5">
-              <span v-show="!loading && components.length === 0" >Aucune carte graphique trouvée</span>
+            <td colspan="5" class="text-center text-xl">
+              <span v-show="!loading && components.length === 0">Aucune carte graphique trouvée</span>
               <loading v-show="loading"/>
             </td>
           </tr>
