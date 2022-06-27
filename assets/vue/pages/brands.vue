@@ -14,37 +14,45 @@
         </div>
       </div>
 
-      <div class="w-full grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mx-auto">
-        <router-link :to="{name: 'singleBrand', params: {slug: 'nvidia'}}"
-                     class="border border-gray-300 rounded-xl p-4 md:p-8 space-y-4 hover:bg-white hover:bg-opacity-20 duration-100 cursor-pointer">
-          <img src="@/images/Nvidia_(logo).svg.png" alt="" class="rounded-xl">
-          <h2 class="text-white capitalize text-center w-full text-xl md:text-2xl font-bold leading-tight">
-            Nvidia
-          </h2>
-        </router-link>
-        <router-link :to="{name: 'singleBrand', params: {slug: 'amd'}}"
-                     class="border border-gray-300 rounded-xl p-4 md:p-8 space-y-4 hover:bg-white hover:bg-opacity-20 duration-100 cursor-pointer">
-          <img src="@/images/AMD_Logo.svg.png" alt="" class="rounded-xl">
-          <h2 class="text-white capitalize text-center w-full text-xl md:text-2xl font-bold leading-tight">
-            AMD
-          </h2>
-        </router-link>
-        <router-link :to="{name: 'singleBrand', params: {slug: 'gigabyte'}}"
-                     class="border border-gray-300 rounded-xl p-4 md:p-8 space-y-4 hover:bg-white hover:bg-opacity-20 duration-100 cursor-pointer">
-          <img src="@/images/langfr-1920px-Gigabyte_Technology_logo_20080107.svg.png" alt="" class="rounded-xl">
-          <h2 class="text-white capitalize text-center w-full text-xl md:text-2xl font-bold leading-tight">
-            Gigabyte
-          </h2>
-        </router-link>
-      </div>
+      <brand-container
+          :loading="loading"
+          :brands="brands"
+      />
 
     </div>
   </div>
 </template>
 
 <script>
+import BrandContainer from "../components/brands/brandContainer";
+import {fetchSingleBrand} from "../services/brands";
+
 export default {
-  name: "brands"
+  name: "brands",
+  components: {BrandContainer},
+  data() {
+    return {
+      brands: [],
+      loading: true,
+    }
+  },
+  created() {
+    this.loadBrands();
+  },
+  methods: {
+    async loadBrands() {
+      this.loading = true;
+      let response;
+      try {
+        response = await fetchSingleBrand(this.$route.params.slug);
+        this.loading = false;
+      } catch (e) {
+        this.loading = false;
+        return;
+      }
+      this.brand = response.data;
+    },
+  },
 }
 </script>
 
