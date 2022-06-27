@@ -24,8 +24,8 @@
 </template>
 
 <script>
-import BrandContainer from "../components/brands/brandContainer";
-import {fetchSingleBrand} from "../services/brands";
+import BrandContainer from "../../components/brands/brandContainer";
+import {fetchSingleBrand} from "../../services/brands";
 
 export default {
   name: "brands",

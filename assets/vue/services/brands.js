@@ -15,7 +15,6 @@ export function fetchBrands() {
  * @param id
  * @returns {Promise}
  */
-
 export function fetchSingleBrand(id) {
     return axios({
         method: 'get',
