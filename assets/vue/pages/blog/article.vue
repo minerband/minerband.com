@@ -93,7 +93,7 @@
 </template>
 
 <script>
-import {fetchSingleArticle} from "../services/articles";
+import {fetchSingleArticle} from "../../services/articles";
 
 export default {
   name: "article",

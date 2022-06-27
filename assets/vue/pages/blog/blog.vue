@@ -23,8 +23,8 @@
 </template>
 
 <script>
-import {fetchArticles} from "../services/articles";
-import ArticleContainer from "../components/articles/articleContainer";
+import {fetchArticles} from "../../services/articles";
+import ArticleContainer from "../../components/articles/articleContainer";
 
 export default {
   name: "blog",
