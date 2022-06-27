@@ -223,9 +223,9 @@
                     <th scope="col" class="px-6 py-3">
                       Carte graphique
                     </th>
-                    <th scope="col" class="px-6 py-3">
-                      Hash moyen
-                    </th>
+                    <!--                    <th scope="col" class="px-6 py-3">-->
+                    <!--                      Hash moyen-->
+                    <!--                    </th>-->
                     <th scope="col" class="px-6 py-3">
                       Puce
                     </th>
@@ -238,34 +238,39 @@
                   </tr>
                   </thead>
                   <tbody>
-                  <tr class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
+                  <tr
+                      v-if="!loading"
+                      v-for="(component, index) in components"
+                      :key="index"
+                      class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600"
+                  >
                     <td class="px-6 py-4">
                       <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="h-16 w-16">
                     </td>
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singleComponent', params: {slug: 'brand.components'}}"
+                          :to="{name: 'singleComponent', params: {slug: component.slug}}"
                           class="hover:underline"
                       >
-                        <h3>Gigabyte GTX 1660 SUPER Windforce 3Go</h3>
+                        <h3>{{ component.name }}</h3>
                       </router-link>
                     </th>
-                    <td class="px-6 py-4">
-                      17MH/s
-                    </td>
+                    <!--                    <td class="px-6 py-4">-->
+                    <!--                      17MH/s-->
+                    <!--                    </td>-->
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singlePuce', params: {slug: 'gtx-1660s'}}"
+                          :to="{name: 'singlePuce', params: {slug: component.chip.slug }}"
                           class="hover:underline"
                       >
-                        GTX 1660 SUPER
+                        {{ component.chip.name }}
                       </router-link>
                     </th>
                     <td class="px-6 py-4">
-                      17 avril 2021
+                      {{ component.productedAtAgo }}
                     </td>
                     <td class="px-6 py-4">
-                      250€
+                      {{ component.price }}€
                     </td>
                   </tr>
                   </tbody>
@@ -329,12 +334,14 @@
 
 <script>
 import {fetchSingleBrand} from "@/vue/services/brands";
+import {fetchComponents} from "@/vue/services/components";
 
 export default {
   name: "singleBrand",
   data() {
     return {
       brand: {},
+      components: {},
       loading: true,
     }
   },
@@ -347,12 +354,22 @@ export default {
       let response;
       try {
         response = await fetchSingleBrand(1);
+        await this.loadComponents(response.data.name);
         this.loading = false;
       } catch (e) {
         this.loading = false;
         return;
       }
       this.brand = response.data;
+    },
+    async loadComponents(brandName) {
+      let response;
+      try {
+        response = await fetchComponents(1, brandName);
+      } catch (e) {
+        return;
+      }
+      this.components = response.data["hydra:member"];
     },
   },
 }
