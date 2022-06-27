@@ -12,7 +12,7 @@
         v-for="(brand, index) in brands"
         v-show="!loading"
         :key="index"
-        :brand="brands"
+        :brand="brand"
     />
   </div>
 </template>
