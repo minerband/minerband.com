@@ -71,7 +71,7 @@
                 <router-link :to="{name:'constructorPage'}">Constructeurs</router-link>
               </li>
               <li class="mb-2">
-                <router-link :to="{name:'pucePage'}">Puces</router-link>
+                <router-link :to="{name:'chipPage'}">Puces</router-link>
               </li>
               <li class="mb-2">
                 <router-link :to="{name:'componentPage'}">Composants</router-link>

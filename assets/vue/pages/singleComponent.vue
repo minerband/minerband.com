@@ -26,7 +26,7 @@
                 </router-link>
               </p>
               <p><span class="font-bold">Puce: </span>
-                <router-link class="hover:underline" :to="{name: 'singlePuce', params: {slug: 'gtx-1660'}}">GTX 1660
+                <router-link class="hover:underline" :to="{name: 'singleChip', params: {slug: 'gtx-1660'}}">GTX 1660
                 </router-link>
                 (
                 <router-link class="hover:underline" :to="{name: 'singleConstructor', params: {slug: 'nvidia'}}">

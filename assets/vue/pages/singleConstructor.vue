@@ -241,7 +241,7 @@
 
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singlePuce', params: {slug: 'rtx-3070'}}"
+                          :to="{name: 'singleChip', params: {slug: 'rtx-3070'}}"
                           class="hover:underline"
                       >
                         <h3>RTX 3070</h3>
@@ -266,7 +266,7 @@
 
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singlePuce', params: {slug: 'rtx-3070'}}"
+                          :to="{name: 'singleChip', params: {slug: 'rtx-3070'}}"
                           class="hover:underline"
                       >
                         <h3>RTX 3070</h3>
@@ -291,7 +291,7 @@
 
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singlePuce', params: {slug: 'rtx-3070'}}"
+                          :to="{name: 'singleChip', params: {slug: 'rtx-3070'}}"
                           class="hover:underline"
                       >
                         <h3>RTX 3070</h3>
@@ -316,7 +316,7 @@
 
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singlePuce', params: {slug: 'rtx-3070'}}"
+                          :to="{name: 'singleChip', params: {slug: 'rtx-3070'}}"
                           class="hover:underline"
                       >
                         <h3>RTX 3070</h3>
@@ -341,7 +341,7 @@
 
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singlePuce', params: {slug: 'rtx-3070'}}"
+                          :to="{name: 'singleChip', params: {slug: 'rtx-3070'}}"
                           class="hover:underline"
                       >
                         <h3>RTX 3070</h3>
@@ -366,7 +366,7 @@
 
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singlePuce', params: {slug: 'rtx-3070'}}"
+                          :to="{name: 'singleChip', params: {slug: 'rtx-3070'}}"
                           class="hover:underline"
                       >
                         <h3>RTX 3070</h3>
@@ -391,7 +391,7 @@
 
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singlePuce', params: {slug: 'rtx-3070'}}"
+                          :to="{name: 'singleChip', params: {slug: 'rtx-3070'}}"
                           class="hover:underline"
                       >
                         <h3>RTX 3070</h3>
@@ -416,7 +416,7 @@
 
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singlePuce', params: {slug: 'rtx-3070'}}"
+                          :to="{name: 'singleChip', params: {slug: 'rtx-3070'}}"
                           class="hover:underline"
                       >
                         <h3>RTX 3070</h3>
@@ -441,7 +441,7 @@
 
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singlePuce', params: {slug: 'rtx-3070'}}"
+                          :to="{name: 'singleChip', params: {slug: 'rtx-3070'}}"
                           class="hover:underline"
                       >
                         <h3>RTX 3070</h3>
@@ -466,7 +466,7 @@
 
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singlePuce', params: {slug: 'rtx-3070'}}"
+                          :to="{name: 'singleChip', params: {slug: 'rtx-3070'}}"
                           class="hover:underline"
                       >
                         <h3>RTX 3070</h3>
@@ -603,7 +603,7 @@
                     </td>
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singlePuce', params: {slug: 'gtx-1660s'}}"
+                          :to="{name: 'singleChip', params: {slug: 'gtx-1660s'}}"
                           class="hover:underline"
                       >
                         GTX 1660 SUPER
@@ -633,7 +633,7 @@
                     </td>
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singlePuce', params: {slug: 'gtx-1660s'}}"
+                          :to="{name: 'singleChip', params: {slug: 'gtx-1660s'}}"
                           class="hover:underline"
                       >
                         GTX 1660 SUPER
@@ -663,7 +663,7 @@
                     </td>
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singlePuce', params: {slug: 'gtx-1660s'}}"
+                          :to="{name: 'singleChip', params: {slug: 'gtx-1660s'}}"
                           class="hover:underline"
                       >
                         GTX 1660 SUPER
@@ -693,7 +693,7 @@
                     </td>
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singlePuce', params: {slug: 'gtx-1660s'}}"
+                          :to="{name: 'singleChip', params: {slug: 'gtx-1660s'}}"
                           class="hover:underline"
                       >
                         GTX 1660 SUPER
@@ -723,7 +723,7 @@
                     </td>
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singlePuce', params: {slug: 'gtx-1660s'}}"
+                          :to="{name: 'singleChip', params: {slug: 'gtx-1660s'}}"
                           class="hover:underline"
                       >
                         GTX 1660 SUPER

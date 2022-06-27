@@ -260,7 +260,7 @@
                     <!--                    </td>-->
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singlePuce', params: {slug: component.chip.slug }}"
+                          :to="{name: 'singleChip', params: {slug: component.chip.slug }}"
                           class="hover:underline"
                       >
                         {{ component.chip.name }}
