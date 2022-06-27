@@ -343,6 +343,7 @@ export default {
       brand: {},
       components: {},
       loading: true,
+      componentSearch: "",
     }
   },
   created() {
@@ -365,7 +366,7 @@ export default {
     async loadComponents(brandName) {
       let response;
       try {
-        response = await fetchComponents(1, brandName);
+        response = await fetchComponents(1, this.componentSearch, brandName);
       } catch (e) {
         return;
       }
