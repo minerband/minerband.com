@@ -2,7 +2,7 @@
   <div class="space-y-24 py-24">
     <div
         class="container px-4 mx-auto space-y-16 pt-12"
-        v-if="!loading"
+
     >
       <div class="relative w-full">
        <span
@@ -11,6 +11,7 @@
 
         <h1 class="text-white font-grandis capitalize text-center w-full text-3xl md:text-5xl font-bold leading-tight relative z-10">
           <span
+              v-if="!loading"
               class="break-all text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-indigo-600 font-grandis-bold">{{
               article.title
             }}</span>
@@ -35,8 +36,10 @@
                      class="w-full rounded-xl">
                 <figcaption class="italic text-gray-400">An elephant at sunset</figcaption>
               </figure>
-              <p class="md:text-justify text-left text-xl">
-                {{ article.content|raw }}
+              <p  v-if="!loading"
+                  class="md:text-justify text-left text-xl"
+              >
+                {{ article.content }}
               </p>
             </div>
 
@@ -96,7 +99,7 @@ export default {
   name: "article",
   data() {
     return {
-      article: [],
+      article: {},
       loading: true,
     }
   },
@@ -114,7 +117,7 @@ export default {
         this.loading = false;
         return;
       }
-      this.article = response.data['hydra:member'];
+      this.article = response.data;
     },
   },
 }
