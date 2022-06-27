@@ -22,6 +22,9 @@ use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
  *          }
  *     },
  *     normalizationContext={"groups"={"component:read"}},
+ *     attributes={
+ *          "pagination_items_per_page"=10
+ *     }
  * )
  * @ORM\Entity(repositoryClass=ComponentRepository::class)
  * @ApiFilter(SearchFilter::class, properties={"brand.name": "partial"})
