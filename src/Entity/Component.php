@@ -238,6 +238,15 @@ class Component
         return $this->benchmarks;
     }
 
+    /**
+     * @return int
+     * @Groups({"brand:item:get"})
+     */
+    public function getBenchmarksNumber(): int
+    {
+        return count($this->benchmarks);
+    }
+
     public function addBenchmark(Benchmark $benchmark): self
     {
         if (!$this->benchmarks->contains($benchmark)) {
