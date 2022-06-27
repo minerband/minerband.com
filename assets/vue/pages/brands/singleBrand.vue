@@ -8,9 +8,9 @@
           marques</span>
 
           <h1 class="text-white font-grandis capitalize text-center w-full text-3xl md:text-5xl font-bold leading-tight relative z-10">
-            <span class="text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-indigo-600 font-grandis-bold">{{
-                $route.params.slug
-              }}</span>
+            <span class="text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-indigo-600 font-grandis-bold">
+
+            </span>
           </h1>
         </div>
       </div>
@@ -608,8 +608,33 @@
 </template>
 
 <script>
+import {fetchSingleBrand} from "@/vue/services/brands";
+
 export default {
-  name: "singleBrand"
+  name: "singleBrand",
+  data() {
+    return {
+      brand: {},
+      loading: true,
+    }
+  },
+  created() {
+    this.loadBrand();
+  },
+  methods: {
+    async loadBrand() {
+      this.loading = true;
+      let response;
+      try {
+        response = await fetchSingleBrand(1);
+        this.loading = false;
+      } catch (e) {
+        this.loading = false;
+        return;
+      }
+      this.brand = response.data;
+    },
+  },
 }
 </script>
 
