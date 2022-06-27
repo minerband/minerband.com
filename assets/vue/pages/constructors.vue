@@ -14,9 +14,9 @@
         </div>
       </div>
 
-      <brand-container
+      <constructor-container
           :loading="loading"
-          :brands="brands"
+          :constructors="constructors"
       />
 
     </div>
@@ -24,10 +24,35 @@
 </template>
 
 <script>
-import BrandContainer from "@/vue/components/brands/brandContainer";
+import ConstructorContainer from "@/vue/components/constructors/constructorContainer";
+import {fetchConstructors} from "@/vue/services/constructors";
+
 export default {
   name: "constructors",
-  components: {BrandContainer}
+  components: {ConstructorContainer},
+  data() {
+    return {
+      constructors: [],
+      loading: true,
+    }
+  },
+  created() {
+    this.loadConstructors();
+  },
+  methods: {
+    async loadConstructors() {
+      this.loading = true;
+      let response;
+      try {
+        response = await fetchConstructors();
+        this.loading = false;
+      } catch (e) {
+        this.loading = false;
+        return;
+      }
+      this.constructors = response.data;
+    },
+  },
 }
 </script>
 
