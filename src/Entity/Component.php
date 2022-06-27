@@ -27,7 +27,7 @@ use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
  *     }
  * )
  * @ORM\Entity(repositoryClass=ComponentRepository::class)
- * @ApiFilter(SearchFilter::class, properties={"brand.name": "partial"})
+ * @ApiFilter(SearchFilter::class, properties={"brand.name": "partial", "name": "partial"})
  */
 class Component
 {
