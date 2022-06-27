@@ -29,7 +29,7 @@
               <p><span class="font-bold">Nombre de cartes graphiques: </span>{{ brand.componentsNumber }}</p>
             </div>
           </div>
-          <div class="rounded-xl p-4 md:p-8 space-y-4 bg-slate-900 block">
+          <div class="rounded-xl p-4 md:p-8 space-y-4 bg-slate-900 hidden md:block">
             <div class="space-y-4">
               <h2 class="text-white capitalize w-full text-xl md:text-2xl font-bold leading-tight">
                 Derniers benchmarks avec une carte graphique de chez {{ brand.name }}
