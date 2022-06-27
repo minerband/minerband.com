@@ -12,7 +12,7 @@
         v-for="(constructor, index) in constructors"
         v-show="!loading"
         :key="index"
-        :brand="constructor"
+        :constructor="constructor"
     />
   </div>
 </template>
