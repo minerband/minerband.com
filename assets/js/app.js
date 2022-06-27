@@ -24,8 +24,8 @@ import singleCoin from "../vue/pages/singleCoin";
 import coin from "../vue/pages/coin";
 import profile from "../vue/pages/profile";
 import compare from "../vue/pages/compare";
-import algorithm from "@/vue/pages/algorithm";
-import singleAlgorithm from "@/vue/pages/singleAlgorithm";
+import algorithm from "../vue/pages/algorithm";
+import singleAlgorithm from "../vue/pages/singleAlgorithm";
 
 const routes = [
     {name: 'homePage', path: '/', component: homepage},
