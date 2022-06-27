@@ -5,7 +5,7 @@ import axios from 'axios';
  * @param brandName
  * @return {Promise}
  */
-export function fetchComponents(page = 1, brandName = null) {
+export function fetchComponents(page = 1, name = "", brandName = null) {
     return axios({
         method: 'get',
         url: '/api/components',
