@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="w-full grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mx-auto">
     <loading v-show="loading"/>
 
     <span
@@ -8,7 +8,7 @@
         Aucune marque trouvée
       </span>
     <brand-card
-        class="w-full grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mx-auto"
+        class=""
         v-for="(brand, index) in brands"
         v-show="!loading"
         :key="index"

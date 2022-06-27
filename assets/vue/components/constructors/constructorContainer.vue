@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="w-full grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mx-auto">
     <loading v-show="loading"/>
 
     <span
@@ -8,7 +8,7 @@
         Aucun constructeur trouvé
       </span>
     <constructor-card
-        class="w-full grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mx-auto"
+        class=""
         v-for="(constructor, index) in constructors"
         v-show="!loading"
         :key="index"
