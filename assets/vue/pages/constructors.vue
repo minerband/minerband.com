@@ -14,17 +14,20 @@
         </div>
       </div>
 
-      <div class="w-full grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mx-auto">
-
-      </div>
+      <brand-container
+          :loading="loading"
+          :brands="brands"
+      />
 
     </div>
   </div>
 </template>
 
 <script>
+import BrandContainer from "@/vue/components/brands/brandContainer";
 export default {
-  name: "constructors"
+  name: "constructors",
+  components: {BrandContainer}
 }
 </script>
 
