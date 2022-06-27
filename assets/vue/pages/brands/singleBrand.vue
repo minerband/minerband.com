@@ -9,7 +9,7 @@
 
           <h1 class="text-white font-grandis capitalize text-center w-full text-3xl md:text-5xl font-bold leading-tight relative z-10">
             <span class="text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-indigo-600 font-grandis-bold">
-
+              {{ brand.name }}
             </span>
           </h1>
         </div>
@@ -22,10 +22,11 @@
             <div class="w-full py-2">
               <div class="h-0.5 mx-auto w-full bg-blue-600"></div>
             </div>
+            <p>
+              {{ brand.description }}
+            </p>
             <div>
-              <p><span class="font-bold">Hash moyen: </span>50MH/s</p>
-              <p><span class="font-bold">Nombre de benchmarks: </span>1.021.360</p>
-              <p><span class="font-bold">Nombre de cartes graphiques: </span>530</p>
+              <p><span class="font-bold">Nombre de cartes graphiques: </span>{{ brand.components }}</p>
             </div>
           </div>
           <div class="rounded-xl p-4 md:p-8 space-y-4 bg-slate-900 hidden md:block">
