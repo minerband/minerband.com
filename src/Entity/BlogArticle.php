@@ -99,6 +99,11 @@ class BlogArticle
      */
     private $status;
 
+    /**
+     * @ORM\Column(type="string", length=255)
+     */
+    private $slug;
+
     public function __toString()
     {
         return $this->title;
@@ -296,6 +301,18 @@ class BlogArticle
     public function setStatus(?BlogArticleStatus $status): self
     {
         $this->status = $status;
+
+        return $this;
+    }
+
+    public function getSlug(): ?string
+    {
+        return $this->slug;
+    }
+
+    public function setSlug(string $slug): self
+    {
+        $this->slug = $slug;
 
         return $this;
     }

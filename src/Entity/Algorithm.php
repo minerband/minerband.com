@@ -43,6 +43,11 @@ class Algorithm
      */
     private $coins;
 
+    /**
+     * @ORM\Column(type="string", length=255)
+     */
+    private $slug;
+
     public function __construct()
     {
         $this->coins = new ArrayCollection();
@@ -92,6 +97,18 @@ class Algorithm
         if ($this->coins->removeElement($coin)) {
             $coin->removeAlgorithm($this);
         }
+
+        return $this;
+    }
+
+    public function getSlug(): ?string
+    {
+        return $this->slug;
+    }
+
+    public function setSlug(string $slug): self
+    {
+        $this->slug = $slug;
 
         return $this;
     }
