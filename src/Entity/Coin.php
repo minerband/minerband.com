@@ -56,6 +56,7 @@ class Coin
 
     /**
      * @ORM\Column(type="string", length=255)
+     * @Groups("coin:read")
      */
     private $slug;
 

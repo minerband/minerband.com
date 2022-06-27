@@ -56,6 +56,7 @@ class Pool
 
     /**
      * @ORM\Column(type="string", length=255)
+     * @Groups("pool:read")
      */
     private $slug;
 

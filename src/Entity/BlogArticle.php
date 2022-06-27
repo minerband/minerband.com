@@ -101,6 +101,7 @@ class BlogArticle
 
     /**
      * @ORM\Column(type="string", length=255)
+     * @Groups("article:read")
      */
     private $slug;
 

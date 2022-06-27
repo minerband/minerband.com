@@ -58,6 +58,7 @@ class Brand
 
     /**
      * @ORM\Column(type="string", length=255)
+     * @Groups("brand:read")
      */
     private $slug;
 

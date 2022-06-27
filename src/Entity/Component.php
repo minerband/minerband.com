@@ -104,6 +104,7 @@ class Component
 
     /**
      * @ORM\Column(type="string", length=255)
+     * @Groups("component:read")
      */
     private $slug;
 

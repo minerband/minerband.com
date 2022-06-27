@@ -68,6 +68,7 @@ class Posts
 
     /**
      * @ORM\Column(type="string", length=255)
+     * @Groups("posts:item:get")
      */
     private $slug;
 
