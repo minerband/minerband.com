@@ -72,6 +72,15 @@ class Brand
         return $this->name;
     }
 
+    /**
+     * @return int
+     * @Groups({"brand:item:get"})
+     */
+    public function getComponentsNumber(): int
+    {
+        return count($this->components);
+    }
+
     public function getId(): ?int
     {
         return $this->id;
