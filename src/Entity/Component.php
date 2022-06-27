@@ -240,7 +240,6 @@ class Component
 
     /**
      * @return int
-     * @Groups({"brand:item:get"})
      */
     public function getBenchmarksNumber(): int
     {
