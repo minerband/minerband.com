@@ -25,7 +25,7 @@
 
 <script>
 import BrandContainer from "../../components/brands/brandContainer";
-import {fetchSingleBrand} from "../../services/brands";
+import {fetchBrands} from "../../services/brands";
 
 export default {
   name: "brands",
@@ -44,7 +44,7 @@ export default {
       this.loading = true;
       let response;
       try {
-        response = await fetchSingleBrand(this.$route.params.slug);
+        response = await fetchBrands();
         this.loading = false;
       } catch (e) {
         this.loading = false;
