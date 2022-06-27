@@ -4,6 +4,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\Coin;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\SlugField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
@@ -22,6 +23,7 @@ class CoinCrudController extends AbstractCrudController
             TextField::new('name'),
             AssociationField::new('algorithm'),
             AssociationField::new('pools'),
+            SlugField::new('slug')->setTargetFieldName('name'),
         ];
     }
 }

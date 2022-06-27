@@ -4,6 +4,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\Pool;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\SlugField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
@@ -23,6 +24,7 @@ class PoolCrudController extends AbstractCrudController
             TextField::new('name'),
             DateTimeField::new('foundedAt'),
             AssociationField::new('coin'),
+            SlugField::new('slug')->setTargetFieldName('name'),
         ];
     }
 }

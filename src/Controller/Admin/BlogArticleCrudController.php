@@ -6,6 +6,7 @@ use App\Entity\BlogArticle;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\SlugField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
@@ -25,6 +26,7 @@ class BlogArticleCrudController extends AbstractCrudController
             AssociationField::new('category'),
             AssociationField::new('author'),
             TextField::new('image_name'),
+            SlugField::new('slug')->setTargetFieldName('title'),
         ];
     }
 }

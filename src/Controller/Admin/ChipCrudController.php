@@ -4,6 +4,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\Chip;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\SlugField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
@@ -26,6 +27,7 @@ class ChipCrudController extends AbstractCrudController
             TextField::new('name'),
             AssociationField::new('constructor'),
             DateTimeField::new('productedAt'),
+            SlugField::new('slug')->setTargetFieldName('name'),
         ];
     }
 }

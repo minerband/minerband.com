@@ -4,6 +4,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\Component;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\SlugField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
@@ -32,6 +33,7 @@ class ComponentCrudController extends AbstractCrudController
             IntegerField::new('bandwidth', 'Freq mem (en MHz)'),
             IntegerField::new('memoryInterface', 'Interface mem (en bit)'),
             IntegerField::new('power', 'Conso (en W)'),
+            SlugField::new('slug')->setTargetFieldName('name'),
         ];
     }
 

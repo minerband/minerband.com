@@ -4,6 +4,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\Brand;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Field\SlugField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Form\Type\TextEditorType;
@@ -20,6 +21,7 @@ class BrandCrudController extends AbstractCrudController
         return [    
             TextField::new('name'),
             TextEditorField::new('description'),
+            SlugField::new('slug')->setTargetFieldName('name'),
         ];
     }
 
