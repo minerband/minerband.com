@@ -9,3 +9,16 @@ export function fetchArticles() {
         url: '/api/articles',
     });
 }
+
+/**
+ *
+ * @param id
+ * @returns {Promise}
+ */
+
+export function fetchSingleArticle(id) {
+    return axios({
+        method: 'get',
+        url: '/api/articles/' + id,
+    });
+}
