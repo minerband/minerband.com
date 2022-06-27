@@ -244,7 +244,7 @@
                     </td>
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singleComponent', params: {slug: brand.components}}"
+                          :to="{name: 'singleComponent', params: {slug: 'brand.components'}}"
                           class="hover:underline"
                       >
                         <h3>Gigabyte GTX 1660 SUPER Windforce 3Go</h3>
