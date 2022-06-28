@@ -13,25 +13,20 @@
             <thead class="text-xs uppercase text-gray-400 border-b border-gray-800">
             <tr>
               <th scope="col" class="p-3">
-                Id
-              </th>
-              <th scope="col" class="p-3">
-                Carte graphique
-              </th>
-              <th scope="col" class="p-3">
-                Marque
-              </th>
-              <th scope="col" class="p-3">
-                Puce
+                Identifiant
               </th>
               <th scope="col" class="p-3">
                 Hash moyen
+              </th>
+              <th scope="col" class="p-3">
+                Date
               </th>
             </tr>
             </thead>
             <tbody>
             <benchmark-row
                 :row-number="rowNumber ? rowNumber : 10"
+                :benchmarks="benchmarks"
             />
             </tbody>
           </table>
@@ -43,6 +38,7 @@
 
 <script>
 import BenchmarkRow from "@/vue/components/benchmarks/benchmarkRow";
+import {fetchBenchmarks} from "@/vue/services/benchmarks";
 
 export default {
   name: "benchmarkContainer",
@@ -55,8 +51,12 @@ export default {
     rowNumber: {
       type: Number,
       required: false
-    }
-  }
+    },
+    username: {
+      type: String,
+      required: false,
+    },
+  },
 }
 </script>
 
