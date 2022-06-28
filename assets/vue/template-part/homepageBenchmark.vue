@@ -12,20 +12,20 @@
         </h2>
       </div>
 
-      <last-benchmarks
-      :benchmarks="5"
-      />
+<!--      <last-benchmarks-->
+<!--      :benchmarks="5"-->
+<!--      />-->
     </div>
   </section>
 </template>
 
 <script>
-import lastBenchmarks from "./lastBenchmarks";
+// import lastBenchmarks from "../components/benchmarks/lastBenchmarks";
 
 export default {
   name: "homepageBenchmark",
   components: {
-    lastBenchmarks,
+    // lastBenchmarks,
   }
 }
 </script>
