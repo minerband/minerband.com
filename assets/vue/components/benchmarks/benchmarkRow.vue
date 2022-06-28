@@ -1,47 +1,31 @@
 <template>
   <tr
-      v-for="(index, n) in benchmarks"
+      v-for="(benchmark, index) in benchmarks"
       :key="index"
       class="border-b border-gray-700 hover:bg-slate-900"
   >
     <th scope="row" class="p-4 font-medium text-white whitespace-nowrap">
       <router-link
-          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
+          :to="{name: 'singleBenchmark', params: {id: benchmark.uuid}}"
           class="hover:underline"
       >
-        <p>2k54Sld5</p>
+        <p>{{ benchmark.uuid }}</p>
       </router-link>
     </th>
     <td class="p-4">
       <router-link
-          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
+          :to="{name: 'singleBenchmark', params: {id: benchmark.uuid}}"
           class="hover:underline"
       >
-        <h3>Gigabyte RTX 3070 Windforce 8Go</h3>
+        <p>{{ benchmark.hash }}H/s</p>
       </router-link>
     </td>
     <td class="p-4">
       <router-link
-          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
+          :to="{name: 'singleBenchmark', params: {id: benchmark.uuid}}"
           class="hover:underline"
       >
-        <p>Gigabyte</p>
-      </router-link>
-    </td>
-    <td class="p-4">
-      <router-link
-          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-          class="hover:underline"
-      >
-        <p>RTX 3070</p>
-      </router-link>
-    </td>
-    <td class="p-4">
-      <router-link
-          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-          class="hover:underline"
-      >
-        <p>17MH/s</p>
+        <p>{{ benchmark.createdAtAgo }}</p>
       </router-link>
     </td>
   </tr>
@@ -51,6 +35,10 @@
 export default {
   name: "benchmarkRow",
   props: {
+    benchmarks: {
+      type: Object,
+      required: true,
+    },
     rowNumber: Number,
   }
 }
