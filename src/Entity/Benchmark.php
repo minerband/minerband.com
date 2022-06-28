@@ -75,6 +75,7 @@ class Benchmark
 
     /**
      * @ORM\Column(type="uuid")
+     * @Groups({"benchmark:read"})
      */
     private $uuid;
 
@@ -144,7 +145,7 @@ class Benchmark
 
     /**
      * @return string
-     * @Groups({"benchmark:item:get"})
+     * @Groups({"benchmark:read"})
      */
     public function getCreatedAtAgo(): string
     {
