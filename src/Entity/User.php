@@ -128,6 +128,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->blogArticles = new ArrayCollection();
         $this->blogArticleComments = new ArrayCollection();
         $this->benchmarks = new ArrayCollection();
+        $this->biography = "Un utilisateur dont on ne sait rien";
 
         $this->createdAt = new \DateTime();
         $this->updatedAt = new \DateTime();
