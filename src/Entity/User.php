@@ -132,8 +132,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->createdAt = new \DateTime();
         $this->updatedAt = new \DateTime();
         $this->lastConnexionAt = new \DateTime();
-
-        $this->avatarUrl = "https://robohash.org/".$this->username;
     }
 
 
@@ -363,6 +361,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getAvatarUrl(): ?string
     {
         return $this->avatarUrl;
+    }
+
+    public function setAvatarUrl(?string $avatarUrl): self
+    {
+        $this->avatarUrl = $avatarUrl;
+
+        return $this;
     }
 
     public function getCreatedAt(): ?\DateTimeInterface
