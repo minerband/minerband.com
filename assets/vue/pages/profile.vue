@@ -45,7 +45,6 @@
 </template>
 
 <script>
-import lastBenchmarks from "../components/benchmarks/lastBenchmarks";
 import {fetchSingleUser} from "@/vue/services/users";
 import BenchmarkContainer from "@/vue/components/benchmarks/benchmarkContainer";
 
@@ -53,7 +52,6 @@ export default {
   name: "profile",
   components: {
     BenchmarkContainer,
-    lastBenchmarks,
   },
   data() {
     return {
