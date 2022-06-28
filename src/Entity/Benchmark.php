@@ -70,6 +70,11 @@ class Benchmark
      */
     private $pool;
 
+    /**
+     * @ORM\Column(type="uuid")
+     */
+    private $uuid;
+
     public function __construct()
     {
         $this->component = new ArrayCollection();
@@ -163,6 +168,18 @@ class Benchmark
     public function setPool(?Pool $pool): self
     {
         $this->pool = $pool;
+
+        return $this;
+    }
+
+    public function getUuid()
+    {
+        return $this->uuid;
+    }
+
+    public function setUuid($uuid): self
+    {
+        $this->uuid = $uuid;
 
         return $this;
     }
