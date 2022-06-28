@@ -9,6 +9,7 @@ use Carbon\Carbon;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Ramsey\Uuid\Uuid;
 use Symfony\Component\Serializer\Annotation\Groups;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
 
@@ -83,6 +84,8 @@ class Benchmark
     {
         $this->component = new ArrayCollection();
         $this->createdAt = new \DateTime();
+
+        $this->uuid = Uuid::uuid4()->toString();;
     }
 
     public function getId(): ?int
@@ -179,12 +182,5 @@ class Benchmark
     public function getUuid()
     {
         return $this->uuid;
-    }
-
-    public function setUuid($uuid): self
-    {
-        $this->uuid = $uuid;
-
-        return $this;
     }
 }
