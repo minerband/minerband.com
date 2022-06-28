@@ -10,7 +10,7 @@
           <h1 class="text-white font-grandis capitalize text-center w-full text-3xl md:text-5xl font-bold leading-tight relative z-10">
             <span
                 class="text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-indigo-600 font-grandis-bold">{{
-                $route.params.username
+                user.username
               }}</span>
           </h1>
         </div>
@@ -19,25 +19,25 @@
       <div class="w-full grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-4">
         <div class="col-span-1">
           <div class="rounded-xl bg-slate-900 p-4 space-y-4">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/a/ac/Default_pfp.jpg" alt=""
+            <img :src="user.avatarUrl" :alt="`L'avatar de ${user.username}`"
                  class="rounded-full w-full">
-            <p class="text-center text-xl md:text-2xl font-bold leading-tight">Gumbraise</p>
-            <p class="text-center text-md">Je suis développeur web mais aussi très passionné de cryptomonnaies. C'est
-              d'ailleurs moi le créateur de ce merveilleux site !</p>
+            <p class="text-center text-xl md:text-2xl font-bold leading-tight">{{ user.username }}</p>
+            <p class="text-center text-md">{{ user.biography }}</p>
             <div class="w-full py-2">
               <div class="h-0.5 mx-auto w-full bg-blue-600"></div>
             </div>
             <div>
-              <p><span class="font-bold">Membre depuis le: </span>3 avril 2017</p>
-              <p><span class="font-bold">Dernière connexion le: </span>19 mai 2022</p>
-              <p><span class="font-bold">Nombre de benchmarks: </span>56</p>
+              <p><span class="font-bold">Membre depuis le: </span>{{ user.createdAtAgo }}</p>
+              <p><span class="font-bold">Dernière connexion le: </span>{{ user.lastConnexionAtAgo }}</p>
+              <p><span class="font-bold">Nombre de benchmarks: </span>{{ user.benchmarksNumber }}</p>
             </div>
           </div>
         </div>
+
         <div class="px-4 md:px-8 space-y-4 md:col-span-3">
           <div class="space-y-4">
             <h2 class="text-white capitalize w-full text-xl md:text-2xl font-bold leading-tight">
-              Derniers benchmarks de {{ $route.params.username }}
+              Derniers benchmarks de {{ user.username }}
             </h2>
             <div class="h-0.5 mx-auto w-full bg-slate-700"></div>
           </div>
@@ -45,6 +45,7 @@
               :benchmarks="10"
           />
         </div>
+
       </div>
     </div>
   </div>
@@ -52,6 +53,7 @@
 
 <script>
 import lastBenchmarks from "../template-part/lastBenchmarks";
+import {fetchSingleUser} from "@/vue/services/users";
 
 export default {
   name: "profile",
@@ -60,13 +62,27 @@ export default {
   },
   data() {
     return {
-      benchmark: {
-        user: {
-          pseudo: "Gumbraise",
-        },
-      },
+      user: {},
+      loading: true,
     }
-  }
+  },
+  created() {
+    this.loadSingleUser();
+  },
+  methods: {
+    async loadSingleUser() {
+      this.loading = true;
+      let response;
+      try {
+        response = await fetchSingleUser(this.$route.params.username);
+        this.loading = false;
+      } catch (e) {
+        this.loading = false;
+        return;
+      }
+      this.user = response.data;
+    },
+  },
 }
 </script>
 
