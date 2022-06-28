@@ -48,6 +48,7 @@
 <script>
 import {fetchSingleUser} from "@/vue/services/users";
 import BenchmarkContainer from "@/vue/components/benchmarks/benchmarkContainer";
+import {fetchBenchmarks} from "@/vue/services/benchmarks";
 
 export default {
   name: "profile",
@@ -57,6 +58,7 @@ export default {
   data() {
     return {
       user: {},
+      benchmarks: {},
       loading: true,
     }
   },
@@ -75,6 +77,16 @@ export default {
         return;
       }
       this.user = response.data;
+    },
+
+    async loadBenchmarks() {
+      let response;
+      try {
+        response = await fetchBenchmarks(this.username);
+      } catch (e) {
+        return;
+      }
+      this.benchmarks = response.data["hydra:member"];
     },
   },
 }
