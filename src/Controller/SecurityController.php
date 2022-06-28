@@ -51,6 +51,8 @@ class SecurityController extends AbstractController
                 )
             );
 
+            $user->setAvatarUrl('https://robohash.org/'.$user->getEmail());
+
             $entityManager->persist($user);
             $entityManager->flush();
 
