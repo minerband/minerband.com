@@ -10,7 +10,8 @@
           article</span>
 
         <h1 class="text-white font-grandis capitalize text-center w-full text-3xl md:text-5xl font-bold leading-tight relative z-10">
-          <span class="break-all text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-indigo-600 font-grandis-bold">{{
+          <span
+              class="break-all text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-indigo-600 font-grandis-bold">{{
               article.title
             }}</span>
         </h1>
@@ -28,6 +29,10 @@
             </div>
 
             <div class="col-span-2 w-full mx-auto space-y-4" id="content">
+              <p class="md:text-justify text-left text-xl"
+              >
+                {{ content[0] }}
+              </p>
               <figure>
                 <img :src="`/images/articles/${article.imageName}`"
                      :alt="`L'image de ${article.title}`"
@@ -35,14 +40,15 @@
               </figure>
               <p class="md:text-justify text-left text-xl"
               >
-                {{ article.content }}
+                {{ content[1] }}
               </p>
             </div>
 
             <div class="col-span-1 space-y-4">
               <h2 class="font-grandis-bold text-2xl">Vous aimeriez lire ceci</h2>
               <div>
-                <router-link :to="{name: 'singleArticle', params: {slug: 'Ceci est un article'}}" class="bg-cover bg-no-repeat bg-center flex w-full bg-gray-900 rounded-xl"
+                <router-link :to="{name: 'singleArticle', params: {slug: 'Ceci est un article'}}"
+                             class="bg-cover bg-no-repeat bg-center flex w-full bg-gray-900 rounded-xl"
                              style="background-image: url('https://journalducoin-com.exactdn.com/app/uploads/2022/04/bitifinex-panne.jpg')">
                   <div class="bg-gradient-to-b from-transparent to-minerband-dark p-4">
                     <h3 class="bottom-0 mt-12 md:mt-24 text-center font-grandis-bold">Gagne 10€ en Bitcoin</h3>
@@ -51,7 +57,8 @@
                       10€ en Bitcoin...</p>
                   </div>
                 </router-link>
-                <router-link :to="{name: 'singleArticle', params: {slug: 'Ceci est un article'}}" class="bg-cover bg-no-repeat bg-center flex w-full bg-gray-900 rounded-xl"
+                <router-link :to="{name: 'singleArticle', params: {slug: 'Ceci est un article'}}"
+                             class="bg-cover bg-no-repeat bg-center flex w-full bg-gray-900 rounded-xl"
                              style="background-image: url('https://journalducoin-com.exactdn.com/app/uploads/2022/04/bitifinex-panne.jpg')">
                   <div class="bg-gradient-to-b from-transparent to-minerband-dark p-4">
                     <h3 class="bottom-0 mt-12 md:mt-24 text-center font-grandis-bold">Gagne 10€ en Bitcoin</h3>
@@ -60,7 +67,8 @@
                       10€ en Bitcoin...</p>
                   </div>
                 </router-link>
-                <router-link :to="{name: 'singleArticle', params: {slug: 'Ceci est un article'}}" class="bg-cover bg-no-repeat bg-center flex w-full bg-gray-900 rounded-xl"
+                <router-link :to="{name: 'singleArticle', params: {slug: 'Ceci est un article'}}"
+                             class="bg-cover bg-no-repeat bg-center flex w-full bg-gray-900 rounded-xl"
                              style="background-image: url('https://journalducoin-com.exactdn.com/app/uploads/2022/04/bitifinex-panne.jpg')">
                   <div class="bg-gradient-to-b from-transparent to-minerband-dark p-4">
                     <h3 class="bottom-0 mt-12 md:mt-24 text-center font-grandis-bold">Gagne 10€ en Bitcoin</h3>
@@ -69,7 +77,8 @@
                       10€ en Bitcoin...</p>
                   </div>
                 </router-link>
-                <router-link :to="{name: 'singleArticle', params: {slug: 'Ceci est un article'}}" class="bg-cover bg-no-repeat bg-center flex w-full bg-gray-900 rounded-xl"
+                <router-link :to="{name: 'singleArticle', params: {slug: 'Ceci est un article'}}"
+                             class="bg-cover bg-no-repeat bg-center flex w-full bg-gray-900 rounded-xl"
                              style="background-image: url('https://journalducoin-com.exactdn.com/app/uploads/2022/04/bitifinex-panne.jpg')">
                   <div class="bg-gradient-to-b from-transparent to-minerband-dark p-4">
                     <h3 class="bottom-0 mt-12 md:mt-24 text-center font-grandis-bold">Gagne 10€ en Bitcoin</h3>
@@ -97,6 +106,7 @@ export default {
     return {
       article: {},
       loading: true,
+      content: [],
     }
   },
   created() {
@@ -114,6 +124,10 @@ export default {
         return;
       }
       this.article = response.data;
+
+      let content = this.article.content.split(".");
+      (this.content).push((content.slice(0, 2)).join('. '));
+      (this.content).push((content.slice(2)).join('. '));
     },
   },
 }
