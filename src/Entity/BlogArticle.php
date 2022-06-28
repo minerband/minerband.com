@@ -16,6 +16,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 /**
+ * @Vich\Uploadable()
  * @ApiResource(
  *     collectionOperations={"get"},
  *     itemOperations={
@@ -81,12 +82,6 @@ class BlogArticle
     private $updatedAt;
 
     /**
-     * @ORM\Column(type="string", length=255)
-     * @Assert\NotBlank()
-     */
-    private $imageName;
-
-    /**
      * @ORM\OneToMany(targetEntity=BlogArticleComment::class, mappedBy="blogArticle")
      * @Groups({"article:item:get"})
      */
@@ -118,7 +113,7 @@ class BlogArticle
      *     maxSize = "1024k",
      *     mimeTypes = {"image/jpeg", "image/png"}
      * )
-     * @Vich\UploadableField(mapping="articles_image", fileNameProperty="imageName")
+     * @Vich\UploadableField(mapping="articles", fileNameProperty="imageName")
      */
     private $imageFile;
 
@@ -332,6 +327,33 @@ class BlogArticle
     {
         $this->slug = $slug;
 
+        return $this;
+    }
+
+    /**
+     * Get the value of imageFile
+     *
+     * @return  mixed
+     */
+    public function getImageFile()
+    {
+        return $this->imageFile;
+    }
+
+    /**
+     * Set the value of imageFile
+     *
+     * @param  mixed  $imageFile
+     *
+     * @return  self
+     */
+    public function setImageFile($imageFile)
+    {
+        $this->imageFile = $imageFile;
+
+        if ($imageFile){
+            $this->updatedAt = new \DateTime();
+        }
         return $this;
     }
 }
