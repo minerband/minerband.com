@@ -1,7 +1,9 @@
 module.exports = {
     content: [
         'templates/**/*.html.twig',
+        'templates/**/**/*.html.twig',
         'assets/vue/**/*.vue',
+        'assets/vue/**/**/*.vue',
     ],
     theme: {
         extend: {

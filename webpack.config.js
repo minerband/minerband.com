@@ -93,7 +93,9 @@ if (Encore.isProduction()) {
     Encore.addPlugin(new PurgeCssPlugin({
         paths: glob.sync([
             path.join(__dirname, 'templates/**/*.html.twig'),
+            path.join(__dirname, 'templates/**/**/*.html.twig'),
             path.join(__dirname, 'assets/vue/**/*.vue'),
+            path.join(__dirname, 'assets/vue/**/**/*.vue'),
         ]),
         content: ["**/*.twig", "**/*.vue"],
         defaultExtractor: (content) => {
