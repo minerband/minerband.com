@@ -36,8 +36,8 @@
 
         <benchmark-container
           :title="`Derniers benchmarks de ${user.username}`"
+          :row-number="10"
           />
-
 
       </div>
     </div>
