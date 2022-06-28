@@ -31,7 +31,7 @@
             </thead>
             <tbody>
             <benchmark-row
-                :benchmarks="10"
+                :row-number="rowNumber ? rowNumber : 10"
             />
             </tbody>
           </table>
@@ -52,6 +52,10 @@ export default {
       type: String,
       required: true,
     },
+    rowNumber: {
+      type: Number,
+      required: false
+    }
   }
 }
 </script>
