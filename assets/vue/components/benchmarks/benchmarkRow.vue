@@ -1,58 +1,57 @@
 <template>
-          <tr
-              v-for="(index, n) in benchmarks"
-              :key="index"
-              class="border-b border-gray-700 hover:bg-slate-900"
-          >
-            <th scope="row" class="p-4 font-medium text-white whitespace-nowrap">
-              <router-link
-                  :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                  class="hover:underline"
-              >
-                <p>2k54Sld5</p>
-              </router-link>
-            </th>
-            <td class="p-4">
-              <router-link
-                  :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                  class="hover:underline"
-              >
-                <h3>Gigabyte RTX 3070 Windforce 8Go</h3>
-              </router-link>
-            </td>
-            <td class="p-4">
-              <router-link
-                  :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                  class="hover:underline"
-              >
-                <p>Gigabyte</p>
-              </router-link>
-            </td>
-            <td class="p-4">
-              <router-link
-                  :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                  class="hover:underline"
-              >
-                <p>RTX 3070</p>
-              </router-link>
-            </td>
-            <td class="p-4">
-              <router-link
-                  :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                  class="hover:underline"
-              >
-                <p>17MH/s</p>
-              </router-link>
-            </td>
-          </tr>
-
+  <tr
+      v-for="(index, n) in benchmarks"
+      :key="index"
+      class="border-b border-gray-700 hover:bg-slate-900"
+  >
+    <th scope="row" class="p-4 font-medium text-white whitespace-nowrap">
+      <router-link
+          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
+          class="hover:underline"
+      >
+        <p>2k54Sld5</p>
+      </router-link>
+    </th>
+    <td class="p-4">
+      <router-link
+          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
+          class="hover:underline"
+      >
+        <h3>Gigabyte RTX 3070 Windforce 8Go</h3>
+      </router-link>
+    </td>
+    <td class="p-4">
+      <router-link
+          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
+          class="hover:underline"
+      >
+        <p>Gigabyte</p>
+      </router-link>
+    </td>
+    <td class="p-4">
+      <router-link
+          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
+          class="hover:underline"
+      >
+        <p>RTX 3070</p>
+      </router-link>
+    </td>
+    <td class="p-4">
+      <router-link
+          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
+          class="hover:underline"
+      >
+        <p>17MH/s</p>
+      </router-link>
+    </td>
+  </tr>
 </template>
 
 <script>
 export default {
   name: "benchmarkRow",
   props: {
-    benchmarks: Number,
+    rowNumber: Number,
   }
 }
 </script>
