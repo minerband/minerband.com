@@ -29,10 +29,9 @@
 
             <div class="col-span-2 w-full mx-auto space-y-4" id="content">
               <figure>
-                <img src="https://journalducoin-com.exactdn.com/app/uploads/2022/04/bitifinex-panne.jpg"
-                     alt="Oui ceci est un alt"
-                     class="w-full rounded-xl">
-                <figcaption class="italic text-gray-400">An elephant at sunset</figcaption>
+                <img :src="`/images/articles/${article.imageName}`"
+                     :alt="`L'image de ${article.title}`"
+                     class="w-full rounded-xl h-96 object-cover">
               </figure>
               <p class="md:text-justify text-left text-xl"
               >
