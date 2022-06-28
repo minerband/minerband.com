@@ -1,28 +1,4 @@
 <template>
-  <div class="rounded-xl space-y-4">
-    <div class="relative space-y-4">
-      <div class="overflow-x-auto relative">
-        <table class="table-auto w-full text-sm text-left text-gray-400">
-          <thead class="text-xs uppercase text-gray-400 border-b border-gray-800">
-          <tr>
-            <th scope="col" class="p-3">
-              Id
-            </th>
-            <th scope="col" class="p-3">
-              Carte graphique
-            </th>
-            <th scope="col" class="p-3">
-              Marque
-            </th>
-            <th scope="col" class="p-3">
-              Puce
-            </th>
-            <th scope="col" class="p-3">
-              Hash moyen
-            </th>
-          </tr>
-          </thead>
-          <tbody>
           <tr
               v-for="(index, n) in benchmarks"
               :key="index"
@@ -69,16 +45,12 @@
               </router-link>
             </td>
           </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
+
 </template>
 
 <script>
 export default {
-  name: "lastBenchmarks",
+  name: "benchmarkRow",
   props: {
     benchmarks: Number,
   }
