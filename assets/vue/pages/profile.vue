@@ -34,17 +34,10 @@
           </div>
         </div>
 
-        <div class="px-4 md:px-8 space-y-4 md:col-span-3">
-          <div class="space-y-4">
-            <h2 class="text-white capitalize w-full text-xl md:text-2xl font-bold leading-tight">
-              Derniers benchmarks de {{ user.username }}
-            </h2>
-            <div class="h-0.5 mx-auto w-full bg-slate-700"></div>
-          </div>
-          <last-benchmarks
-              :benchmarks="10"
+        <benchmark-container
+          :title="`Derniers benchmarks de ${user.username}`"
           />
-        </div>
+
 
       </div>
     </div>
@@ -52,12 +45,14 @@
 </template>
 
 <script>
-import lastBenchmarks from "../template-part/lastBenchmarks";
+import lastBenchmarks from "../components/benchmarks/lastBenchmarks";
 import {fetchSingleUser} from "@/vue/services/users";
+import BenchmarkContainer from "@/vue/components/benchmarks/benchmarkContainer";
 
 export default {
   name: "profile",
   components: {
+    BenchmarkContainer,
     lastBenchmarks,
   },
   data() {
