@@ -113,7 +113,7 @@ class BlogArticle
      *     maxSize = "1024k",
      *     mimeTypes = {"image/jpeg", "image/png"}
      * )
-     * @Vich\UploadableField(mapping="default", fileNameProperty="imageName")
+     * @Vich\UploadableField(mapping="articles", fileNameProperty="imageName")
      */
     private $imageFile;
 
