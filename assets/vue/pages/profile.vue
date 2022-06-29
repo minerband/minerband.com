@@ -35,10 +35,11 @@
         </div>
 
         <benchmark-container
-          :title="`Derniers benchmarks de ${user.username}`"
-          :username="user.username"
-          :row-number="10"
-          />
+            v-if="!loading"
+            :title="`Derniers benchmarks de ${user.username}`"
+            :username="user.username"
+            :row-number="10"
+        />
 
       </div>
     </div>
@@ -48,7 +49,6 @@
 <script>
 import {fetchSingleUser} from "@/vue/services/users";
 import BenchmarkContainer from "@/vue/components/benchmarks/benchmarkContainer";
-import {fetchBenchmarks} from "@/vue/services/benchmarks";
 
 export default {
   name: "profile",
@@ -77,16 +77,6 @@ export default {
         return;
       }
       this.user = response.data;
-    },
-
-    async loadBenchmarks() {
-      let response;
-      try {
-        response = await fetchBenchmarks(this.username);
-      } catch (e) {
-        return;
-      }
-      this.benchmarks = response.data["hydra:member"];
     },
   },
 }
