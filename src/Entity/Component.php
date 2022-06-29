@@ -119,7 +119,7 @@ class Component
 
     /**
      * @ORM\Column(type="string", length=255, nullable=true)
-     * @Groups("component:read")
+     * @Groups({"component:read", "benchmark:item:get"})
      */
     private $imageName;
 
