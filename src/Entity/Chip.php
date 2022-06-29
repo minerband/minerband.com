@@ -66,7 +66,7 @@ class Chip
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups({"chip:read", "component:read"})
+     * @Groups({"chip:read", "component:read", "benchmark:item:get"})
      */
     private $slug;
 

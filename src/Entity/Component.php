@@ -111,7 +111,7 @@ class Component
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups("component:read")
+     * @Groups({"component:read", "benchmark:item:get"})
      */
     private $slug;
 
