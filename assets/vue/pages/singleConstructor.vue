@@ -588,7 +588,7 @@
                   <tbody>
                   <tr class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
                     <td class="px-6 py-4">
-                      <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="h-16 w-16">
+                      <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="h-16 w-16 object-cover">
                     </td>
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
@@ -618,7 +618,7 @@
                   </tr>
                   <tr class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
                     <td class="px-6 py-4">
-                      <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="h-16 w-16">
+                      <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="h-16 w-16 object-cover">
                     </td>
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
@@ -648,7 +648,7 @@
                   </tr>
                   <tr class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
                     <td class="px-6 py-4">
-                      <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="h-16 w-16">
+                      <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="h-16 w-16 object-cover">
                     </td>
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
@@ -678,7 +678,7 @@
                   </tr>
                   <tr class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
                     <td class="px-6 py-4">
-                      <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="h-16 w-16">
+                      <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="h-16 w-16 object-cover">
                     </td>
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
@@ -708,7 +708,7 @@
                   </tr>
                   <tr class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
                     <td class="px-6 py-4">
-                      <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="h-16 w-16">
+                      <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="h-16 w-16 object-cover">
                     </td>
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link

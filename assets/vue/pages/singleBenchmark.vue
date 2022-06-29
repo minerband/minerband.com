@@ -90,7 +90,7 @@
                     <td class="px-6 py-4">
                       <img :src="`/images/default/${component.imageName}`"
                            :alt="`L'image de ${component.name}`"
-                           class="h-16 w-16"
+                           class="h-16 w-16 object-cover object-cover"
                       >
                     </td>
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
