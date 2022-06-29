@@ -1,6 +1,8 @@
 <template>
   <div class="space-y-24 py-24">
-    <div class="container px-4 mx-auto space-y-16 pt-12" v-if="!loading">
+    <loading v-show="loading"/>
+
+    <div class="container px-4 mx-auto space-y-16 pt-12" v-show="!loading">
       <div class="space-y-8">
         <div class="relative w-full">
           <span
@@ -51,7 +53,10 @@
               </div>
               <div class="rounded-xl shadow-2xl text-center space-y-2 p-4">
                 <p>Algorithme utilisé</p>
-                <p class="text-3xl font-bold">{{ benchmark.coin.algorithm.name }}</p>
+                <p class="text-3xl font-bold"
+                   v-for="(algorithm, index) in benchmark.coin.algorithm"
+                   :key="index"
+                >{{ algorithm.name }}</p>
               </div>
               <div class="rounded-xl shadow-2xl text-center space-y-2 p-4">
                 <p>Pool utilisée</p>
@@ -83,7 +88,10 @@
                       class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600"
                   >
                     <td class="px-6 py-4">
-                      <img :src="component.name" alt="" class="h-16 w-16">
+                      <img :src="`/images/default/${component.imageName}`"
+                           :alt="`L'image de ${component.name}`"
+                           class="h-16 w-16"
+                      >
                     </td>
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
@@ -185,9 +193,11 @@
 
 <script>
 import {fetchSingleBenchmark} from "@/vue/services/benchmarks";
+import Loading from "@/vue/components/loading";
 
 export default {
   name: "singleBenchmark",
+  components: {Loading},
   data() {
     return {
       benchmark: {},
