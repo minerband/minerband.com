@@ -27,8 +27,8 @@
               <div class="h-0.5 mx-auto w-full bg-blue-600"></div>
             </div>
             <div>
-              <p><span class="font-bold">Membre depuis: </span>{{ benchmark.user.getCreatedAtAgo }}</p>
-              <p><span class="font-bold">Nombre de benchmarks: </span>{{ benchmark.user.benchmarkNumber }}</p>
+              <p><span class="font-bold">Membre depuis: </span>{{ benchmark.user.createdAtAgo }}</p>
+              <p><span class="font-bold">Nombre de benchmarks: </span>{{ benchmark.user.benchmarksNumber }}</p>
             </div>
           </div>
         </div>
@@ -40,7 +40,7 @@
 
             <div class="h-0.5 mx-auto w-full bg-slate-700"></div>
 
-            <p class="text-center text-4xl py-4 font-bold">{{ benchmark.hash }}</p>
+            <p class="text-center text-4xl py-4 font-bold">{{ benchmark.hash }}H/s</p>
 
             <div class="h-0.5 mx-auto w-full bg-slate-700"></div>
 
@@ -73,9 +73,6 @@
                       Carte graphique
                     </th>
                     <th scope="col" class="px-6 py-3">
-                      Hash obtenu
-                    </th>
-                    <th scope="col" class="px-6 py-3">
                       Puce
                     </th>
                   </tr>
@@ -96,9 +93,6 @@
                         <h3>{{ component.name }}</h3>
                       </router-link>
                     </th>
-                    <td class="px-6 py-4">
-                      {{ component.hash }}H/s
-                    </td>
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
                           :to="{name: 'singleChip', params: {slug: component.chip.slug}}"
