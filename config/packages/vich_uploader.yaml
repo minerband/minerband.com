@@ -2,9 +2,9 @@ vich_uploader:
     db_driver: orm
 
     mappings:
-        images:
-            uri_prefix: /images/products
-            upload_destination: '%kernel.project_dir%/public/images/products'
+        default:
+            uri_prefix: /images/default
+            upload_destination: '%kernel.project_dir%/public/images/default'
         articles:
             uri_prefix: /images/articles
             upload_destination: '%kernel.project_dir%/public/images/articles'
