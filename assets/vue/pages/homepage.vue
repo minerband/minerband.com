@@ -3,7 +3,10 @@
     <homepage-main/>
     <homepage-softwares/>
     <homepage-benchmark/>
-    <homepage-actus/>
+    <homepage-actus
+        articles=""
+        loading=""
+    />
     <contact/>
   </div>
 </template>
@@ -23,7 +26,8 @@ export default {
     homepageSoftwares,
     homepageBenchmark,
     homepageActus,
-  }
+  },
+
 }
 </script>
 
