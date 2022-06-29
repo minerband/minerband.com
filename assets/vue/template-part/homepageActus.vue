@@ -1,5 +1,5 @@
 <template>
-  <section>
+  <section v-show="!loading && articles.length === 0">
     <div class="container px-4 mx-auto space-y-16">
       <div class="relative w-full">
        <span
@@ -14,30 +14,14 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-3">
-        <router-link :to="{name: 'singleArticle', params: {slug: 'Ceci est un article'}}" class="bg-cover bg-no-repeat bg-center flex w-full bg-gray-900 rounded-xl"
-             style="background-image: url('https://journalducoin-com.exactdn.com/app/uploads/2022/04/bitifinex-panne.jpg')">
-          <div class="bg-gradient-to-b from-transparent to-minerband-dark p-4">
-            <h3 class="bottom-0 mt-24 md:mt-48 text-center font-grandis-bold">Gagne 10€ en Bitcoin</h3>
-            <p class="text-center">Invite un ami à s'inscrire sur Minerband et vous deux allés recevoir gratuitement
-              10€ en Bitcoin...</p>
-          </div>
-        </router-link>
-        <router-link :to="{name: 'singleArticle', params: {slug: 'Ceci est un article'}}" class="bg-cover bg-no-repeat bg-center flex w-full bg-gray-900 rounded-xl"
-             style="background-image: url('https://journalducoin-com.exactdn.com/app/uploads/2022/01/KUcoin-6.jpg')">
-          <div class="bg-gradient-to-b from-transparent to-minerband-dark p-4">
-            <h3 class="bottom-0 mt-24 md:mt-48 text-center font-grandis-bold">PayPal lance sa propre crypto !</h3>
-            <p class="text-center">PayPal permettra désormais à ses utilisateurs au Royaume-Uni d'acheter, de vendre et
-              de conserver des cryptos à partir de la semaine prochaine...</p>
-          </div>
-        </router-link>
-        <router-link :to="{name: 'singleArticle', params: {slug: 'Ceci est un article'}}" class="bg-cover bg-no-repeat bg-center flex w-full bg-gray-900 rounded-xl"
-             style="background-image: url('https://journalducoin-com.exactdn.com/app/uploads/2022/04/Regulation-camera-europe-1.jpg')">
-          <div class="bg-gradient-to-b from-transparent to-minerband-dark p-4">
-            <h3 class="bottom-0 mt-24 md:mt-48 text-center font-grandis-bold">Bitcoin et Ethereum poursuivent leur récupération depuis le crash du marché de mai</h3>
-            <p class="text-center">Les principales crypto-monnaies ont terminé la semaine en force, alors que les fondamentaux
-              solides pour Bitcoin et Ethereum reviennent...</p>
-          </div>
-        </router-link>
+        <loading v-show="loading"/>
+        <article-card
+            class="flex w-full"
+            v-for="(article, index) in articles"
+            v-show="!loading"
+            :key="index"
+            :article="article"
+        />
       </div>
     </div>
     <div class="justify-center flex">
@@ -50,8 +34,25 @@
 </template>
 
 <script>
+import Loading from "@/vue/components/loading";
+import ArticleCard from "@/vue/components/articles/articleCard";
+
 export default {
-  name: "homepageActus"
+  name: "homepageActus",
+  components: {
+    Loading,
+    ArticleCard
+  },
+  props: {
+    loading: {
+      type: Boolean,
+      required: true,
+    },
+    articles: {
+      type: Array,
+      required: true,
+    },
+  },
 }
 </script>
 
