@@ -1,6 +1,6 @@
 <template>
   <div class="px-4 md:px-8 space-y-4 md:col-span-3">
-    <div class="space-y-4">
+    <div class="space-y-4" v-if="title">
       <h2 class="text-white capitalize w-full text-xl md:text-2xl font-bold leading-tight">
         {{ title }}
       </h2>
@@ -46,7 +46,7 @@ export default {
   props: {
     title: {
       type: String,
-      required: true,
+      required: false,
     },
     rowNumber: {
       type: Number,
@@ -54,6 +54,7 @@ export default {
     },
     username: {
       type: String,
+      default: "",
       required: false,
     },
   },
