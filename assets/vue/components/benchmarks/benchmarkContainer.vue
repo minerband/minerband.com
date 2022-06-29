@@ -57,6 +57,25 @@ export default {
       required: false,
     },
   },
+  data() {
+    return {
+      benchmarks: {},
+    }
+  },
+  created() {
+    this.loadBenchmarks();
+  },
+  methods: {
+    async loadBenchmarks() {
+      let response;
+      try {
+        response = await fetchBenchmarks(this.username);
+      } catch (e) {
+        return;
+      }
+      this.benchmarks = response.data["hydra:member"];
+    },
+  }
 }
 </script>
 
