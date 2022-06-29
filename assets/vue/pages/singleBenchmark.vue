@@ -124,7 +124,7 @@
               <div class="flex justify-around my-4">
                 <!--FACEBOOK ICON-->
                 <a
-                    :href="`https://www.facebook.com/sharer.php?quote=Venez%20voir%20la%20puissance%20du%20PC%20de%20${benchmark.user.pseudo}%20!&u=https://minerband.com${$route.fullPath}`"
+                    :href="`https://www.facebook.com/sharer.php?quote=Venez%20voir%20la%20puissance%20du%20PC%20de%20${benchmark.user.username}%20!&u=https://minerband.com${$route.fullPath}`"
                     target="_blank"
                     class="border hover:bg-[#1877f2] w-12 h-12 fill-[#1877f2] hover:fill-white border-blue-200 rounded-full flex items-center justify-center shadow-xl hover:shadow-blue-500/50 cursor-pointer"
                 >
@@ -141,7 +141,7 @@
                 </a>
                 <!--TWITTER ICON-->
                 <a
-                    :href="`https://www.twitter.com/intent/tweet?via=minerbandcom&text=Venez%20voir%20la%20puissance%20du%20PC%20de%20${benchmark.user.pseudo}%20!&url=https://minerband.com${$route.fullPath}`"
+                    :href="`https://www.twitter.com/intent/tweet?via=minerbandcom&text=Venez%20voir%20la%20puissance%20du%20PC%20de%20${benchmark.user.username}%20!&url=https://minerband.com${$route.fullPath}`"
                     target="_blank"
                     class="border hover:bg-[#1d9bf0] w-12 h-12 fill-[#1d9bf0] hover:fill-white border-blue-200 rounded-full flex items-center justify-center shadow-xl hover:shadow-sky-500/50 cursor-pointer"
                 >
