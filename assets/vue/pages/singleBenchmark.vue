@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-24 py-24">
-    <div class="container px-4 mx-auto space-y-16 pt-12">
+    <div class="container px-4 mx-auto space-y-16 pt-12" v-if="!loading">
       <div class="space-y-8">
         <div class="relative w-full">
           <span
@@ -10,7 +10,7 @@
           <h1 class="text-white font-grandis capitalize text-center w-full text-3xl md:text-5xl font-bold leading-tight relative z-10">
             Benchmark: <span
               class="text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-indigo-600 font-grandis-bold">{{
-              $route.params.id
+              benchmark.uuid
             }}</span>
           </h1>
         </div>
@@ -19,16 +19,16 @@
       <div class="w-full grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-4">
         <div class="col-span-1 order-2 md:order-first">
           <div class="rounded-xl bg-slate-900 p-4 space-y-4">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/a/ac/Default_pfp.jpg" alt="" class="rounded-full">
-            <p class="text-center text-xl md:text-2xl font-bold leading-tight">Gumbraise</p>
-            <p class="text-center text-md">Je suis développeur web mais aussi très passionné de cryptomonnaies. C'est
-              d'ailleurs moi le créateur de ce merveilleux site !</p>
+            <img :src="benchmark.user.avatarUrl" :alt="`Photo de profil de ${ benchmark.user.username }`"
+                 class="rounded-full">
+            <p class="text-center text-xl md:text-2xl font-bold leading-tight">{{ benchmark.user.username }}</p>
+            <p class="text-center text-md">{{ benchmark.user.biography }}</p>
             <div class="w-full py-2">
               <div class="h-0.5 mx-auto w-full bg-blue-600"></div>
             </div>
             <div>
-              <p><span class="font-bold">Membre depuis le: </span>3 avril 2017</p>
-              <p><span class="font-bold">Nombre de benchmarks: </span>56</p>
+              <p><span class="font-bold">Membre depuis: </span>{{ benchmark.user.getCreatedAtAgo }}</p>
+              <p><span class="font-bold">Nombre de benchmarks: </span>{{ benchmark.user.benchmarkNumber }}</p>
             </div>
           </div>
         </div>
@@ -40,22 +40,22 @@
 
             <div class="h-0.5 mx-auto w-full bg-slate-700"></div>
 
-            <p class="text-center text-4xl py-4 font-bold">54MH/s</p>
+            <p class="text-center text-4xl py-4 font-bold">{{ benchmark.hash }}</p>
 
             <div class="h-0.5 mx-auto w-full bg-slate-700"></div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <div class="rounded-xl shadow-2xl text-center space-y-2 p-4">
                 <p>Coin miné</p>
-                <p class="text-3xl font-bold">ETH</p>
+                <p class="text-3xl font-bold">{{ benchmark.coin.name }}</p>
               </div>
               <div class="rounded-xl shadow-2xl text-center space-y-2 p-4">
                 <p>Algorithme utilisé</p>
-                <p class="text-3xl font-bold">Ethash</p>
+                <p class="text-3xl font-bold">{{ benchmark.coin.algorithm.name }}</p>
               </div>
               <div class="rounded-xl shadow-2xl text-center space-y-2 p-4">
                 <p>Pool utilisée</p>
-                <p class="text-3xl font-bold">Ezil</p>
+                <p class="text-3xl font-bold">{{ benchmark.pool.name }}</p>
               </div>
             </div>
 
@@ -81,51 +81,30 @@
                   </tr>
                   </thead>
                   <tbody>
-                  <tr class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
+                  <tr v-for="(component, index) in benchmark.component"
+                      :key="index"
+                      class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600"
+                  >
                     <td class="px-6 py-4">
-                      <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="h-16 w-16">
+                      <img :src="component.name" alt="" class="h-16 w-16">
                     </td>
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singleComponent', params: {slug: 'gigabyte-gtx-1660s-windforce-3go'}}"
+                          :to="{name: 'singleComponent', params: {slug: component.slug}}"
                           class="hover:underline"
                       >
-                        <h3>Gigabyte GTX 1660 SUPER Windforce 3Go</h3>
+                        <h3>{{ component.name }}</h3>
                       </router-link>
                     </th>
                     <td class="px-6 py-4">
-                      17MH/s
+                      {{ component.hash }}H/s
                     </td>
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singleChip', params: {slug: 'gtx-1660s'}}"
+                          :to="{name: 'singleChip', params: {slug: component.chip.slug}}"
                           class="hover:underline"
                       >
-                        GTX 1660 SUPER
-                      </router-link>
-                    </th>
-                  </tr>
-                  <tr class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
-                    <td class="px-6 py-4">
-                      <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="h-16 w-16">
-                    </td>
-                    <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
-                      <router-link
-                          :to="{name: 'singleComponent', params: {slug: 'nvidia-rtx-3070-fe'}}"
-                          class="hover:underline"
-                      >
-                        <h3>Nvidia RTX 3070 FE</h3>
-                      </router-link>
-                    </th>
-                    <td class="px-6 py-4">
-                      31MH/s
-                    </td>
-                    <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
-                      <router-link
-                          :to="{name: 'singleChip', params: {slug: 'rtx-3070'}}"
-                          class="hover:underline"
-                      >
-                        RTX 3070
+                        {{ component.chip.name }}
                       </router-link>
                     </th>
                   </tr>
@@ -211,17 +190,33 @@
 </template>
 
 <script>
+import {fetchSingleBenchmark} from "@/vue/services/benchmarks";
+
 export default {
   name: "singleBenchmark",
   data() {
     return {
-      benchmark: {
-        user: {
-          pseudo: "Gumbraise",
-        },
-      },
+      benchmark: {},
+      loading: true,
     }
-  }
+  },
+  created() {
+    this.loadBenchmark();
+  },
+  methods: {
+    async loadBenchmark() {
+      this.loading = true;
+      let response;
+      try {
+        response = await fetchSingleBenchmark(this.$route.params.id);
+        this.loading = false;
+      } catch (e) {
+        this.loading = false;
+        return;
+      }
+      this.benchmark = response.data;
+    },
+  },
 }
 </script>
 
