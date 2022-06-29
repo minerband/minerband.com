@@ -12,9 +12,7 @@
         </h2>
       </div>
 
-<!--      <last-benchmarks-->
-<!--      :benchmarks="5"-->
-<!--      />-->
+      <benchmark-container/>
     </div>
   </section>
 </template>
@@ -22,9 +20,11 @@
 <script>
 // import lastBenchmarks from "../components/benchmarks/lastBenchmarks";
 
+import BenchmarkContainer from "@/vue/components/benchmarks/benchmarkContainer";
 export default {
   name: "homepageBenchmark",
   components: {
+    BenchmarkContainer
     // lastBenchmarks,
   }
 }
