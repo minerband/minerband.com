@@ -47,43 +47,44 @@ class DashboardController extends AbstractDashboardController
                 MenuItem::linkToCrud('Tous les utilisateurs', 'fa fa-users', User::class),
                 MenuItem::linkToCrud('Ajouter un nouvel utilisateur', 'fa fa-plus', User::class)
                     ->setAction('new'),
-                MenuItem::linkToCrud('Profile', 'fa fa-user', User::class)
+                MenuItem::linkToCrud('Profil', 'fa fa-user', User::class)
                     ->setAction('detail')
                     ->setEntityId($this->get('security.token_storage')->getToken()->getUser()->getId()),
             ]),
 
 
             MenuItem::section('Blog'),
-            MenuItem::subMenu('Articles', 'fa fa-user')->setSubItems([
-                MenuItem::linkToCrud('Tout les Articles', 'fa fa-users', BlogArticle::class),
-                MenuItem::linkToCrud('Ajouter Article', 'fa fa-plus', BlogArticle::class)
+            MenuItem::subMenu('Articles', 'fa fa-file-text-o')->setSubItems([
+                MenuItem::linkToCrud('Tous les articles', 'fa fa-book', BlogArticle::class),
+                MenuItem::linkToCrud('Ajouter un article', 'fa fa-plus', BlogArticle::class)
                     ->setAction('new'),
 
             ]),
-            MenuItem::subMenu('Catégories', 'fa fa-user')->setSubItems([
-                MenuItem::linkToCrud('Toute les Catégories', 'fa fa-users', BlogCategory::class),
-                MenuItem::linkToCrud('Ajouter Catégories', 'fa fa-plus', BlogCategory::class)
+            MenuItem::subMenu('Catégories', 'fa fa-bookmark')->setSubItems([
+                MenuItem::linkToCrud('Toutes les catégories', 'fa fa-bookmark-o', BlogCategory::class),
+                MenuItem::linkToCrud('Ajouter un catégorie', 'fa fa-plus', BlogCategory::class)
                     ->setAction('new'),
             ]),
-            MenuItem::linkToCrud('Commentaires', 'fa fa-user', BlogArticleComment::class),
-            MenuItem::linkToCrud('Status', 'fa fa-user', BlogArticleStatus::class),
+            MenuItem::linkToCrud('Commentaires', 'fa fa-comments', BlogArticleComment::class),
+            MenuItem::linkToCrud('Status', 'fa fa-th-list', BlogArticleStatus::class),
 
             MenuItem::section(),
 
             MenuItem::linkToCrud('Benchmarks', 'fa fa-fire', Benchmark::class),
+
             MenuItem::section('Hardware'),
-            MenuItem::linkToCrud('Composant', 'fa fa-microchip', Component::class),
-            MenuItem::linkToCrud('Puce', 'fa fa-microchip', Chip::class),
-            MenuItem::linkToCrud('Constructeur', 'fa fa-microchip', Constructor::class),
-            MenuItem::linkToCrud('marque', 'fa fa-microchip', Brand::class),
+            MenuItem::linkToCrud('Composants', 'fa fa-microchip', Component::class),
+            MenuItem::linkToCrud('Puces', 'fa fa-microchip', Chip::class),
+            MenuItem::linkToCrud('Constructeurs', 'fa fa-microchip', Constructor::class),
+            MenuItem::linkToCrud('Marques', 'fa fa-microchip', Brand::class),
 
             MenuItem::section('Mining'),
-            MenuItem::linkToCrud('Algorithm', 'fa fa-coins', Algorithm::class),
-            MenuItem::linkToCrud('Monnaie', 'fa fa-coins', Coin::class),
-            MenuItem::linkToCrud('Pool de minage', 'fa fa-coins', Pool::class),
+            MenuItem::linkToCrud('Algorithmes', 'fa fa-coins', Algorithm::class),
+            MenuItem::linkToCrud('Cryptomonnaies', 'fa fa-coins', Coin::class),
+            MenuItem::linkToCrud('Pools de minage', 'fa fa-coins', Pool::class),
             MenuItem::section(),
 
-            MenuItem::linkToExitImpersonation('Stop impersonation', 'fa fa-exit'),
+            MenuItem::linkToExitImpersonation('Quitter le panel', 'fa fa-exit'),
             MenuItem::linkToLogout('Logout', 'fa fa-exit'),
         ];
         // yield MenuItem::linkToCrud('The Label', 'fas fa-list', EntityClass::class);
