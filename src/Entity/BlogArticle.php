@@ -27,7 +27,8 @@ use Vich\UploaderBundle\Mapping\Annotation as Vich;
  *     normalizationContext={"groups"={"article:read"}},
  *     shortName="articles",
  *     attributes={
- *          "pagination_items_per_page"=12
+ *          "pagination_items_per_page"=12,
+ *          "order"={"createdAt": "DESC"}
  *     }
  * )
  * @ORM\Entity(repositoryClass=BlogArticleRepository::class)
@@ -73,6 +74,7 @@ class BlogArticle
 
     /**
      * @ORM\Column(type="datetime")
+     * @Groups({"article:read"})
      */
     private $createdAt;
 
