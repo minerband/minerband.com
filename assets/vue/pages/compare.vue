@@ -242,14 +242,14 @@
                 class="border-y border-gray-700 hover:bg-slate-900"
             >
               <td class="p-4 space-y-4">
-                <p>{{ gpu1Thing.memoryInerface }} bit(s)</p>
+                <p>{{ gpu1Thing.memoryInterface }} bit(s)</p>
                 <div class="h-4 relative"></div>
               </td>
               <td class="hidden md:inline p-4 font-medium text-white whitespace-nowrap uppercase">
                 <p>Interface mémoire</p>
               </td>
               <td class="p-4 space-y-4">
-                <p>{{ gpu2Thing.memoryInerface }} bit(s)</p>
+                <p>{{ gpu2Thing.memoryInterface }} bit(s)</p>
                 <div class="h-4 relative"></div>
               </td>
             </tr>
