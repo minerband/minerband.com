@@ -260,15 +260,36 @@
 </template>
 
 <script>
+import {fetchComponents} from "@/vue/services/components";
+
 export default {
   name: "compare",
   data() {
     return {
       gpu1: this.$route.params.gpu1 ? this.$route.params.gpu1 : null,
       gpu2: this.$route.params.gpu2 ? this.$route.params.gpu2 : null,
+
+      components: [],
+      loading: true,
     }
   },
+  created() {
+    this.loadComponents();
+  },
   methods: {
+    async loadComponents() {
+      this.loading = true;
+      let response;
+      try {
+        response = await fetchComponents();
+        this.loading = false;
+      } catch (e) {
+        this.loading = false;
+        return;
+      }
+      this.components = response.data["hydra:member"];
+    },
+
     gpuChange(gpuType) {
       if (gpuType === "gpu1") {
         this.$router.push({name: 'comparePageVSwithout2', params: {'gpu1': this.gpu1}})
