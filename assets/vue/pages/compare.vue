@@ -160,8 +160,8 @@
             <tr
                 class="border-y border-gray-700 hover:bg-slate-900"
             >
-              <td class="p-4 space-y-4">
-                <p>14 MH/s</p>
+              <td class="p-4 space-y-4 font-bold text-2xl">
+                <p>{{ gpu1Thing.getAverageHash }} H/s</p>
                 <div
                     class="h-4 mx-auto w-full md:w-1/2 font-mono text-white text-xs font-bold bg-stripes-green rounded-lg relative">
                   <p class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">+21%</p>
@@ -169,11 +169,11 @@
                 </div>
 
               </td>
-              <td class="hidden md:grid place-content-center h-full p-4 font-medium text-white whitespace-nowrap uppercase">
+              <td class="hidden md:grid place-content-center h-full p-4 font-bold text-white whitespace-nowrap uppercase text-2xl">
                 <p>Hash moyen</p>
               </td>
-              <td class="p-4 space-y-4">
-                <p>274 kH/s</p>
+              <td class="p-4 space-y-4 font-bold text-2xl">
+                <p>{{ gpu2Thing.getAverageHash }} H/s</p>
                 <div class="h-4 relative"></div>
               </td>
             </tr>
