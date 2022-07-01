@@ -6,7 +6,7 @@ import axios from 'axios';
  * @param brandName
  * @return {Promise}
  */
-export function fetchComponents(page = 1, name = null, brandName = null) {
+export function fetchComponents(page = 1, name = null, brandName = null, componentName = null) {
     return axios({
         method: 'get',
         url: '/api/components',
@@ -20,12 +20,15 @@ export function fetchComponents(page = 1, name = null, brandName = null) {
 
 /**
  *
- * @param id
+ * @param name
  * @returns {Promise}
  */
-export function fetchSingleComponent(id) {
+export function fetchSingleComponent(name) {
     return axios({
         method: 'get',
-        url: '/api/components/' + id,
+        url: '/api/components',
+        params: {
+            name,
+        }
     });
 }
