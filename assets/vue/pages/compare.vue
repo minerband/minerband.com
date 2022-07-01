@@ -163,7 +163,7 @@
               <td class="p-4 space-y-4 font-bold text-2xl">
                 <p>{{ gpu1Thing.getAverageHash }} H/s</p>
                 <div
-                    class="h-4 mx-auto w-full md:w-1/2 font-mono text-white text-xs font-bold bg-stripes-green rounded-lg relative">
+                    class="hidden h-4 mx-auto w-full md:w-1/2 font-mono text-white text-xs font-bold bg-stripes-green rounded-lg relative">
                   <p class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">+21%</p>
                   <div class="bg-green-600 h-full rounded-lg" style="width: 21%"></div>
                 </div>
@@ -191,7 +191,7 @@
               <td class="p-4 space-y-4">
                 <p>{{ gpu2Thing.freqOc }} MHz</p>
                 <div
-                    class="h-4 mx-auto w-full md:w-1/2 font-mono text-white text-xs font-bold bg-stripes-green rounded-lg relative">
+                    class="hidden h-4 mx-auto w-full md:w-1/2 font-mono text-white text-xs font-bold bg-stripes-green rounded-lg relative">
                   <p class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">+50%</p>
                   <div class="bg-green-600 h-full rounded-lg" style="width: 50%"></div>
                 </div>
@@ -211,7 +211,7 @@
               <td class="p-4 space-y-4">
                 <p>{{ gpu2Thing.freqBase }} MHz</p>
                 <div
-                    class="h-4 mx-auto w-full md:w-1/2 font-mono text-white text-xs font-bold bg-stripes-green rounded-lg relative">
+                    class="hidden h-4 mx-auto w-full md:w-1/2 font-mono text-white text-xs font-bold bg-stripes-green rounded-lg relative">
                   <p class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">+14%</p>
                   <div class="bg-green-600 h-full rounded-lg" style="width: 14%"></div>
                 </div>
@@ -224,7 +224,7 @@
               <td class="p-4 space-y-4">
                 <p>{{ gpu1Thing.bandwidth }} Go/s</p>
                 <div
-                    class="h-4 mx-auto w-full md:w-1/2 font-mono text-white text-xs font-bold bg-stripes-green rounded-lg relative">
+                    class="hidden h-4 mx-auto w-full md:w-1/2 font-mono text-white text-xs font-bold bg-stripes-green rounded-lg relative">
                   <p class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">+221%</p>
                   <div class="bg-green-600 h-full rounded-lg" style="width: 221%; max-width: 100%"></div>
                 </div>
@@ -260,7 +260,7 @@
               <td class="p-4 space-y-4">
                 <p>{{ gpu1Thing.power }} W</p>
                 <div
-                    class="h-4 mx-auto w-full md:w-1/2 font-mono text-white text-xs font-bold bg-stripes-green rounded-lg relative">
+                    class="hidden h-4 mx-auto w-full md:w-1/2 font-mono text-white text-xs font-bold bg-stripes-green rounded-lg relative">
                   <p class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">-37%</p>
                   <div class="bg-green-600 h-full rounded-lg" style="width: 37%; max-width: 100%"></div>
                 </div>
@@ -280,7 +280,7 @@
               <td class="p-4 space-y-4">
                 <p>{{ gpu1Thing.price }} €</p>
                 <div
-                    class="h-4 mx-auto w-full md:w-1/2 font-mono text-white text-xs font-bold bg-stripes-green rounded-lg relative">
+                    class="hidden h-4 mx-auto w-full md:w-1/2 font-mono text-white text-xs font-bold bg-stripes-green rounded-lg relative">
                   <p class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">-69%</p>
                   <div class="bg-green-600 h-full rounded-lg" style="width: 69%; max-width: 100%"></div>
                 </div>
@@ -317,7 +317,7 @@ export default {
 
       gpu1Thing: [],
       gpu2Thing: [],
-
+      
       components: [],
       loading: true,
       componentsSelect: [],
