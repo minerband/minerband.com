@@ -318,6 +318,11 @@ export default {
     }
   },
   created() {
+    if (this.gpu1 !== null) {
+      this.gpuChange('gpu1');
+    } else {
+      this.gpuChange('gpu2');
+    }
     this.loadComponents();
   },
   methods: {
