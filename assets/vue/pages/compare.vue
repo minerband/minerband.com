@@ -21,18 +21,18 @@
               <h2 class="text-white capitalize w-full text-xl md:text-2xl font-bold leading-tight">
                 GPU1
               </h2>
-              <select
-                  class="border text-sm focus:outline-none rounded-lg block p-3 bg-gray-700 border-gray-600 placeholder-gray-400 text-white w-full"
-                  name="gpu1" id="gpu1"
+              <v-select
+                  class="border text-sm focus:outline-none rounded-lg block p-3 bg-gray-700 border-gray-600 placeholder-gray-400 text-gray-900 w-full"
+                  v-if="!loading"
+                  :options="componentsSelect"
                   v-model="gpu1"
-                  @change="gpuChange('gpu1')"
+                  @input="gpuChange('gpu1')"
+                  placeholder="Choisissez une carte graphique"
               >
-                <option value="gigabyte-rtx-3070-windforce-8go">Gigabyte RTX 3070 Windforce 8Go</option>
-                <option value="nvidia-fe-1660s">Nvidia FE 1660S</option>
-                <option value="nvidia-fe-4070">Nvidia FE 4070</option>
-                <option value="msi-gtx-970">MSI GTX 970</option>
-                <option value="ati-technologies-f400-256mo">ATI Technologies F400 256Mo</option>
-              </select>
+                <template class="text-white w-full" v-slot:option="option">
+                  {{ option.label }}
+                </template>
+              </v-select>
               <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="rounded-xl w-1/2 mx-auto">
               <div class="w-full py-2">
                 <div class="h-0.5 mx-auto w-full bg-lime-600"></div>
@@ -64,18 +64,18 @@
               <h2 class="text-white capitalize w-full text-xl md:text-2xl font-bold leading-tight">
                 GPU2
               </h2>
-              <select
-                  class="border text-sm focus:outline-none rounded-lg block p-3 bg-gray-700 border-gray-600 placeholder-gray-400 text-white w-full"
-                  name="gpu2" id="gpu2"
+              <v-select
+                  class="border text-sm focus:outline-none rounded-lg block p-3 bg-gray-700 border-gray-600 placeholder-gray-400 text-gray-900 w-full"
+                  v-if="!loading"
+                  :options="componentsSelect"
                   v-model="gpu2"
-                  @change="gpuChange('gpu2')"
+                  @input="gpuChange('gpu2')"
+                  placeholder="Choisissez une carte graphique"
               >
-                <option value="gigabyte-rtx-3070-windforce-8go">Gigabyte RTX 3070 Windforce 8Go</option>
-                <option value="nvidia-fe-1660s">Nvidia FE 1660S</option>
-                <option value="nvidia-fe-4070">Nvidia FE 4070</option>
-                <option value="msi-gtx-970">MSI GTX 970</option>
-                <option value="ati-technologies-f400-256mo">ATI Technologies F400 256Mo</option>
-              </select>
+                <template class="text-white w-full" v-slot:option="option">
+                  {{ option.label }}
+                </template>
+              </v-select>
               <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="rounded-xl w-1/2 mx-auto">
               <div class="w-full py-2">
                 <div class="h-0.5 mx-auto w-full bg-lime-600"></div>
@@ -261,9 +261,12 @@
 
 <script>
 import {fetchComponents} from "@/vue/services/components";
+import vSelect from 'vue-select';
+import 'vue-select/dist/vue-select.css';
 
 export default {
   name: "compare",
+  components: {vSelect},
   data() {
     return {
       gpu1: this.$route.params.gpu1 ? this.$route.params.gpu1 : null,
@@ -271,6 +274,7 @@ export default {
 
       components: [],
       loading: true,
+      componentsSelect: [],
     }
   },
   created() {
@@ -288,6 +292,10 @@ export default {
         return;
       }
       this.components = response.data["hydra:member"];
+
+      for (let i = 0; i < this.components.length; i++) {
+        this.componentsSelect.push({'label': this.components[i].name, 'slug': this.components[i].slug})
+      }
     },
 
     gpuChange(gpuType) {
