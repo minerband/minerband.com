@@ -59,18 +59,14 @@
                 </div>
                 <div>
                   <p><span class="font-bold">Marque: </span>
-                    <router-link class="hover:underline" :to="{name: 'singleBrand', params: {slug: 'gigabyte'}}">
-                      Gigabyte
+                    <router-link class="hover:underline" :to="{name: 'singleBrand', params: {slug: gpu1Thing.brand.slug}}">
+                      {{ gpu1Thing.brand.name }}
                     </router-link>
                   </p>
                   <p><span class="font-bold">Puce: </span>
-                    <router-link class="hover:underline" :to="{name: 'singleChip', params: {slug: 'gtx-1660'}}">GTX 1660
+                    <router-link class="hover:underline" :to="{name: 'singleChip', params: {slug: gpu1Thing.chip.slug}}">
+                      {{ gpu1Thing.chip.name }}
                     </router-link>
-                    (
-                    <router-link class="hover:underline" :to="{name: 'singleConstructor', params: {slug: 'nvidia'}}">
-                      Nvidia
-                    </router-link>
-                    )
                   </p>
                 </div>
               </div>
@@ -123,18 +119,14 @@
                 </div>
                 <div>
                   <p><span class="font-bold">Marque: </span>
-                    <router-link class="hover:underline" :to="{name: 'singleBrand', params: {slug: 'gigabyte'}}">
-                      Gigabyte
+                    <router-link class="hover:underline" :to="{name: 'singleBrand', params: {slug: gpu2Thing.brand.slug}}">
+                      {{ gpu2Thing.brand.name }}
                     </router-link>
                   </p>
                   <p><span class="font-bold">Puce: </span>
-                    <router-link class="hover:underline" :to="{name: 'singleChip', params: {slug: 'gtx-1660'}}">GTX 1660
+                    <router-link class="hover:underline" :to="{name: 'singleChip', params: {slug: gpu2Thing.chip.slug}}">
+                      {{ gpu2Thing.chip.name }}
                     </router-link>
-                    (
-                    <router-link class="hover:underline" :to="{name: 'singleConstructor', params: {slug: 'nvidia'}}">
-                      Nvidia
-                    </router-link>
-                    )
                   </p>
                 </div>
               </div>
