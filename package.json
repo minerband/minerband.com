@@ -39,6 +39,7 @@
         "vue-inner-image-zoom": "^2.0.0",
         "vue-loader": "^17.0.0",
         "vue-router": "4.0.16",
+        "vue-select": "^4.0.0-beta.3",
         "vue-typer": "^1.2.0",
         "vue-zoomer": "^0.3.10",
         "vue2-animate": "^2.1.4",
