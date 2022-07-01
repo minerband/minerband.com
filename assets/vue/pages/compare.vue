@@ -53,7 +53,10 @@
                 </option>
               </select>
               <div v-if="gpu1Thing.length !== 0" class="space-y-4">
-                <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="rounded-xl w-1/2 mx-auto">
+                <img :src="`/images/default/${gpu1Thing.imageName ? gpu1Thing.imageName : 'defaultGPU.webp'}`"
+                     :alt="`L'image de ${gpu1Thing.name}`"
+                     class="rounded-xl w-1/2 mx-auto bg-white"
+                >
                 <div class="w-full py-2">
                   <div class="h-0.5 mx-auto w-full bg-lime-600"></div>
                 </div>
@@ -113,7 +116,9 @@
                 </option>
               </select>
               <div v-if="gpu2Thing.length !== 0" class="space-y-4">
-                <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="rounded-xl w-1/2 mx-auto">
+                <img :src="`/images/default/${gpu2Thing.imageName ? gpu2Thing.imageName : 'defaultGPU.webp'}`"
+                     :alt="`L'image de ${gpu2Thing.name}`"
+                     class="rounded-xl w-1/2 mx-auto bg-white">
                 <div class="w-full py-2">
                   <div class="h-0.5 mx-auto w-full bg-lime-600"></div>
                 </div>
