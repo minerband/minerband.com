@@ -141,7 +141,7 @@
             </div>
           </div>
         </div>
-        <div class="overflow-x-auto relative">
+        <div class="overflow-x-auto relative" v-if="gpu1 !== null && gpu2 !== null">
           <table class="table-fixed w-full text-sm text-left text-gray-400 text-center">
             <thead>
             <tr>
