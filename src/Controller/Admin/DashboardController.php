@@ -42,7 +42,7 @@ class DashboardController extends AbstractDashboardController
     {
         return [
             MenuItem::linkToDashboard('Dashboard', 'fa fa-dashboard'),
-            MenuItem::linkToCrud('Posts', 'fa fa-users', Posts::class),
+            MenuItem::linkToCrud('Posts', 'fa fa-file-text', Posts::class),
             MenuItem::subMenu('Utilisateurs', 'fa fa-user')->setSubItems([
                 MenuItem::linkToCrud('Tous les utilisateurs', 'fa fa-users', User::class),
                 MenuItem::linkToCrud('Ajouter un nouvel utilisateur', 'fa fa-plus', User::class)
@@ -54,7 +54,7 @@ class DashboardController extends AbstractDashboardController
 
 
             MenuItem::section('Blog'),
-            MenuItem::subMenu('Articles', 'fa fa-file-text-o')->setSubItems([
+            MenuItem::subMenu('Articles', 'fa fa-file-text')->setSubItems([
                 MenuItem::linkToCrud('Tous les articles', 'fa fa-book', BlogArticle::class),
                 MenuItem::linkToCrud('Ajouter un article', 'fa fa-plus', BlogArticle::class)
                     ->setAction('new'),
