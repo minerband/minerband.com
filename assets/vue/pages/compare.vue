@@ -182,14 +182,14 @@
                 class="border-y border-gray-700 hover:bg-slate-900"
             >
               <td class="p-4 space-y-4">
-                <p>1900 MHz</p>
+                <p>{{ gpu1Thing.freqOc }} MHz</p>
                 <div class="h-4 relative"></div>
               </td>
               <td class="hidden md:inline p-4 font-medium text-white whitespace-nowrap uppercase">
                 <p>Fréquence OC</p>
               </td>
               <td class="p-4 space-y-4">
-                <p>2500 MHz</p>
+                <p>{{ gpu2Thing.freqOc }} MHz</p>
                 <div
                     class="h-4 mx-auto w-full md:w-1/2 font-mono text-white text-xs font-bold bg-stripes-green rounded-lg relative">
                   <p class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">+50%</p>
@@ -202,14 +202,14 @@
                 class="border-y border-gray-700 hover:bg-slate-900"
             >
               <td class="p-4 space-y-4">
-                <p>1400 MHz</p>
+                <p>{{ gpu1Thing.freqBase }} MHz</p>
                 <div class="h-4 relative"></div>
               </td>
               <td class="hidden md:inline p-4 font-medium text-white whitespace-nowrap uppercase">
                 <p>Fréquence Base</p>
               </td>
               <td class="p-4 space-y-4">
-                <p>2200 MHz</p>
+                <p>{{ gpu2Thing.freqBase }} MHz</p>
                 <div
                     class="h-4 mx-auto w-full md:w-1/2 font-mono text-white text-xs font-bold bg-stripes-green rounded-lg relative">
                   <p class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">+14%</p>
@@ -222,7 +222,7 @@
                 class="border-y border-gray-700 hover:bg-slate-900"
             >
               <td class="p-4 space-y-4">
-                <p>360 Go/s</p>
+                <p>{{ gpu1Thing.bandwidth }} Go/s</p>
                 <div
                     class="h-4 mx-auto w-full md:w-1/2 font-mono text-white text-xs font-bold bg-stripes-green rounded-lg relative">
                   <p class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">+221%</p>
@@ -233,7 +233,7 @@
                 <p>Bande passante</p>
               </td>
               <td class="p-4 space-y-4">
-                <p>20 Go/s</p>
+                <p>{{ gpu2Thing.bandwidth }} Go/s</p>
                 <div class="h-4 relative"></div>
               </td>
             </tr>
@@ -242,14 +242,14 @@
                 class="border-y border-gray-700 hover:bg-slate-900"
             >
               <td class="p-4 space-y-4">
-                <p>192 bit(s)</p>
+                <p>{{ gpu1Thing.memoryInerface }} bit(s)</p>
                 <div class="h-4 relative"></div>
               </td>
               <td class="hidden md:inline p-4 font-medium text-white whitespace-nowrap uppercase">
                 <p>Interface mémoire</p>
               </td>
               <td class="p-4 space-y-4">
-                <p>192 bit(s)</p>
+                <p>{{ gpu2Thing.memoryInerface }} bit(s)</p>
                 <div class="h-4 relative"></div>
               </td>
             </tr>
@@ -258,7 +258,7 @@
                 class="border-y border-gray-700 hover:bg-slate-900"
             >
               <td class="p-4 space-y-4">
-                <p>125 W</p>
+                <p>{{ gpu1Thing.power }} W</p>
                 <div
                     class="h-4 mx-auto w-full md:w-1/2 font-mono text-white text-xs font-bold bg-stripes-green rounded-lg relative">
                   <p class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">-37%</p>
@@ -269,7 +269,7 @@
                 <p>Consommation</p>
               </td>
               <td class="p-4 space-y-4">
-                <p>156 W</p>
+                <p>{{ gpu2Thing.power }} W</p>
                 <div class="h-4 relative"></div>
               </td>
             </tr>
@@ -278,7 +278,7 @@
                 class="border-y border-gray-700 hover:bg-slate-900"
             >
               <td class="p-4 space-y-4">
-                <p>105€</p>
+                <p>{{ gpu1Thing.price }} €</p>
                 <div
                     class="h-4 mx-auto w-full md:w-1/2 font-mono text-white text-xs font-bold bg-stripes-green rounded-lg relative">
                   <p class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">-69%</p>
@@ -289,7 +289,7 @@
                 <p>Prix</p>
               </td>
               <td class="p-4 space-y-4">
-                <p>250 €</p>
+                <p>{{ gpu2Thing.price }} €</p>
                 <div class="h-4 relative"></div>
               </td>
             </tr>
