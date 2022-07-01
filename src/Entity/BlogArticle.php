@@ -110,7 +110,7 @@ class BlogArticle
     /**
      * @var mixed
      * @Assert\File(
-     *     maxSize = "1024k",
+     *     maxSize = "8192k",
      *     mimeTypes = {"image/jpeg", "image/png"}
      * )
      * @Vich\UploadableField(mapping="articles", fileNameProperty="imageName")
