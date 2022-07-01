@@ -52,24 +52,27 @@
                   {{ gpu.name }}
                 </option>
               </select>
-              <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="rounded-xl w-1/2 mx-auto">
-              <div class="w-full py-2">
-                <div class="h-0.5 mx-auto w-full bg-lime-600"></div>
-              </div>
-              <div>
-                <p><span class="font-bold">Marque: </span>
-                  <router-link class="hover:underline" :to="{name: 'singleBrand', params: {slug: 'gigabyte'}}">Gigabyte
-                  </router-link>
-                </p>
-                <p><span class="font-bold">Puce: </span>
-                  <router-link class="hover:underline" :to="{name: 'singleChip', params: {slug: 'gtx-1660'}}">GTX 1660
-                  </router-link>
-                  (
-                  <router-link class="hover:underline" :to="{name: 'singleConstructor', params: {slug: 'nvidia'}}">
-                    Nvidia
-                  </router-link>
-                  )
-                </p>
+              <div v-if="gpu1Thing.length !== 0" class="space-y-4">
+                <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="rounded-xl w-1/2 mx-auto">
+                <div class="w-full py-2">
+                  <div class="h-0.5 mx-auto w-full bg-lime-600"></div>
+                </div>
+                <div>
+                  <p><span class="font-bold">Marque: </span>
+                    <router-link class="hover:underline" :to="{name: 'singleBrand', params: {slug: 'gigabyte'}}">
+                      Gigabyte
+                    </router-link>
+                  </p>
+                  <p><span class="font-bold">Puce: </span>
+                    <router-link class="hover:underline" :to="{name: 'singleChip', params: {slug: 'gtx-1660'}}">GTX 1660
+                    </router-link>
+                    (
+                    <router-link class="hover:underline" :to="{name: 'singleConstructor', params: {slug: 'nvidia'}}">
+                      Nvidia
+                    </router-link>
+                    )
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -113,24 +116,27 @@
                   {{ gpu.name }}
                 </option>
               </select>
-              <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="rounded-xl w-1/2 mx-auto">
-              <div class="w-full py-2">
-                <div class="h-0.5 mx-auto w-full bg-lime-600"></div>
-              </div>
-              <div>
-                <p><span class="font-bold">Marque: </span>
-                  <router-link class="hover:underline" :to="{name: 'singleBrand', params: {slug: 'gigabyte'}}">Gigabyte
-                  </router-link>
-                </p>
-                <p><span class="font-bold">Puce: </span>
-                  <router-link class="hover:underline" :to="{name: 'singleChip', params: {slug: 'gtx-1660'}}">GTX 1660
-                  </router-link>
-                  (
-                  <router-link class="hover:underline" :to="{name: 'singleConstructor', params: {slug: 'nvidia'}}">
-                    Nvidia
-                  </router-link>
-                  )
-                </p>
+              <div v-if="gpu2Thing.length !== 0" class="space-y-4">
+                <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="rounded-xl w-1/2 mx-auto">
+                <div class="w-full py-2">
+                  <div class="h-0.5 mx-auto w-full bg-lime-600"></div>
+                </div>
+                <div>
+                  <p><span class="font-bold">Marque: </span>
+                    <router-link class="hover:underline" :to="{name: 'singleBrand', params: {slug: 'gigabyte'}}">
+                      Gigabyte
+                    </router-link>
+                  </p>
+                  <p><span class="font-bold">Puce: </span>
+                    <router-link class="hover:underline" :to="{name: 'singleChip', params: {slug: 'gtx-1660'}}">GTX 1660
+                    </router-link>
+                    (
+                    <router-link class="hover:underline" :to="{name: 'singleConstructor', params: {slug: 'nvidia'}}">
+                      Nvidia
+                    </router-link>
+                    )
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -309,8 +315,8 @@ export default {
       gpu1: this.$route.params.gpu1 ? this.$route.params.gpu1 : null,
       gpu2: this.$route.params.gpu2 ? this.$route.params.gpu2 : null,
 
-      gpu1Thing: {},
-      gpu2Thing: {},
+      gpu1Thing: [],
+      gpu2Thing: [],
 
       components: [],
       loading: true,
