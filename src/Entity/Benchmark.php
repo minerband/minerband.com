@@ -23,6 +23,9 @@ use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
  *     },
  *     normalizationContext={"groups"={"benchmark:read"}},
  *     denormalizationContext={"groups"={"benchmark:write"}},
+ *     attributes={
+ *          "order"={"createdAt": "DESC"}
+ *     },
  * )
  * @ORM\Entity(repositoryClass=BenchmarkRepository::class)
  * @ApiFilter(SearchFilter::class, properties={"user.username": "exact"})
