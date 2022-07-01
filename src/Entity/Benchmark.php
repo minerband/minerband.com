@@ -74,18 +74,10 @@ class Benchmark
      */
     private $pool;
 
-    /**
-     * @ORM\Column(type="uuid")
-     * @Groups({"benchmark:read"})
-     */
-    private $uuid;
-
     public function __construct()
     {
         $this->component = new ArrayCollection();
         $this->createdAt = new \DateTime();
-
-        $this->uuid = Uuid::uuid4()->toString();;
     }
 
     public function getId(): ?int
@@ -177,10 +169,5 @@ class Benchmark
         $this->pool = $pool;
 
         return $this;
-    }
-
-    public function getUuid()
-    {
-        return $this->uuid;
     }
 }
