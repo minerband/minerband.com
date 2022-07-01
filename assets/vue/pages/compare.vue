@@ -25,7 +25,7 @@
                   name="gpu1"
                   id="gpu1"
                   class="border text-sm focus:outline-none rounded-lg block p-3 bg-gray-700 border-gray-600 placeholder-gray-400 text-white w-full"
-                  @input="gpuChange('gpu1')"
+                  @change="gpuChange('gpu1')"
                   v-model="gpu1"
               >
                 <option
@@ -80,21 +80,39 @@
           <div class="md:col-span-2">
             <div class="rounded-xl p-4 md:p-8 space-y-4 bg-slate-900">
               <h2 class="text-white capitalize w-full text-xl md:text-2xl font-bold leading-tight">
-                GPU2
+                {{ gpu2Thing.name ? gpu2Thing.name : 'GPU2' }}
               </h2>
-              <v-select
-                  class="border text-sm focus:outline-none rounded-lg block p-3 bg-gray-700 border-gray-600 placeholder-gray-400 text-gray-900 w-full"
-                  v-if="!loading"
-                  :options="componentsSelect"
+              <select
+                  name="gpu2"
+                  id="gpu2"
+                  class="border text-sm focus:outline-none rounded-lg block p-3 bg-gray-700 border-gray-600 placeholder-gray-400 text-white w-full"
+                  @change="gpuChange('gpu2')"
                   v-model="gpu2"
-                  :gpuType="gpu2"
-                  @input="gpuChange"
-                  placeholder="Choisissez une carte graphique"
               >
-                <template class="text-white w-full" v-slot:option="option">
-                  {{ option.label }}
-                </template>
-              </v-select>
+                <option
+                    value=""
+                    disabled
+                    v-show="loading"
+                >
+                  Chargement des cartes graphiques...
+                </option>
+                <option
+                    value=""
+                    disabled
+                    selected
+                    v-show="!loading && components.length === 0"
+                >
+                  Sélectionnez une carte graphique
+                </option>
+                <option
+                    v-if="!loading"
+                    v-for="(gpu, index) in components"
+                    :key="index"
+                    :value="gpu.slug"
+                >
+                  {{ gpu.name }}
+                </option>
+              </select>
               <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="rounded-xl w-1/2 mx-auto">
               <div class="w-full py-2">
                 <div class="h-0.5 mx-auto w-full bg-lime-600"></div>
@@ -320,21 +338,15 @@ export default {
       }
     },
 
-    async gpuChange(gpuType) {
+    gpuChange(gpuType) {
       if (gpuType === "gpu1") {
-        let response = await fetchComponents(null, null, null, this.gpu1)
-        await this.$router.push({name: 'comparePageVSwithout2', params: {'gpu1': this.gpu1}})
-        this.gpu1Thing = response.data["hydra:member"][0];
+        this.$router.push({name: 'comparePageVSwithout2', params: {'gpu1': this.gpu1}})
       } else if (gpuType === "gpu2" && this.gpu1 === null) {
         this.gpu1 = this.gpu2
         this.gpu2 = null
-        let response = await fetchComponents(null, null, null, this.gpu1)
-        await this.$router.push({name: 'comparePageVSwithout2', params: {'gpu1': this.gpu1}})
-        this.gpu1Thing = response.data["hydra:member"][0];
+        this.$router.push({name: 'comparePageVSwithout2', params: {'gpu1': this.gpu1}})
       } else if (gpuType === "gpu2" && this.gpu1 !== null) {
-        let response = await fetchComponents(null, null, null, this.gpu2)
-        await this.$router.push({name: 'comparePageVS', params: {'gpu1': this.$route.params.gpu1, 'gpu2': this.gpu2}})
-        this.gpu2Thing = response.data["hydra:member"][0];
+        this.$router.push({name: 'comparePageVS', params: {'gpu1': this.$route.params.gpu1, 'gpu2': this.gpu2}})
       }
     }
   }
