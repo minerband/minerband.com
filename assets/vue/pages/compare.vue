@@ -26,7 +26,8 @@
                   v-if="!loading"
                   :options="componentsSelect"
                   v-model="gpu1"
-                  @input="gpuChange('gpu1')"
+                  :gpuType="gpu1"
+                  @change="gpuChange"
                   placeholder="Choisissez une carte graphique"
               >
                 <template class="text-white w-full" v-slot:option="option">
@@ -69,7 +70,8 @@
                   v-if="!loading"
                   :options="componentsSelect"
                   v-model="gpu2"
-                  @input="gpuChange('gpu2')"
+                  :gpuType="gpu2"
+                  @change="gpuChange"
                   placeholder="Choisissez une carte graphique"
               >
                 <template class="text-white w-full" v-slot:option="option">
@@ -272,6 +274,9 @@ export default {
       gpu1: this.$route.params.gpu1 ? this.$route.params.gpu1 : null,
       gpu2: this.$route.params.gpu2 ? this.$route.params.gpu2 : null,
 
+      gpu1Thing: {},
+      gpu2Thing: {},
+
       components: [],
       loading: true,
       componentsSelect: [],
@@ -298,15 +303,21 @@ export default {
       }
     },
 
-    gpuChange(gpuType) {
+    async gpuChange(gpuType) {
       if (gpuType === "gpu1") {
+        let response = await fetchComponents(slug = gpu1)
         this.$router.push({name: 'comparePageVSwithout2', params: {'gpu1': this.gpu1}})
+        this.gpu1Thing = response.data["hydra:member"][0];
       } else if (gpuType === "gpu2" && this.gpu1 === null) {
+        let response = await fetchComponents(slug = gpu1)
         this.gpu1 = this.gpu2
         this.gpu2 = null
         this.$router.push({name: 'comparePageVSwithout2', params: {'gpu1': this.gpu1}})
+        this.gpu1Thing = response.data["hydra:member"][0];
       } else if (gpuType === "gpu2" && this.gpu1 !== null) {
+        let response = await fetchComponents(slug = gpu1)
         this.$router.push({name: 'comparePageVS', params: {'gpu1': this.$route.params.gpu1, 'gpu2': this.gpu2}})
+        this.gpu2Thing = response.data["hydra:member"][0];
       }
     }
   }
