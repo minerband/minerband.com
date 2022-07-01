@@ -4,9 +4,10 @@ import axios from 'axios';
  * @param page
  * @param name
  * @param brandName
+ * @param slug
  * @return {Promise}
  */
-export function fetchComponents(page = 1, name = null, brandName = null) {
+export function fetchComponents(page = 1, name = null, brandName = null, slug = null) {
     return axios({
         method: 'get',
         url: '/api/components',
@@ -14,6 +15,7 @@ export function fetchComponents(page = 1, name = null, brandName = null) {
             page,
             name,
             "brand.name": brandName,
+            slug
         }
     });
 }
