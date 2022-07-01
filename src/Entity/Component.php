@@ -20,7 +20,7 @@ use Vich\UploaderBundle\Mapping\Annotation as Vich;
  *     collectionOperations={"get"},
  *     itemOperations={
  *          "get"={
- *               "normalization_context"={"groups"={"component:read", "component:item:get"}}
+ *               "normalization_context"={"groups"={"component:read", "component:read"}}
  *          }
  *     },
  *     normalizationContext={"groups"={"component:read"}},
@@ -72,31 +72,31 @@ class Component
 
     /**
      * @ORM\Column(type="integer", nullable=true)
-     * @Groups({"component:item:get"})
+     * @Groups({"component:read"})
      */
     private $freqOc;
 
     /**
      * @ORM\Column(type="integer", nullable=true)
-     * @Groups({"component:item:get"})
+     * @Groups({"component:read"})
      */
     private $freqBase;
 
     /**
      * @ORM\Column(type="integer", nullable=true)
-     * @Groups({"component:item:get"})
+     * @Groups({"component:read"})
      */
     private $bandwidth;
 
     /**
      * @ORM\Column(type="integer", nullable=true)
-     * @Groups({"component:item:get"})
+     * @Groups({"component:read"})
      */
     private $memoryInterface;
 
     /**
      * @ORM\Column(type="integer", nullable=true)
-     * @Groups({"component:item:get"})
+     * @Groups({"component:read"})
      */
     private $power;
 
@@ -107,7 +107,7 @@ class Component
 
     /**
      * @ORM\Column(type="integer", nullable=true)
-     * @Groups({"chip:item:get", "component:read", "component:item:get", "brand:item:get", "constructor:item:get"})
+     * @Groups({"chip:item:get", "component:read", "component:read", "brand:item:get", "constructor:item:get"})
      */
     private $price;
 
