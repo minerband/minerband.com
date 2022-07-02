@@ -1,12 +1,12 @@
 {
     "devDependencies": {
-        "@hotwired/stimulus": "^3.0.1",
+        "@hotwired/stimulus": "^3.0.0",
         "@symfony/stimulus-bridge": "^3.2.1",
         "@symfony/ux-chartjs": "file:vendor/symfony/ux-chartjs/Resources/assets",
         "@symfony/webpack-encore": "^2.1.0",
         "@vue/compiler-sfc": "^3.2.37",
         "autoprefixer": "^10.4.7",
-        "chart.js": "^3.8.0",
+        "chart.js": "^3.4.1",
         "core-js": "^3.23.3",
         "glob-all": "^3.3.0",
         "path": "^0.12.7",
