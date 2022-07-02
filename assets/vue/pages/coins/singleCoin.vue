@@ -91,7 +91,7 @@
                       </router-link>
                     </th>
                     <td class="px-6 py-4">
-                      2015
+                      {{ new Date(pool.foundedAt).getFullYear() }}
                     </td>
                   </tr>
                   </tbody>
