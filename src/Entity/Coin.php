@@ -22,7 +22,7 @@ use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
  *     normalizationContext={"groups"={"coin:read"}},
  * )
  * @ORM\Entity(repositoryClass=CoinRepository::class)
- * @ApiFilter(SearchFilter::class, properties={"name": "exact"})
+ * @ApiFilter(SearchFilter::class, properties={"name": "partial"})
  */
 class Coin
 {
