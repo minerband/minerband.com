@@ -50,7 +50,7 @@ export default {
     },
     rowNumber: {
       type: Number,
-      required: false
+      required: false,
     },
     username: {
       type: String,

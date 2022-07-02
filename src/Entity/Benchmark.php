@@ -36,7 +36,7 @@ class Benchmark
      * @ORM\Id
      * @ORM\GeneratedValue
      * @ORM\Column(type="integer")
-     * @Groups({"user:item:get", "pool:item:get", "coin:item:get"})
+     * @Groups({"user:item:get", "pool:item:get", "coin:item:get", "benchmark:read"})
      */
     private $id;
 

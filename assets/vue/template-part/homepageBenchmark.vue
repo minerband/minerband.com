@@ -12,7 +12,9 @@
         </h2>
       </div>
 
-      <benchmark-container/>
+      <benchmark-container
+          :row-number="5"
+      />
     </div>
   </section>
 </template>
@@ -21,6 +23,7 @@
 // import lastBenchmarks from "../components/benchmarks/lastBenchmarks";
 
 import BenchmarkContainer from "@/vue/components/benchmarks/benchmarkContainer";
+
 export default {
   name: "homepageBenchmark",
   components: {

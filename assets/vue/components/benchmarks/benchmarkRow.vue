@@ -6,15 +6,15 @@
   >
     <th scope="row" class="p-4 font-medium text-white whitespace-nowrap">
       <router-link
-          :to="{name: 'singleBenchmark', params: {id: benchmark.uuid}}"
+          :to="{name: 'singleBenchmark', params: {id: benchmark.id}}"
           class="hover:underline"
       >
-        <p>{{ benchmark.uuid }}</p>
+        <p>{{ benchmark.id }}</p>
       </router-link>
     </th>
     <td class="p-4">
       <router-link
-          :to="{name: 'singleBenchmark', params: {id: benchmark.uuid}}"
+          :to="{name: 'singleBenchmark', params: {id: benchmark.id}}"
           class="hover:underline"
       >
         <p>{{ benchmark.hash }}H/s</p>
@@ -22,7 +22,7 @@
     </td>
     <td class="p-4">
       <router-link
-          :to="{name: 'singleBenchmark', params: {id: benchmark.uuid}}"
+          :to="{name: 'singleBenchmark', params: {id: benchmark.id}}"
           class="hover:underline"
       >
         <p>{{ benchmark.createdAtAgo }}</p>
