@@ -46,6 +46,7 @@
               <label for="table-search-crypto" class="sr-only">Search crypto</label>
               <input type="text"
                      v-model="searchTerm"
+                     @input="onInput"
                      id="table-search-crypto"
                      class="border text-sm focus:outline-none rounded-lg block w-full p-3 bg-gray-700 border-gray-600 placeholder-gray-400 text-white"
                      :placeholder="`Rechercher un coin`"
