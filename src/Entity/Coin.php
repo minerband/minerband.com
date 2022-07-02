@@ -60,6 +60,12 @@ class Coin
      */
     private $slug;
 
+    /**
+     * @ORM\Column(type="float", nullable=true)
+     * @Groups("coin:read")
+     */
+    private $eurByHash;
+
     public function __construct()
     {
         $this->algorithm = new ArrayCollection();
@@ -196,6 +202,18 @@ class Coin
     public function setSlug(string $slug): self
     {
         $this->slug = $slug;
+
+        return $this;
+    }
+
+    public function getEurByHash(): ?float
+    {
+        return $this->eurByHash;
+    }
+
+    public function setEurByHash(?float $eurByHash): self
+    {
+        $this->eurByHash = $eurByHash;
 
         return $this;
     }
