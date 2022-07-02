@@ -66,8 +66,33 @@
 </template>
 
 <script>
+import {fetchSinglePage} from "@/vue/services/pages";
+
 export default {
-  name: "page"
+  name: "page",
+  data() {
+    return {
+      post: [],
+      loading: true,
+    }
+  },
+  created() {
+    this.loadSinglePage();
+  },
+  methods: {
+    async loadSinglePage() {
+      this.loading = true;
+      let response;
+      try {
+        response = await fetchSinglePage(this.$route.params.slug);
+        this.loading = false;
+      } catch (e) {
+        this.loading = false;
+        return;
+      }
+      this.user = response.data["hydra:member"][0];
+    },
+  },
 }
 </script>
 
