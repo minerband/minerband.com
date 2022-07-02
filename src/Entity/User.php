@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Core\Annotation\ApiFilter;
 use ApiPlatform\Core\Annotation\ApiResource;
 use App\Repository\UserRepository;
 use Carbon\Carbon;
@@ -13,10 +14,11 @@ use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Serializer\Annotation\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
+use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
 
 /**
  *  @ApiResource(
- *     collectionOperations={},
+ *     collectionOperations={"get"},
  *     itemOperations={
  *          "get"={
  *               "normalization_context"={"groups"={"user:read", "user:item:get"}}
@@ -30,6 +32,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  * @ORM\Table(name="`user`")
  * @UniqueEntity(fields={"username"}, message="Ce pseudo est déjà utilisé")
  * @UniqueEntity(fields={"email"}, message="Cette adresse email est déjà utilisé")
+ * @ApiFilter(SearchFilter::class, properties={"username": "exact"})
  */
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
@@ -49,7 +52,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     /**
      * @ORM\Column(type="string", length=255, unique=true)
-     * @Groups({"user:item:get", "user:write"})
+     * @Groups({"user:read", "user:write"})
      * @Assert\NotBlank()
      * @Assert\Email()
      */
@@ -70,13 +73,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     /**
      * @ORM\ManyToMany(targetEntity=BlogArticle::class, mappedBy="author")
-     * @Groups({"user:item:get"})
+     * @Groups({"user:read"})
      */
     private $blogArticles;
 
     /**
      * @ORM\OneToMany(targetEntity=BlogArticleComment::class, mappedBy="author")
-     * @Groups({"user:item:get"})
+     * @Groups({"user:read"})
      */
     private $blogArticleComments;
 
@@ -87,19 +90,19 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     /**
      * @ORM\OneToMany(targetEntity=Benchmark::class, mappedBy="user")
-     * @Groups({"user:item:get"})
+     * @Groups({"user:read"})
      */
     private $benchmarks;
 
     /**
      * @ORM\Column(type="text", nullable=true)
-     * @Groups({"user:item:get", "user:write", "benchmark:item:get"})
+     * @Groups({"user:read", "user:write", "benchmark:item:get"})
      */
     private $biography;
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups({"user:item:get", "benchmark:item:get", "comment:read", "article:read"})
+     * @Groups({"user:read", "benchmark:item:get", "comment:read", "article:read"})
      */
     private $avatarUrl;
 

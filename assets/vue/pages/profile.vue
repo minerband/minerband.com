@@ -76,7 +76,7 @@ export default {
         this.loading = false;
         return;
       }
-      this.user = response.data;
+      this.user = response.data["hydra:member"][0];
     },
   },
 }

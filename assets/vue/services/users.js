@@ -2,12 +2,15 @@ import axios from 'axios';
 
 /**
  *
- * @param id
+ * @param username
  * @returns {Promise}
  */
-export function fetchSingleUser(id) {
+export function fetchSingleUser(username) {
     return axios({
         method: 'get',
-        url: '/api/users/' + id,
+        url: '/api/users',
+        params: {
+            username,
+        }
     });
 }
