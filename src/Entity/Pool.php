@@ -2,12 +2,14 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Core\Annotation\ApiFilter;
 use ApiPlatform\Core\Annotation\ApiResource;
 use App\Repository\PoolRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Annotation\Groups;
+use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
 
 /**
  *  @ApiResource(
@@ -20,6 +22,7 @@ use Symfony\Component\Serializer\Annotation\Groups;
  *     normalizationContext={"groups"={"pool:read"}},
  * )
  * @ORM\Entity(repositoryClass=PoolRepository::class)
+ * @ApiFilter(SearchFilter::class, properties={"name": "partial", "slug": "exact", "coin.slug": "exact"})
  */
 class Pool
 {
@@ -32,13 +35,13 @@ class Pool
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups({"coin:item:get", "benchmark:read", "pool:read"})
+     * @Groups({"coin:read", "benchmark:read", "pool:read"})
      */
     private $name;
 
     /**
      * @ORM\Column(type="datetime")
-     * @Groups({"coin:item:get", "pool:read"})
+     * @Groups({"coin:read", "pool:read"})
      */
     private $foundedAt;
 
@@ -56,7 +59,7 @@ class Pool
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups("pool:read")
+     * @Groups({"pool:read", "coin:read"})
      */
     private $slug;
 

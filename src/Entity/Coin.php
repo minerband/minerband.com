@@ -10,9 +10,12 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Annotation\Groups;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
+use Symfony\Component\Validator\Constraints as Assert;
+use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 /**
- *  @ApiResource(
+ * @Vich\Uploadable()
+ * @ApiResource(
  *     collectionOperations={"get"},
  *     itemOperations={
  *          "get"={
@@ -22,7 +25,7 @@ use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
  *     normalizationContext={"groups"={"coin:read"}},
  * )
  * @ORM\Entity(repositoryClass=CoinRepository::class)
- * @ApiFilter(SearchFilter::class, properties={"name": "partial"})
+ * @ApiFilter(SearchFilter::class, properties={"name": "partial", "slug": "exact"})
  */
 class Coin
 {
@@ -47,13 +50,12 @@ class Coin
 
     /**
      * @ORM\ManyToMany(targetEntity=Pool::class, mappedBy="coin")
-     * @Groups({"coin:item:get"})
+     * @Groups({"coin:read"})
      */
     private $pools;
 
     /**
      * @ORM\OneToMany(targetEntity=Benchmark::class, mappedBy="coin")
-     * @Groups({"coin:item:get"})
      */
     private $benchmarks;
 
@@ -68,6 +70,22 @@ class Coin
      * @Groups("coin:read")
      */
     private $eurByHash;
+
+    /**
+     * @ORM\Column(type="string", length=255, nullable=true)
+     * @Groups("coin:read")
+     */
+    private $imageName;
+
+    /**
+     * @var mixed
+     * @Assert\File(
+     *     maxSize = "8192k",
+     *     mimeTypes = {"image/jpeg", "image/png"}
+     * )
+     * @Vich\UploadableField(mapping="default", fileNameProperty="imageName")
+     */
+    private $imageFile;
 
     public function __construct()
     {
@@ -217,6 +235,42 @@ class Coin
     public function setEurByHash(?float $eurByHash): self
     {
         $this->eurByHash = $eurByHash;
+
+        return $this;
+    }
+
+    public function getImageName(): ?string
+    {
+        return $this->imageName;
+    }
+
+    public function setImageName(string $imageName): self
+    {
+        $this->imageName = $imageName;
+
+        return $this;
+    }
+
+    /**
+     * Get the value of imageFile
+     *
+     * @return  mixed
+     */
+    public function getImageFile()
+    {
+        return $this->imageFile;
+    }
+
+    /**
+     * Set the value of imageFile
+     *
+     * @param  mixed  $imageFile
+     *
+     * @return  self
+     */
+    public function setImageFile($imageFile)
+    {
+        $this->imageFile = $imageFile;
 
         return $this;
     }
