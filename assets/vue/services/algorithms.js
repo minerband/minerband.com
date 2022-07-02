@@ -5,7 +5,7 @@ import axios from 'axios';
  * @param name
  * @returns {Promise}
  */
-export function fetchAlgorithms() {
+export function fetchAlgorithms(name) {
     return axios({
         method: 'get',
         url: '/api/algorithms',
