@@ -23,9 +23,18 @@
           </div>
           <div class="hidden md:block md:ml-6">
             <div class="flex space-x-4 text-sm">
-              <router-link v-for="item in navigation" :key="item.name" :to="{name: item.href}"
-                 :class="[item.current ? 'text-white border-b-2 border-blue-400 font-gilroy-bold' : 'text-gray-300 transition duration-200 hover:border-b-2 hover:text-white', 'px-3 py-2 font-medium']"
-                 :aria-current="item.current ? 'page' : undefined">{{ item.name }}</router-link>
+              <router-link v-for="item in navigation"
+                           :key="item.name"
+                           :to="{name: item.href}"
+                           custom
+                           v-slot="{ href, route, navigate, isActive, isExactActive }"
+              >
+                <a :href="href"
+                   :class="[isActive ? 'text-white border-b-2 border-blue-400 font-gilroy-bold' : 'text-gray-300 transition duration-200 hover:border-b-2 hover:text-white', 'px-3 py-2 font-medium']"
+                   :aria-current="isActive ? 'page' : undefined">
+                  {{ item.name }}
+                </a>
+              </router-link>
             </div>
           </div>
         </div>
@@ -34,7 +43,8 @@
           <a :href="path.login" class="rounded-md py-2 px-4 text-white">
             Connexion
           </a>
-          <a :href="path.register" class="rounded-md bg-gradient-to-br from-blue-500 to-indigo-700 py-2 px-4 text-white">
+          <a :href="path.register"
+             class="rounded-md bg-gradient-to-br from-blue-500 to-indigo-700 py-2 px-4 text-white">
             Démarrer avec nous
           </a>
         </div>
@@ -44,9 +54,18 @@
     <DisclosurePanel class="md:hidden" id="mobile-menu">
       <div class="px-2 py-4 space-y-4 bg-minerband-dark bg-opacity-90 backdrop-filter backdrop-blur-sm rounded-b-md">
         <div class="space-y-1">
-          <router-link v-for="item in navigation" :key="item.name" :to="item.href"
-             :class="[item.current ? 'text-white' : 'text-gray-300 transition duration-200 hover:text-white', 'w-auto block px-3 py-2 font-medium']"
-             :aria-current="item.current ? 'page' : undefined">{{ item.name }}</router-link>
+          <router-link v-for="item in navigation"
+                       :key="item.name"
+                       :to="{name: item.href}"
+                       custom
+                       v-slot="{ href, route, navigate, isActive, isExactActive }">
+            <a :href="href"
+               @click="navigate"
+               :class="[isActive ? 'text-white' : 'text-gray-300 transition duration-200 hover:text-white', 'w-auto block px-3 py-2 font-medium']"
+               :aria-current="isActive ? 'page' : undefined">
+              {{ item.name }}
+            </a>
+          </router-link>
         </div>
         <div class="w-full py-2">
           <div class="h-0.5 opacity-25 mx-auto w-64 my-0 py-0 bg-minerband-cyan"></div>
@@ -55,7 +74,8 @@
           <a :href="path.login" class="rounded-md py-2 px-4 text-white">
             Connexion
           </a>
-          <a :href="path.register" class="rounded-md bg-gradient-to-br from-blue-500 to-indigo-700 py-2 px-4 text-white">
+          <a :href="path.register"
+             class="rounded-md bg-gradient-to-br from-blue-500 to-indigo-700 py-2 px-4 text-white">
             Démarrer avec nous
           </a>
         </div>
