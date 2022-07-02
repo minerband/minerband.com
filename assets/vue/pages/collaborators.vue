@@ -35,6 +35,7 @@
 <script>
 const collaborators = [
   {name: 'Kellis Le Louër', github: 'https://github.com/Gumbraise', location: 'Caen, Normandie'},
+  {name: 'π-thagore', github: 'https://github.com/Phobetore', location: 'France'},
   {name: 'Maxence Levillain', github: 'https://github.com/Makou46', location: 'Percy, Normandie'},
 ];
 
