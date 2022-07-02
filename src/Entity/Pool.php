@@ -10,9 +10,12 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Annotation\Groups;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
+use Symfony\Component\Validator\Constraints as Assert;
+use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 /**
- *  @ApiResource(
+ * @Vich\Uploadable()
+ * @ApiResource(
  *     collectionOperations={"get"},
  *     itemOperations={
  *          "get"={
@@ -63,11 +66,28 @@ class Pool
      */
     private $slug;
 
+    /**
+     * @ORM\Column(type="string", length=255, nullable=true)
+     * @Groups("pool:read")
+     */
+    private $imageName;
+
+    /**
+     * @var mixed
+     * @Assert\File(
+     *     maxSize = "8192k",
+     *     mimeTypes = {"image/jpeg", "image/png"}
+     * )
+     * @Vich\UploadableField(mapping="default", fileNameProperty="imageName")
+     */
+    private $imageFile;
+
     public function __construct()
     {
         $this->coin = new ArrayCollection();
         $this->benchmarks = new ArrayCollection();
     }
+
     public function __toString()
     {
         return $this->name;
@@ -182,6 +202,42 @@ class Pool
     public function setSlug(string $slug): self
     {
         $this->slug = $slug;
+
+        return $this;
+    }
+
+    public function getImageName(): ?string
+    {
+        return $this->imageName;
+    }
+
+    public function setImageName(string $imageName): self
+    {
+        $this->imageName = $imageName;
+
+        return $this;
+    }
+
+    /**
+     * Get the value of imageFile
+     *
+     * @return  mixed
+     */
+    public function getImageFile()
+    {
+        return $this->imageFile;
+    }
+
+    /**
+     * Set the value of imageFile
+     *
+     * @param  mixed  $imageFile
+     *
+     * @return  self
+     */
+    public function setImageFile($imageFile)
+    {
+        $this->imageFile = $imageFile;
 
         return $this;
     }
