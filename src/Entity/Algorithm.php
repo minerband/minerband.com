@@ -42,7 +42,7 @@ class Algorithm
 
     /**
      * @ORM\ManyToMany(targetEntity=Coin::class, mappedBy="algorithm")
-     * @Groups({"algorithm:item:get"})
+     * @Groups({"algorithm:read"})
      */
     private $coins;
 
