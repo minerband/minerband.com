@@ -254,7 +254,7 @@ export default {
         this.loadComponents();
         this.searchTimeout = null;
       }, 500);
-    }
+    },
   },
 }
 </script>
