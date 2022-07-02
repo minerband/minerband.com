@@ -26,7 +26,7 @@
                 <a :href="path.login">Connexion</a>/<a :href="path.register">Inscription</a>
               </li>
               <li class="mb-2">
-                <router-link to="/">Status des serveurs</router-link>
+                <a href="https://status.minerband.com/" target="_blank">Status des serveurs</a>
               </li>
               <li class="mb-2">
                 <router-link to="/">CGU</router-link>
