@@ -12,7 +12,7 @@
           <h1 class="text-white font-grandis capitalize text-center w-full text-3xl md:text-5xl font-bold leading-tight relative z-10">
             Benchmark: <span
               class="text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-indigo-600 font-grandis-bold">{{
-              benchmark.uuid
+              benchmark.id
             }}</span>
           </h1>
         </div>
