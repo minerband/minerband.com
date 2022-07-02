@@ -90,7 +90,9 @@ export default {
         this.loading = false;
         return;
       }
-      this.user = response.data["hydra:member"][0];
+      if (response.data["hydra:totalItems"] !== 0) {
+        this.user = response.data["hydra:member"][0];
+      }
     },
   },
 }
