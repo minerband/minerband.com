@@ -22,7 +22,7 @@ use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
  *     normalizationContext={"groups"={"algorithm:read"}},
  * )
  * @ORM\Entity(repositoryClass=AlgorithmRepository::class)
- * @ApiFilter(SearchFilter::class, properties={"title": "partial", "slug": "exact"})
+ * @ApiFilter(SearchFilter::class, properties={"name": "partial", "slug": "exact"})
  */
 
 class Algorithm
