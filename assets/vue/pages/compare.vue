@@ -327,9 +327,8 @@ export default {
     } else if (this.gpu1 !== null && this.gpu2 !== null) {
       this.gpuChange('gpu1');
       this.gpuChange('gpu2');
-    } else {
-      this.gpuChange('gpu2');
     }
+
     this.loadComponents();
   },
   methods: {
