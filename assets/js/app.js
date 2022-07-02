@@ -26,6 +26,7 @@ import profile from "../vue/pages/profile";
 import compare from "../vue/pages/compare";
 import algorithm from "../vue/pages/algorithm";
 import singleAlgorithm from "../vue/pages/singleAlgorithm";
+import collaborators from "@/vue/pages/collaborators";
 
 const routes = [
     {name: 'homePage', path: '/', component: homepage},
@@ -54,6 +55,7 @@ const routes = [
     {name: 'downloadPage', path: '/download', component: download},
     {name: 'blogPage', path: '/blog', component: blog},
     {name: 'singleArticle', path: '/blog/:slug', component: article},
+    {name: 'collaboratorsPage', path: '/collaborators', component: collaborators},
     {name: 'singlePage', path: '/:slug', component: page},
     {path: '/:pathMatch(.*)*', component: error},
 ]
