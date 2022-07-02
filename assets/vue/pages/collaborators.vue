@@ -16,7 +16,7 @@
           >
             <a :href="collaborator.github"
                target="_blank"
-               class="flex flex-col w-48 items-center pb-18"
+               class="flex flex-col w-48 items-center pb-16"
             >
               <img :src="`${collaborator.github}.png`"
                    :alt="`Photo de ${collaborator.name}`"
