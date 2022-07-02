@@ -45,7 +45,7 @@ class Algorithm
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups("algorithm:read")
+     * @Groups({"algorithm:read", "coin:read"})
      */
     private $slug;
 
