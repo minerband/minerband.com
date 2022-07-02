@@ -12,13 +12,16 @@ export function fetchArticles() {
 
 /**
  *
- * @param id
+ * @param slug
  * @returns {Promise}
  */
 
-export function fetchSingleArticle(id) {
+export function fetchSingleArticle(slug) {
     return axios({
         method: 'get',
-        url: '/api/articles/' + id,
+        url: '/api/articles',
+        params: {
+            slug
+        }
     });
 }

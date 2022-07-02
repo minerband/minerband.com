@@ -32,7 +32,7 @@ use Vich\UploaderBundle\Mapping\Annotation as Vich;
  *     }
  * )
  * @ORM\Entity(repositoryClass=BlogArticleRepository::class)
- * @ApiFilter(SearchFilter::class, properties={"title": "partial"})
+ * @ApiFilter(SearchFilter::class, properties={"title": "partial", "slug": "exact"})
  */
 class BlogArticle
 {
@@ -53,7 +53,7 @@ class BlogArticle
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups({"article:item:get"})
+     * @Groups({"article:read"})
      * @Assert\NotBlank()
      */
     private $content;
@@ -67,7 +67,7 @@ class BlogArticle
     /**
      * @ORM\ManyToMany(targetEntity=User::class, inversedBy="blogArticles")
      * @ORM\JoinColumn(nullable=false)
-     * @Groups({"article:item:get"})
+     * @Groups({"article:read"})
      * @Assert\NotBlank()
      */
     private $author;
@@ -85,7 +85,7 @@ class BlogArticle
 
     /**
      * @ORM\OneToMany(targetEntity=BlogArticleComment::class, mappedBy="blogArticle")
-     * @Groups({"article:item:get"})
+     * @Groups({"article:read"})
      */
     private $blogArticleComments;
 

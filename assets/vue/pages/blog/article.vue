@@ -82,7 +82,7 @@ export default {
         this.loading = false;
         return;
       }
-      this.article = response.data;
+      this.article = response.data["hydra:member"][0];
 
       let content = this.article.content.split(".");
       (this.content).push((content.slice(0, 2)).join('. '));
