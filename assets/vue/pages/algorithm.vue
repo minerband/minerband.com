@@ -33,7 +33,10 @@
                   </svg>
                 </div>
                 <label for="table-search-carte" class="sr-only">Search</label>
-                <input type="text" id="table-search-carte"
+                <input type="text"
+                       v-model="searchTerm"
+                       @input="onInput"
+                       id="table-search-carte"
                        class="border text-sm focus:outline-none rounded-lg block w-full pl-10 p-2.5 bg-gray-700 border-gray-600 placeholder-gray-400 text-white"
                        :placeholder="`Rechercher parmi les algorithmes de minage`">
               </div>
@@ -51,20 +54,20 @@
                   </thead>
                   <tbody>
                   <tr
-                      v-for="(index, n) in 10"
-                      :key="n"
+                      v-for="(algorithm, index) in algorithms"
+                      :key="index"
                       class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600"
                   >
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singleAlgorithm', params: {slug: 'ethash'}}"
+                          :to="{name: 'singleAlgorithm', params: {slug: algorithm.slug}}"
                           class="hover:underline"
                       >
-                        <h3>Etash</h3>
+                        <h3>{{ algorithm.name }}</h3>
                       </router-link>
                     </th>
                     <td class="px-6 py-4">
-                      7
+                      {{ algorithm.coinsNumber }}
                     </td>
                   </tr>
                   </tbody>
@@ -128,8 +131,44 @@
 </template>
 
 <script>
+import {fetchAlgorithms} from "@/vue/services/algorithms";
+
 export default {
-  name: "algorithmPage"
+  name: "algorithmPage",
+  data() {
+    return {
+      algorithms: [],
+      loading: true,
+      searchTerm: null,
+      searchTimeout: null,
+    }
+  },
+  created() {
+    this.loadAlgorithms();
+  },
+  methods: {
+    async loadAlgorithms() {
+      this.loading = true;
+      let response;
+      try {
+        response = await fetchAlgorithms(this.searchTerm);
+        this.loading = false;
+      } catch (e) {
+        this.loading = false;
+        return;
+      }
+      this.algorithms = response.data['hydra:member'];
+    },
+    onInput() {
+      if (this.searchTimeout) {
+        clearTimeout(this.searchTimeout);
+      }
+      this.searchTimeout = setTimeout(() => {
+        this.loadAlgorithms();
+        this.searchTimeout = null;
+      }, 500);
+    }
+  },
 }
 </script>
 
