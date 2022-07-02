@@ -60,7 +60,6 @@
                        custom
                        v-slot="{ href, route, navigate, isActive, isExactActive }">
             <a :href="href"
-               @click="navigate"
                :class="[isActive ? 'text-white' : 'text-gray-300 transition duration-200 hover:text-white', 'w-auto block px-3 py-2 font-medium']"
                :aria-current="isActive ? 'page' : undefined">
               {{ item.name }}
