@@ -61,7 +61,8 @@
               class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600"
           >
             <td class="px-6 py-4">
-              <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="h-16 w-16 object-cover">
+              <img :src="`/images/default/${component.imageName ? component.imageName : 'defaultGPU.webp'}`"
+                   :alt="`L'image de ${component.name}`" class="h-16 w-16 object-cover">
             </td>
             <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
               <router-link
