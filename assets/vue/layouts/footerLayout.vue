@@ -16,12 +16,12 @@
               <li class="mb-2">
                 <router-link to="/">Branding</router-link>
               </li>
-              <li class="mb-2">
-                <router-link to="/">Pricing</router-link>
-              </li>
-              <li class="mb-2">
-                <router-link to="/">Fonctionnalités</router-link>
-              </li>
+<!--              <li class="mb-2">-->
+<!--                <router-link to="/">Pricing</router-link>-->
+<!--              </li>-->
+<!--              <li class="mb-2">-->
+<!--                <router-link to="/">Fonctionnalités</router-link>-->
+<!--              </li>-->
               <li class="mb-2">
                 <a :href="path.login">Connexion</a>/<a :href="path.register">Inscription</a>
               </li>
