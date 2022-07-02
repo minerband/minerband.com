@@ -69,7 +69,7 @@
             login: '{{ path('app_login') }}',
             register: '{{ path('app_register') }}',
             logout: '{{ path('app_logout') }}',
-            profile: '{{ app.user.id }}',
+            profile: '{{ app.user }}',
         }
     </script>
 {% endif %}
