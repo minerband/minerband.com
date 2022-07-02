@@ -25,16 +25,20 @@
                          id="table-search-carte"
                          class="border text-sm focus:outline-none rounded-lg block w-full p-3 bg-gray-700 border-gray-600 placeholder-gray-400 text-white"
                          min="0"
+                         v-model="hash"
                          :placeholder="`Entrez votre hash obtenu ici`"
                   >
                 </div>
-                <select name="hashType" id="hashType"
-                        class="border text-sm focus:outline-none rounded-lg block p-3 bg-gray-700 border-gray-600 placeholder-gray-400 text-white">
-                  <option value="a" selected>H/s</option>
-                  <option value="b">kH/s</option>
-                  <option value="c">MH/s</option>
-                  <option value="d">GH/s</option>
-                  <option value="d">TH/s</option>
+                <select name="hashType"
+                        id="hashType"
+                        class="border text-sm focus:outline-none rounded-lg block p-3 bg-gray-700 border-gray-600 placeholder-gray-400 text-white"
+                        v-model="key"
+                >
+                  <option value=1 selected>H/s</option>
+                  <option value=100>kH/s</option>
+                  <option value=100000>MH/s</option>
+                  <option value=100000000>GH/s</option>
+                  <option value=100000000000>TH/s</option>
                 </select>
               </div>
             </div>
@@ -48,7 +52,7 @@
             </div>
           </div>
           <div class="overflow-x-auto relative rounded-lg">
-            <table class="table-auto w-full text-sm text-left text-gray-400">
+            <table class="table-fixed w-full text-sm text-left text-gray-400">
               <thead class="text-xs uppercase bg-gray-700 text-gray-400">
               <tr>
                 <th scope="col" class="px-6 py-3">
@@ -93,13 +97,13 @@
                   </router-link>
                 </th>
                 <td class="px-6 py-4">
-                  {{ coin.eurByHash }}
+                  {{ coin.eurByHash * hash * key }}
                 </td>
                 <td class="px-6 py-4">
-                  {{ coin.eurByHash * 24 }}
+                  {{ coin.eurByHash * 24 * hash * key }}
                 </td>
                 <td class="px-6 py-4">
-                  {{ coin.eurByHash * 168 }}
+                  {{ coin.eurByHash * 168 * hash * key }}
                 </td>
               </tr>
               </tbody>
@@ -118,7 +122,8 @@ export default {
   name: "calculator",
   data() {
     return {
-      hash: 0,
+      hash: 10,
+      key: 1,
       coins: [],
       loading: true,
     }
