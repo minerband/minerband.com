@@ -12,7 +12,7 @@ Sentry.init({
     app,
     trackComponents: true,
     hooks: ["mount", "update", "destroy"],
-    dsn: process.env.SENTRY_DSN,
+    dsn: "https://a0c906e868c549ef834e84ce119c78d0@o476466.ingest.sentry.io/6545066",
     integrations: [
         new BrowserTracing({
             routingInstrumentation: Sentry.vueRouterInstrumentation(router),
