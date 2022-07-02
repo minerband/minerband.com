@@ -1,12 +1,17 @@
 import axios from 'axios';
 
 /**
- * @return {Promise}
+ *
+ * @param name
+ * @returns {Promise}
  */
-export function fetchCoins() {
+export function fetchCoins(name) {
     return axios({
         method: 'get',
         url: '/api/coins',
+        params: {
+            name
+        }
     });
 }
 
@@ -15,7 +20,6 @@ export function fetchCoins() {
  * @param slug
  * @returns {Promise}
  */
-
 export function fetchSingleCoin(slug) {
     return axios({
         method: 'get',
