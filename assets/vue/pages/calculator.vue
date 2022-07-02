@@ -58,46 +58,48 @@
                   Algorithm
                 </th>
                 <th scope="col" class="px-6 py-3">
-                  par heure (en $)
+                  par heure (en €)
                 </th>
                 <th scope="col" class="px-6 py-3">
-                  par jour (en $)
+                  par jour (en €)
                 </th>
                 <th scope="col" class="px-6 py-3">
-                  par semaine (en $)
+                  par semaine (en €)
                 </th>
               </tr>
               </thead>
               <tbody>
               <tr
                   class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600"
-                  v-for="(index, n) in 10"
-                  :key="n"
+                  v-for="(coin, index) in coins"
+                  :key="index"
               >
                 <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                   <router-link
-                      :to="{name: 'singleCoin', params: {slug: 'eth'}}"
+                      :to="{name: 'singleCoin', params: {slug: coin.slug}}"
                       class="hover:underline"
                   >
-                    <h3>Ethereum</h3>
+                    <h3>{{ coin.name }}</h3>
                   </router-link>
                 </th>
                 <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                   <router-link
-                      :to="{name: 'singleAlgorithm', params: {slug: 'ethash'}}"
+                      v-for="(algorithm, index) in coin.algorithm"
+                      :key="index"
+                      :to="{name: 'singleAlgorithm', params: {slug: algorithm.slug}}"
                       class="hover:underline"
                   >
-                    Ethash
+                    {{ algorithm.name }}
                   </router-link>
                 </th>
                 <td class="px-6 py-4">
-                  0.07411
+                  {{ coin.eurByHash }}
                 </td>
                 <td class="px-6 py-4">
-                  1.77856
+                  {{ coin.eurByHash * 24 }}
                 </td>
                 <td class="px-6 py-4">
-                  12.4499
+                  {{ coin.eurByHash * 168 }}
                 </td>
               </tr>
               </tbody>
@@ -110,12 +112,33 @@
 </template>
 
 <script>
+import {fetchCoins} from "@/vue/services/coins";
+
 export default {
   name: "calculator",
   data() {
     return {
       hash: 0,
+      coins: [],
+      loading: true,
     }
+  },
+  created() {
+    this.loadCoins();
+  },
+  methods: {
+    async loadCoins() {
+      this.loading = true;
+      let response;
+      try {
+        response = await fetchCoins();
+        this.loading = false;
+      } catch (e) {
+        this.loading = false;
+        return;
+      }
+      this.coins = response.data['hydra:member'];
+    },
   },
 }
 </script>
