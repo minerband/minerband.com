@@ -45,6 +45,7 @@
             <div class="w-full">
               <label for="table-search-crypto" class="sr-only">Search crypto</label>
               <input type="text"
+                     v-model="searchTerm"
                      id="table-search-crypto"
                      class="border text-sm focus:outline-none rounded-lg block w-full p-3 bg-gray-700 border-gray-600 placeholder-gray-400 text-white"
                      :placeholder="`Rechercher un coin`"
@@ -126,6 +127,8 @@ export default {
       key: 1,
       coins: [],
       loading: true,
+      searchTerm: null,
+      searchTimeout: null,
     }
   },
   created() {
@@ -136,7 +139,7 @@ export default {
       this.loading = true;
       let response;
       try {
-        response = await fetchCoins();
+        response = await fetchCoins(this.searchTerm);
         this.loading = false;
       } catch (e) {
         this.loading = false;
@@ -144,6 +147,16 @@ export default {
       }
       this.coins = response.data['hydra:member'];
     },
+
+    onInput() {
+      if (this.searchTimeout) {
+        clearTimeout(this.searchTimeout);
+      }
+      this.searchTimeout = setTimeout(() => {
+        this.loadCoins();
+        this.searchTimeout = null;
+      }, 500);
+    }
   },
 }
 </script>
