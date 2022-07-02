@@ -83,6 +83,15 @@ class Algorithm
         return $this->coins;
     }
 
+    /**
+     * @return int
+     * @Groups({"algorithm:read"})
+     */
+    public function getCoinsNumber(): int
+    {
+        return count($this->coins);
+    }
+
     public function addCoin(Coin $coin): self
     {
         if (!$this->coins->contains($coin)) {
