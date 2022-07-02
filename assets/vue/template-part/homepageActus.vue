@@ -1,5 +1,5 @@
 <template>
-  <section v-show="!loading && articles.length === 0">
+  <section>
     <div class="container px-4 mx-auto space-y-16">
       <div class="relative w-full">
        <span

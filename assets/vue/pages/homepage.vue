@@ -4,8 +4,8 @@
     <homepage-softwares/>
     <homepage-benchmark/>
     <homepage-actus
-        articles=""
-        loading=""
+        :articles="articles"
+        :loading="loading"
     />
     <contact/>
   </div>
@@ -17,6 +17,7 @@ import homepageSoftwares from "../template-part/homepageSoftwares";
 import homepageActus from "../template-part/homepageActus";
 import Contact from "../template-part/contactPart";
 import homepageBenchmark from "../template-part/homepageBenchmark";
+import {fetchArticles} from "@/vue/services/articles";
 
 export default {
   name: "homepage",
@@ -27,7 +28,29 @@ export default {
     homepageBenchmark,
     homepageActus,
   },
-
+  data() {
+    return {
+      articles: [],
+      loading: true,
+    }
+  },
+  created() {
+    this.loadArticles();
+  },
+  methods: {
+    async loadArticles() {
+      this.loading = true;
+      let response;
+      try {
+        response = await fetchArticles();
+        this.loading = false;
+      } catch (e) {
+        this.loading = false;
+        return;
+      }
+      this.articles = response.data['hydra:member'];
+    },
+  },
 }
 </script>
 
