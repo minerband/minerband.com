@@ -51,7 +51,7 @@
             <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">Développeurs</h4>
             <ul class="list-none footer-links border-b border-solid border-transparent font-light text-gray-300">
               <li class="mb-2">
-                <router-link to="/">APIs</router-link>
+                <a href="/api">APIs</a>
               </li>
               <li class="mb-2">
                 <router-link to="/">Programme bug hunter</router-link>
