@@ -2,15 +2,17 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Core\Annotation\ApiFilter;
 use ApiPlatform\Core\Annotation\ApiResource;
 use App\Repository\PostsRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Annotation\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
+use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
 
 /**
  *  @ApiResource(
- *     collectionOperations={},
+ *     collectionOperations={"get"},
  *     itemOperations={
  *          "get"={
  *               "normalization_context"={"groups"={"posts:read", "posts:item:get"}}
@@ -19,8 +21,8 @@ use Symfony\Component\Validator\Constraints as Assert;
  *     normalizationContext={"groups"={"posts:read"}},
  *     shortName="posts",
  * )
-
  * @ORM\Entity(repositoryClass=PostsRepository::class)
+ * @ApiFilter(SearchFilter::class, properties={"slug": "exact"})
  */
 class Posts
 {
@@ -33,14 +35,14 @@ class Posts
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups({"posts:item:get"})
+     * @Groups({"posts:read"})
      * @Assert\NotBlank()
      */
     private $title;
 
     /**
      * @ORM\Column(type="text")
-     * @Groups({"posts:item:get"})
+     * @Groups({"posts:read"})
      * @Assert\NotBlank()
      */
     private $content;
@@ -68,7 +70,7 @@ class Posts
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups("posts:item:get")
+     * @Groups("posts:read")
      */
     private $slug;
 
