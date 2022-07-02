@@ -35,7 +35,7 @@ class Coin
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups({"pool:item:get", "coin:read", "benchmark:read", "algorithm:item:get"})
+     * @Groups({"pool:item:get", "coin:read", "benchmark:read", "algorithm:read"})
      */
     private $name;
 
@@ -132,7 +132,7 @@ class Coin
 
     /**
      * @return int
-     * @Groups({"pool:item:get", "coin:read", "algorithm:item:get"})
+     * @Groups({"pool:item:get", "coin:read", "algorithm:read"})
      */
     public function getPoolsNumber(): int
     {
@@ -168,7 +168,7 @@ class Coin
 
     /**
      * @return int
-     * @Groups({"pool:item:get", "coin:read", "algorithm:item:get"})
+     * @Groups({"pool:item:get", "coin:read", "algorithm:read"})
      */
     public function getBenchmarksNumber(): int
     {
