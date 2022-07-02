@@ -54,7 +54,7 @@ const routes = [
     {name: 'downloadPage', path: '/download', component: download},
     {name: 'blogPage', path: '/blog', component: blog},
     {name: 'singleArticle', path: '/blog/:slug', component: article},
-    {name: 'singlePage', path: '/page', component: page},
+    {name: 'singlePage', path: '/:slug', component: page},
     {path: '/:pathMatch(.*)*', component: error},
 ]
 
