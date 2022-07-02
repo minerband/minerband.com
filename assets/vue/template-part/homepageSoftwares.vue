@@ -10,7 +10,7 @@
               <img src="@/images/undraw_Calculator_0evy.svg" alt="Calculatrice" class="w-full">
               <div class="block col-span-2 space-y-2">
                 <h3 class="text-white font-grandis uppercase text-center w-full md:text-left text-lg md:text-xl font-bold leading-tight break-words">
-                  Calculatrice de hash</h3>
+                  Convertisseur de hash</h3>
                 <p class="leading-tight text-md md:text-lg text-gray-500">Vérifiez la rentabilité de votre matériel en
                   temps réel grâce à notre large base de données continuellement actualisée</p>
               </div>

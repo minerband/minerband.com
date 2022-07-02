@@ -88,7 +88,7 @@ import {Disclosure, DisclosureButton, DisclosurePanel, Menu, MenuButton, MenuIte
 import {BellIcon, MenuIcon, XIcon} from '@heroicons/vue/outline'
 
 const navigation = [
-  {name: 'Calculateur de hash', href: 'calculatorPage', current: true},
+  {name: 'Convertisseur de hash', href: 'calculatorPage', current: true},
   {name: 'Comparateur de matériel', href: 'comparePage', current: false},
   {name: 'Blog', href: 'blogPage', current: false},
 ]

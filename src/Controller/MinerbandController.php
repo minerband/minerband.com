@@ -17,10 +17,10 @@ class MinerbandController extends AbstractController
     {
         switch ($route) {
             case 'hash':
-                $title = "Minerband - Calculatrice Hash • Calculez votre vitesse de minage grâce à la calculatrice hash";
+                $title = "Minerband - Convertisseur Hash • Calculez votre vitesse de minage grâce à la calculatrice hash";
                 break;
             default:
-                $title = "Minerband - Calculer votre hash et informez vous sur la crypto !";
+                $title = "Minerband - Convertissez votre hash et informez vous sur la crypto !";
                 break;
         }
         return $this->render('base.html.twig', [

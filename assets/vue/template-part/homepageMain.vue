@@ -27,7 +27,7 @@
           <router-link :to="{name: 'calculatorPage'}"
                        class="mx-auto lg:mx-0 lg:mx-0 hover:underline border-white border text-white hover:text-gray-800 hover:bg-white font-bold rounded-full py-5 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300">
             <div class="inline-flex items-baseline">
-              <span class="self-center">Calculer votre hash</span>
+              <span class="self-center">Convertir votre hash</span>
             </div>
           </router-link>
         </div>

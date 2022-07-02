@@ -37,7 +37,7 @@
             <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">Fonctionnalités</h4>
             <ul class="list-none footer-links border-b border-solid border-transparent font-light text-gray-300">
               <li class="mb-2">
-                <router-link :to="{name:'calculatorPage'}">Calculatrice hash</router-link>
+                <router-link :to="{name:'calculatorPage'}">Convertisseur de hash</router-link>
               </li>
               <li class="mb-2">
                 <router-link :to="{name:'comparePage'}">Comparaison de matériel</router-link>
