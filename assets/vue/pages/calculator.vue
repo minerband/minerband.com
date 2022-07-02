@@ -16,40 +16,34 @@
 
       <div class="w-full space-y-4">
         <div class="rounded-xl p-4 md:p-8 space-y-4 bg-slate-900">
-          <div class="relative w-full flex space-x-4">
-            <div class="w-full">
-              <label for="table-search-carte" class="sr-only">Search hash</label>
-              <input type="number"
-                     id="table-search-carte"
-                     class="border text-sm focus:outline-none rounded-lg block w-full p-3 bg-gray-700 border-gray-600 placeholder-gray-400 text-white"
-                     min="0"
-                     :placeholder="`Entrez votre hash obtenu ici`"
-              >
-            </div>
-            <select name="hashType" id="hashType"
-                    class="border text-sm focus:outline-none rounded-lg block p-3 bg-gray-700 border-gray-600 placeholder-gray-400 text-white">
-              <option value="a" selected>H/s</option>
-              <option value="b">kH/s</option>
-              <option value="c">MH/s</option>
-              <option value="d">GH/s</option>
-              <option value="d">TH/s</option>
-            </select>
-          </div>
           <div class="relative w-full md:flex md:space-x-4 space-y-4 md:space-y-0">
+            <div class="w-full">
+              <div class="relative w-full flex space-x-2">
+                <div class="w-full">
+                  <label for="table-search-carte" class="sr-only">Search hash</label>
+                  <input type="number"
+                         id="table-search-carte"
+                         class="border text-sm focus:outline-none rounded-lg block w-full p-3 bg-gray-700 border-gray-600 placeholder-gray-400 text-white"
+                         min="0"
+                         :placeholder="`Entrez votre hash obtenu ici`"
+                  >
+                </div>
+                <select name="hashType" id="hashType"
+                        class="border text-sm focus:outline-none rounded-lg block p-3 bg-gray-700 border-gray-600 placeholder-gray-400 text-white">
+                  <option value="a" selected>H/s</option>
+                  <option value="b">kH/s</option>
+                  <option value="c">MH/s</option>
+                  <option value="d">GH/s</option>
+                  <option value="d">TH/s</option>
+                </select>
+              </div>
+            </div>
             <div class="w-full">
               <label for="table-search-crypto" class="sr-only">Search crypto</label>
               <input type="text"
                      id="table-search-crypto"
                      class="border text-sm focus:outline-none rounded-lg block w-full p-3 bg-gray-700 border-gray-600 placeholder-gray-400 text-white"
                      :placeholder="`Rechercher un coin`"
-              >
-            </div>
-            <div class="w-full">
-              <label for="table-search-algo" class="sr-only">Search crypto</label>
-              <input type="text"
-                     id="table-search-algo"
-                     class="border text-sm focus:outline-none rounded-lg block w-full p-3 bg-gray-700 border-gray-600 placeholder-gray-400 text-white"
-                     :placeholder="`Rechercher un algorithme`"
               >
             </div>
           </div>
