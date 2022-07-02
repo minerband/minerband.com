@@ -39,7 +39,6 @@ class CoinCrudController extends AbstractCrudController
             $fields[] = $image;
         } else {
             $fields[] = $imageFile;
-
         }
 
         return $fields;
