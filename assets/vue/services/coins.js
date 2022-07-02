@@ -6,7 +6,7 @@ import axios from 'axios';
 export function fetchCoins() {
     return axios({
         method: 'get',
-        url: '/api/articles',
+        url: '/api/coins',
     });
 }
 
