@@ -12,9 +12,11 @@ use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Annotation\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
+use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 /**
- *  @ApiResource(
+ * @Vich\Uploadable()
+ * @ApiResource(
  *     collectionOperations={"get"},
  *     itemOperations={
  *          "get"={
@@ -25,7 +27,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  * )
  * @ORM\Entity(repositoryClass=ConstructorRepository::class)
  * @UniqueEntity(fields={"name"}, message="Ce constructeur est déjà répertiorié")
- * @ApiFilter(SearchFilter::class, properties={"name": "partial"})
+ * @ApiFilter(SearchFilter::class, properties={"name": "partial", "slug": "exact"})
  */
 class Constructor
 {
@@ -45,13 +47,13 @@ class Constructor
 
     /**
      * @ORM\Column(type="string", length=255, nullable=true)
-     * @Groups({"constructor:item:get"})
+     * @Groups({"constructor:read"})
      */
     private $description;
 
     /**
      * @ORM\OneToMany(targetEntity=Chip::class, mappedBy="constructor")
-     * @Groups({"constructor:item:get"})
+     * @Groups({"constructor:read"})
      */
     private $chips;
 
@@ -60,6 +62,22 @@ class Constructor
      * @Groups({"constructor:read", "chip:read"})
      */
     private $slug;
+
+    /**
+     * @ORM\Column(type="string", length=255, nullable=true)
+     * @Groups("constructor:read")
+     */
+    private $imageName;
+
+    /**
+     * @var mixed
+     * @Assert\File(
+     *     maxSize = "8192k",
+     *     mimeTypes = {"image/jpeg", "image/png"}
+     * )
+     * @Vich\UploadableField(mapping="default", fileNameProperty="imageName")
+     */
+    private $imageFile;
 
     public function __construct()
     {
@@ -138,6 +156,42 @@ class Constructor
     public function setSlug(string $slug): self
     {
         $this->slug = $slug;
+
+        return $this;
+    }
+
+    public function getImageName(): ?string
+    {
+        return $this->imageName;
+    }
+
+    public function setImageName(string $imageName): self
+    {
+        $this->imageName = $imageName;
+
+        return $this;
+    }
+
+    /**
+     * Get the value of imageFile
+     *
+     * @return  mixed
+     */
+    public function getImageFile()
+    {
+        return $this->imageFile;
+    }
+
+    /**
+     * Set the value of imageFile
+     *
+     * @param  mixed  $imageFile
+     *
+     * @return  self
+     */
+    public function setImageFile($imageFile)
+    {
+        $this->imageFile = $imageFile;
 
         return $this;
     }
