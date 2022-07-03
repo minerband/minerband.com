@@ -24,6 +24,9 @@ use Vich\UploaderBundle\Mapping\Annotation as Vich;
  *          }
  *     },
  *     normalizationContext={"groups"={"component:read"}},
+ *     attributes={
+ *          "order"={"productedAt": "DESC"}
+ *     },
  * )
  * @ORM\Entity(repositoryClass=ComponentRepository::class)
  * @ApiFilter(SearchFilter::class, properties={"brand.slug": "partial", "name": "partial", "slug": "exact"})
