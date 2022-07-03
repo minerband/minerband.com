@@ -12,12 +12,15 @@ export function fetchConstructors() {
 
 /**
  *
- * @param id
+ * @param slug
  * @returns {Promise}
  */
-export function fetchSingleConstructor(id) {
+export function fetchSingleConstructor(slug) {
     return axios({
         method: 'get',
-        url: '/api/constructors/' + id,
+        url: '/api/constructors',
+        params: {
+            slug
+        }
     });
 }

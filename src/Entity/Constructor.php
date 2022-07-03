@@ -126,6 +126,15 @@ class Constructor
         return $this->chips;
     }
 
+    /**
+     * @return int
+     * @Groups({"constructor:read"})
+     */
+    public function getChipsNumber(): int
+    {
+        return count($this->chips);
+    }
+
     public function addChip(Chip $chip): self
     {
         if (!$this->chips->contains($chip)) {
