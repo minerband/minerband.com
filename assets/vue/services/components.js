@@ -20,15 +20,15 @@ export function fetchComponents(name = null, brandSlug = null, slug = null) {
 
 /**
  *
- * @param name
+ * @param slug
  * @returns {Promise}
  */
-export function fetchSingleComponent(name) {
+export function fetchSingleComponent(slug) {
     return axios({
         method: 'get',
         url: '/api/components',
         params: {
-            name,
+            slug,
         }
     });
 }

@@ -1,23 +1,20 @@
 import axios from 'axios';
 
 /**
+ *
+ * @param username
+ * @param componentSlug
  * @returns {Promise}
  */
-export function fetchBenchmarks(username = "") {
-    if(username !== "") {
-        return axios({
-            method: 'get',
-            url: '/api/benchmarks',
-            params: {
-                "user.username": username
-            }
-        });
-    } else {
-        return axios({
-            method: 'get',
-            url: '/api/benchmarks'
-        });
-    }
+export function fetchBenchmarks(username = null, componentSlug = null) {
+    return axios({
+        method: 'get',
+        url: '/api/benchmarks',
+        params: {
+            "user.username": username,
+            "component.slug[]": componentSlug,
+        }
+    });
 }
 
 /**

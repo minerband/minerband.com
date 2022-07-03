@@ -28,7 +28,7 @@ use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
  *     },
  * )
  * @ORM\Entity(repositoryClass=BenchmarkRepository::class)
- * @ApiFilter(SearchFilter::class, properties={"user.username": "exact"})
+ * @ApiFilter(SearchFilter::class, properties={"user.username": "exact", "component.slug": "exact"})
  */
 class Benchmark
 {

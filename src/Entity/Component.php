@@ -113,13 +113,13 @@ class Component
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups({"component:read", "benchmark:item:get"})
+     * @Groups({"component:read", "benchmark:read"})
      */
     private $slug;
 
     /**
      * @ORM\Column(type="string", length=255, nullable=true)
-     * @Groups({"component:read", "benchmark:item:get"})
+     * @Groups({"component:read", "benchmark:read"})
      */
     private $imageName;
 
@@ -275,6 +275,7 @@ class Component
 
     /**
      * @return int
+     * @Groups({"component:read"})
      */
     public function getBenchmarksNumber(): int
     {
