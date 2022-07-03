@@ -8,7 +8,7 @@
           puces</span>
 
           <h1 class="text-white font-grandis capitalize text-center w-full text-3xl md:text-5xl font-bold leading-tight relative z-10">
-            <span class="text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-indigo-600 font-grandis-bold">RTX 3070</span>
+            <span class="text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-indigo-600 font-grandis-bold">{{ chip.name }}</span>
           </h1>
         </div>
       </div>
@@ -16,190 +16,30 @@
       <div class="w-full grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-4">
         <div class="md:space-y-4">
           <div class="rounded-xl p-8 space-y-4 bg-slate-900">
-            <img src="@/images/Nvidia_(logo).svg.png" alt="" class="rounded-xl">
+            <img :src="`/images/default/${chip.imageName ? chip.imageName : 'unknown.svg'}`"
+                 :alt="`L'image de ${chip.name}`"
+                 class="rounded-xl">
             <div class="w-full py-2">
               <div class="h-0.5 mx-auto w-full bg-lime-600"></div>
             </div>
             <div>
               <p><span class="font-bold">Constructeur: </span>
                 <router-link
-                    :to="{name: 'singleConstructor', params: {slug: 'nvidia'}}"
+                    :to="{name: 'singleConstructor', params: {slug: chip.constructeur.slug}}"
                     class="hover:underline"
-                >Nvidia
+                >{{ chip.constructeur.name }}
                 </router-link>
               </p>
-              <p><span class="font-bold">Date de création: </span>12 avril 2021</p>
-              <p><span class="font-bold">Hash moyen: </span>50MH/s</p>
-              <p><span class="font-bold">Nombre de benchmarks: </span>1.021.360</p>
-              <p><span class="font-bold">Nombre de cartes graphiques: </span>530</p>
+              <p><span class="font-bold">Date de production: </span>{{ new Date(chip.productedAt).toISOString().split('T')[0] }}</p>
+<!--              <p><span class="font-bold">Hash moyen: </span>50MH/s</p>-->
+              <p><span class="font-bold">Nombre de cartes graphiques: </span>{{ chip.componentsNumber }}</p>
             </div>
           </div>
-          <div class="rounded-xl p-4 md:p-8 space-y-4 bg-slate-900 hidden md:block">
-            <div class="space-y-4">
-              <h2 class="text-white capitalize w-full text-xl md:text-2xl font-bold leading-tight">
-                Derniers benchmarks avec une puce RTX 3070
-              </h2>
-              <div class="h-0.5 mx-auto w-full bg-slate-700"></div>
-            </div>
-
-            <div class="relative space-y-4">
-              <div class="overflow-x-auto relative">
-                <table class="table-auto w-full text-sm text-left text-gray-400">
-                  <thead class="text-xs uppercase text-gray-400 border-b border-gray-800">
-                  <tr>
-                    <th scope="col" class="py-3">
-                      Id
-                    </th>
-                    <th scope="col" class="py-3">
-                      Puce
-                    </th>
-                    <th scope="col" class="py-3">
-                      Hash moyen
-                    </th>
-                  </tr>
-                  </thead>
-                  <tbody>
-                  <tr class="border-b border-gray-700 hover:bg-gray-600">
-                    <th scope="row" class="py-4 font-medium text-white whitespace-nowrap">
-                      <router-link
-                          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                          class="hover:underline"
-                      >
-                        <p>2k54Sld5</p>
-                      </router-link>
-                    </th>
-                    <td class="py-4">
-                      <router-link
-                          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                          class="hover:underline"
-                      >
-                        <h3>RTX 3070</h3>
-                      </router-link>
-                    </td>
-                    <td class="py-4">
-                      <router-link
-                          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                          class="hover:underline"
-                      >
-                        <p>17MH/s</p>
-                      </router-link>
-                    </td>
-                  </tr>
-                  <tr class="border-b border-gray-700 hover:bg-gray-600">
-                    <th scope="row" class="py-4 font-medium text-white whitespace-nowrap">
-                      <router-link
-                          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                          class="hover:underline"
-                      >
-                        <p>2k54Sld5</p>
-                      </router-link>
-                    </th>
-                    <td class="py-4">
-                      <router-link
-                          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                          class="hover:underline"
-                      >
-                        <h3>RTX 3070</h3>
-                      </router-link>
-                    </td>
-                    <td class="py-4">
-                      <router-link
-                          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                          class="hover:underline"
-                      >
-                        <p>17MH/s</p>
-                      </router-link>
-                    </td>
-                  </tr>
-                  <tr class="border-b border-gray-700 hover:bg-gray-600">
-                    <th scope="row" class="py-4 font-medium text-white whitespace-nowrap">
-                      <router-link
-                          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                          class="hover:underline"
-                      >
-                        <p>2k54Sld5</p>
-                      </router-link>
-                    </th>
-                    <td class="py-4">
-                      <router-link
-                          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                          class="hover:underline"
-                      >
-                        <h3>RTX 3070</h3>
-                      </router-link>
-                    </td>
-                    <td class="py-4">
-                      <router-link
-                          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                          class="hover:underline"
-                      >
-                        <p>17MH/s</p>
-                      </router-link>
-                    </td>
-                  </tr>
-                  <tr class="border-b border-gray-700 hover:bg-gray-600">
-                    <th scope="row" class="py-4 font-medium text-white whitespace-nowrap">
-                      <router-link
-                          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                          class="hover:underline"
-                      >
-                        <p>2k54Sld5</p>
-                      </router-link>
-                    </th>
-                    <td class="py-4">
-                      <router-link
-                          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                          class="hover:underline"
-                      >
-                        <h3>RTX 3070</h3>
-                      </router-link>
-                    </td>
-                    <td class="py-4">
-                      <router-link
-                          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                          class="hover:underline"
-                      >
-                        <p>17MH/s</p>
-                      </router-link>
-                    </td>
-                  </tr>
-                  <tr class="border-b border-gray-700 hover:bg-gray-600">
-                    <th scope="row" class="py-4 font-medium text-white whitespace-nowrap">
-                      <router-link
-                          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                          class="hover:underline"
-                      >
-                        <p>2k54Sld5</p>
-                      </router-link>
-                    </th>
-                    <td class="py-4">
-                      <router-link
-                          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                          class="hover:underline"
-                      >
-                        <h3>RTX 3070</h3>
-                      </router-link>
-                    </td>
-                    <td class="py-4">
-                      <router-link
-                          :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                          class="hover:underline"
-                      >
-                        <p>17MH/s</p>
-                      </router-link>
-                    </td>
-                  </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
         </div>
-        <div class="md:col-span-3 space-y-4">
+        <div class="space-y-4 md:col-span-3">
           <div class="rounded-xl p-4 md:p-8 space-y-4 bg-slate-900">
             <h2 class="text-white capitalize w-full text-xl md:text-2xl font-bold leading-tight">
-              Cartes graphiques avec une puce RTX 3070
+              Cartes graphiques avec une puce {{ chip.name }}
             </h2>
             <div class="h-0.5 mx-auto w-full bg-slate-700"></div>
 
@@ -214,9 +54,12 @@
                   </svg>
                 </div>
                 <label for="table-search-carte" class="sr-only">Search</label>
-                <input type="text" id="table-search-carte"
+                <input type="text"
+                       id="table-search-carte"
+                       v-model="searchTerm"
+                       @input="onInput"
                        class="border text-sm focus:outline-none rounded-lg block w-full pl-10 p-2.5 bg-gray-700 border-gray-600 placeholder-gray-400 text-white"
-                       :placeholder="`Rechercher parmi les cartes graphiques avec une puce RTX 3070`">
+                       :placeholder="`Rechercher parmi les cartes graphiques avec une puce ${chip.name}`">
               </div>
               <div class="overflow-x-auto relative rounded-lg">
                 <table class="table-auto w-full text-sm text-left text-gray-400">
@@ -228,12 +71,9 @@
                     <th scope="col" class="px-6 py-3">
                       Carte graphique
                     </th>
-                    <th scope="col" class="px-6 py-3">
-                      Hash moyen
-                    </th>
-                    <th scope="col" class="px-6 py-3">
-                      Puce
-                    </th>
+                    <!--                    <th scope="col" class="px-6 py-3">-->
+                    <!--                      Hash moyen-->
+                    <!--                    </th>-->
                     <th scope="col" class="px-6 py-3">
                       Date de sortie
                     </th>
@@ -243,379 +83,147 @@
                   </tr>
                   </thead>
                   <tbody>
-                  <tr class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
+                  <tr v-for="(component, index) in components"
+                      :key="index"
+                      class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600"
+                  >
                     <td class="px-6 py-4">
-                      <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="h-16 w-16 object-cover">
+                      <img :src="`/images/default/${component.imageName ? component.imageName : 'defaultGpu.webp'}`"
+                           :alt="`L'image de ${component.name}`"
+                           class="h-16 w-16 object-cover">
                     </td>
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singleComponent', params: {slug: 'gigabyte-gtx-1660s-windforce-3go'}}"
+                          :to="{name: 'singleComponent', params: {slug: component.slug}}"
                           class="hover:underline"
                       >
-                        <h3>Gigabyte GTX 1660 SUPER Windforce 3Go</h3>
+                        <h3>{{ component.name }}</h3>
                       </router-link>
                     </th>
+                    <!--                    <td class="px-6 py-4">-->
+                    <!--                      17MH/s-->
+                    <!--                    </td>-->
                     <td class="px-6 py-4">
-                      17MH/s
-                    </td>
-                    <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
-                      <router-link
-                          :to="{name: 'singleChip', params: {slug: 'gtx-1660s'}}"
-                          class="hover:underline"
-                      >
-                        GTX 1660 SUPER
-                      </router-link>
-                    </th>
-                    <td class="px-6 py-4">
-                      17 avril 2021
+                      {{ component.productedAtAgo }}
                     </td>
                     <td class="px-6 py-4">
-                      250€
-                    </td>
-                  </tr>
-                  <tr class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
-                    <td class="px-6 py-4">
-                      <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="h-16 w-16 object-cover">
-                    </td>
-                    <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
-                      <router-link
-                          :to="{name: 'singleComponent', params: {slug: 'gigabyte-gtx-1660s-windforce-3go'}}"
-                          class="hover:underline"
-                      >
-                        <h3>Gigabyte GTX 1660 SUPER Windforce 3Go</h3>
-                      </router-link>
-                    </th>
-                    <td class="px-6 py-4">
-                      17MH/s
-                    </td>
-                    <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
-                      <router-link
-                          :to="{name: 'singleChip', params: {slug: 'gtx-1660s'}}"
-                          class="hover:underline"
-                      >
-                        GTX 1660 SUPER
-                      </router-link>
-                    </th>
-                    <td class="px-6 py-4">
-                      17 avril 2021
-                    </td>
-                    <td class="px-6 py-4">
-                      250€
-                    </td>
-                  </tr>
-                  <tr class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
-                    <td class="px-6 py-4">
-                      <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="h-16 w-16 object-cover">
-                    </td>
-                    <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
-                      <router-link
-                          :to="{name: 'singleComponent', params: {slug: 'gigabyte-gtx-1660s-windforce-3go'}}"
-                          class="hover:underline"
-                      >
-                        <h3>Gigabyte GTX 1660 SUPER Windforce 3Go</h3>
-                      </router-link>
-                    </th>
-                    <td class="px-6 py-4">
-                      17MH/s
-                    </td>
-                    <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
-                      <router-link
-                          :to="{name: 'singleChip', params: {slug: 'gtx-1660s'}}"
-                          class="hover:underline"
-                      >
-                        GTX 1660 SUPER
-                      </router-link>
-                    </th>
-                    <td class="px-6 py-4">
-                      17 avril 2021
-                    </td>
-                    <td class="px-6 py-4">
-                      250€
-                    </td>
-                  </tr>
-                  <tr class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
-                    <td class="px-6 py-4">
-                      <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="h-16 w-16 object-cover">
-                    </td>
-                    <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
-                      <router-link
-                          :to="{name: 'singleComponent', params: {slug: 'gigabyte-gtx-1660s-windforce-3go'}}"
-                          class="hover:underline"
-                      >
-                        <h3>Gigabyte GTX 1660 SUPER Windforce 3Go</h3>
-                      </router-link>
-                    </th>
-                    <td class="px-6 py-4">
-                      17MH/s
-                    </td>
-                    <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
-                      <router-link
-                          :to="{name: 'singleChip', params: {slug: 'gtx-1660s'}}"
-                          class="hover:underline"
-                      >
-                        GTX 1660 SUPER
-                      </router-link>
-                    </th>
-                    <td class="px-6 py-4">
-                      17 avril 2021
-                    </td>
-                    <td class="px-6 py-4">
-                      250€
-                    </td>
-                  </tr>
-                  <tr class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
-                    <td class="px-6 py-4">
-                      <img src="@/images/Nvidia-GTX-1660-Super.jpg" alt="" class="h-16 w-16 object-cover">
-                    </td>
-                    <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
-                      <router-link
-                          :to="{name: 'singleComponent', params: {slug: 'gigabyte-gtx-1660s-windforce-3go'}}"
-                          class="hover:underline"
-                      >
-                        <h3>Gigabyte GTX 1660 SUPER Windforce 3Go</h3>
-                      </router-link>
-                    </th>
-                    <td class="px-6 py-4">
-                      17MH/s
-                    </td>
-                    <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
-                      <router-link
-                          :to="{name: 'singleChip', params: {slug: 'gtx-1660s'}}"
-                          class="hover:underline"
-                      >
-                        GTX 1660 SUPER
-                      </router-link>
-                    </th>
-                    <td class="px-6 py-4">
-                      17 avril 2021
-                    </td>
-                    <td class="px-6 py-4">
-                      250€
+                      {{ component.price }}€
                     </td>
                   </tr>
                   </tbody>
                 </table>
               </div>
 
-              <nav aria-label="Page navigation example" class="flex justify-center">
-                <ul class="inline-flex items-center -space-x-px">
-                  <li>
-                    <a href="#"
-                       class="rounded-l-lg block py-2 px-3 leading-tight border bg-gray-800 border-gray-700 text-gray-400 hover:bg-gray-700 hover:text-white">
-                      <span class="sr-only">Previous</span>
-                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                        <path fill-rule="evenodd"
-                              d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
-                              clip-rule="evenodd"></path>
-                      </svg>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#"
-                       class="z-10 py-2 px-3 leading-tight border hover:bg-blue-100 hover:text-blue-700 border-gray-700 bg-gray-700 text-white">1</a>
-                  </li>
-                  <li>
-                    <a href="#"
-                       class="py-2 px-3 leading-tight border bg-gray-800 border-gray-700 text-gray-400 hover:bg-gray-700 hover:text-white">2</a>
-                  </li>
-                  <li>
-                    <a href="#" aria-current="page"
-                       class="py-2 px-3 leading-tight border bg-gray-800 border-gray-700 text-gray-400 hover:bg-gray-700 hover:text-white">3</a>
-                  </li>
-                  <li>
-                    <a href="#"
-                       class="py-2 px-3 leading-tight border bg-gray-800 border-gray-700 text-gray-400 hover:bg-gray-700 hover:text-white">4</a>
-                  </li>
-                  <li>
-                    <a href="#"
-                       class="py-2 px-3 leading-tight border bg-gray-800 border-gray-700 text-gray-400 hover:bg-gray-700 hover:text-white">5</a>
-                  </li>
-                  <li>
-                    <a href="#"
-                       class="rounded-r-lg block py-2 px-3 leading-tight border bg-gray-800 border-gray-700 text-gray-400 hover:bg-gray-700 hover:text-white">
-                      <span class="sr-only">Next</span>
-                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                        <path fill-rule="evenodd"
-                              d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                              clip-rule="evenodd"></path>
-                      </svg>
-                    </a>
-                  </li>
-                </ul>
-              </nav>
+              <!--              <nav aria-label="Page navigation example" class="flex justify-center">-->
+              <!--                <ul class="inline-flex items-center -space-x-px">-->
+              <!--                  <li>-->
+              <!--                    <a href="#"-->
+              <!--                       class="rounded-l-lg block py-2 px-3 leading-tight border bg-gray-800 border-gray-700 text-gray-400 hover:bg-gray-700 hover:text-white">-->
+              <!--                      <span class="sr-only">Previous</span>-->
+              <!--                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">-->
+              <!--                        <path fill-rule="evenodd"-->
+              <!--                              d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"-->
+              <!--                              clip-rule="evenodd"></path>-->
+              <!--                      </svg>-->
+              <!--                    </a>-->
+              <!--                  </li>-->
+              <!--                  <li>-->
+              <!--                    <a href="#"-->
+              <!--                       class="z-10 py-2 px-3 leading-tight border hover:bg-blue-100 hover:text-blue-700 border-gray-700 bg-gray-700 text-white">1</a>-->
+              <!--                  </li>-->
+              <!--                  <li>-->
+              <!--                    <a href="#"-->
+              <!--                       class="py-2 px-3 leading-tight border bg-gray-800 border-gray-700 text-gray-400 hover:bg-gray-700 hover:text-white">2</a>-->
+              <!--                  </li>-->
+              <!--                  <li>-->
+              <!--                    <a href="#" aria-current="page"-->
+              <!--                       class="py-2 px-3 leading-tight border bg-gray-800 border-gray-700 text-gray-400 hover:bg-gray-700 hover:text-white">3</a>-->
+              <!--                  </li>-->
+              <!--                  <li>-->
+              <!--                    <a href="#"-->
+              <!--                       class="py-2 px-3 leading-tight border bg-gray-800 border-gray-700 text-gray-400 hover:bg-gray-700 hover:text-white">4</a>-->
+              <!--                  </li>-->
+              <!--                  <li>-->
+              <!--                    <a href="#"-->
+              <!--                       class="py-2 px-3 leading-tight border bg-gray-800 border-gray-700 text-gray-400 hover:bg-gray-700 hover:text-white">5</a>-->
+              <!--                  </li>-->
+              <!--                  <li>-->
+              <!--                    <a href="#"-->
+              <!--                       class="rounded-r-lg block py-2 px-3 leading-tight border bg-gray-800 border-gray-700 text-gray-400 hover:bg-gray-700 hover:text-white">-->
+              <!--                      <span class="sr-only">Next</span>-->
+              <!--                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">-->
+              <!--                        <path fill-rule="evenodd"-->
+              <!--                              d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"-->
+              <!--                              clip-rule="evenodd"></path>-->
+              <!--                      </svg>-->
+              <!--                    </a>-->
+              <!--                  </li>-->
+              <!--                </ul>-->
+              <!--              </nav>-->
 
-            </div>
-          </div>
-        </div>
-        <div class="rounded-xl p-4 md:p-8 space-y-4 bg-slate-900 block md:hidden">
-          <div class="space-y-4">
-            <h2 class="text-white capitalize w-full text-xl md:text-2xl font-bold leading-tight">
-              Derniers benchmarks avec une puce RTX 3070
-            </h2>
-            <div class="h-0.5 mx-auto w-full bg-slate-700"></div>
-          </div>
-
-          <div class="relative space-y-4">
-            <div class="overflow-x-auto relative">
-              <table class="table-auto w-full text-sm text-left text-gray-400">
-                <thead class="text-xs uppercase text-gray-400 border-b border-gray-800">
-                <tr>
-                  <th scope="col" class="py-3">
-                    Id
-                  </th>
-                  <th scope="col" class="py-3">
-                    Puce
-                  </th>
-                  <th scope="col" class="py-3">
-                    Hash moyen
-                  </th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr class="border-b border-gray-700 hover:bg-gray-600">
-                  <th scope="row" class="py-4 font-medium text-white whitespace-nowrap">
-                    <router-link
-                        :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                        class="hover:underline"
-                    >
-                      <p>2k54Sld5</p>
-                    </router-link>
-                  </th>
-                  <td class="py-4">
-                    <router-link
-                        :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                        class="hover:underline"
-                    >
-                      <h3>RTX 3070</h3>
-                    </router-link>
-                  </td>
-                  <td class="py-4">
-                    <router-link
-                        :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                        class="hover:underline"
-                    >
-                      <p>17MH/s</p>
-                    </router-link>
-                  </td>
-                </tr>
-                <tr class="border-b border-gray-700 hover:bg-gray-600">
-                  <th scope="row" class="py-4 font-medium text-white whitespace-nowrap">
-                    <router-link
-                        :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                        class="hover:underline"
-                    >
-                      <p>2k54Sld5</p>
-                    </router-link>
-                  </th>
-                  <td class="py-4">
-                    <router-link
-                        :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                        class="hover:underline"
-                    >
-                      <h3>RTX 3070</h3>
-                    </router-link>
-                  </td>
-                  <td class="py-4">
-                    <router-link
-                        :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                        class="hover:underline"
-                    >
-                      <p>17MH/s</p>
-                    </router-link>
-                  </td>
-                </tr>
-                <tr class="border-b border-gray-700 hover:bg-gray-600">
-                  <th scope="row" class="py-4 font-medium text-white whitespace-nowrap">
-                    <router-link
-                        :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                        class="hover:underline"
-                    >
-                      <p>2k54Sld5</p>
-                    </router-link>
-                  </th>
-                  <td class="py-4">
-                    <router-link
-                        :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                        class="hover:underline"
-                    >
-                      <h3>RTX 3070</h3>
-                    </router-link>
-                  </td>
-                  <td class="py-4">
-                    <router-link
-                        :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                        class="hover:underline"
-                    >
-                      <p>17MH/s</p>
-                    </router-link>
-                  </td>
-                </tr>
-                <tr class="border-b border-gray-700 hover:bg-gray-600">
-                  <th scope="row" class="py-4 font-medium text-white whitespace-nowrap">
-                    <router-link
-                        :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                        class="hover:underline"
-                    >
-                      <p>2k54Sld5</p>
-                    </router-link>
-                  </th>
-                  <td class="py-4">
-                    <router-link
-                        :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                        class="hover:underline"
-                    >
-                      <h3>RTX 3070</h3>
-                    </router-link>
-                  </td>
-                  <td class="py-4">
-                    <router-link
-                        :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                        class="hover:underline"
-                    >
-                      <p>17MH/s</p>
-                    </router-link>
-                  </td>
-                </tr>
-                <tr class="border-b border-gray-700 hover:bg-gray-600">
-                  <th scope="row" class="py-4 font-medium text-white whitespace-nowrap">
-                    <router-link
-                        :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                        class="hover:underline"
-                    >
-                      <p>2k54Sld5</p>
-                    </router-link>
-                  </th>
-                  <td class="py-4">
-                    <router-link
-                        :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                        class="hover:underline"
-                    >
-                      <h3>RTX 3070</h3>
-                    </router-link>
-                  </td>
-                  <td class="py-4">
-                    <router-link
-                        :to="{name: 'singleBenchmark', params: {id: '2k54Sld5'}}"
-                        class="hover:underline"
-                    >
-                      <p>17MH/s</p>
-                    </router-link>
-                  </td>
-                </tr>
-                </tbody>
-              </table>
             </div>
           </div>
         </div>
       </div>
-
     </div>
   </div>
 </template>
 
 <script>
+import {fetchSingleChip} from "@/vue/services/chips";
+import {fetchComponents} from "@/vue/services/components";
+
 export default {
-  name: "singlePuce"
+  name: "singlePuce",
+  data() {
+    return {
+      chip: {},
+      loading: true,
+      components: [],
+
+      searchTerm: null,
+      searchTimeout: null,
+    }
+  },
+  created() {
+    this.loadSingleChip();
+  },
+  methods: {
+    async loadSingleChip() {
+      this.loading = true;
+      let response;
+      try {
+        response = await fetchSingleChip(this.$route.params.slug);
+        await this.loadComponents();
+        this.loading = false;
+      } catch (e) {
+        this.loading = false;
+        return;
+      }
+      this.chip = response.data["hydra:member"][0];
+    },
+    async loadComponents() {
+      this.loading = true;
+      let response;
+      try {
+        response = await fetchComponents(this.searchTerm, null, null, this.$route.params.slug);
+        this.loading = false;
+      } catch (e) {
+        this.loading = false;
+        return;
+      }
+      this.components = response.data["hydra:member"];
+    },
+    onInput() {
+      if (this.searchTimeout) {
+        clearTimeout(this.searchTimeout);
+      }
+      this.searchTimeout = setTimeout(() => {
+        this.loadComponents();
+        this.searchTimeout = null;
+      }, 500);
+    }
+  },
 }
 </script>
 

@@ -29,7 +29,7 @@ use Vich\UploaderBundle\Mapping\Annotation as Vich;
  *     },
  * )
  * @ORM\Entity(repositoryClass=ComponentRepository::class)
- * @ApiFilter(SearchFilter::class, properties={"brand.slug": "partial", "name": "partial", "slug": "exact"})
+ * @ApiFilter(SearchFilter::class, properties={"brand.slug": "partial", "name": "partial", "slug": "exact", "chip.slug": "exact"})
  */
 class Component
 {
