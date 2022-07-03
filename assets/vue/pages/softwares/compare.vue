@@ -351,17 +351,17 @@ export default {
 
     async gpuChange(gpuType) {
       if (gpuType === "gpu1") {
-        let response = await fetchComponents(null, null, null, this.gpu1)
+        let response = await fetchComponents(null, null, this.gpu1)
         await this.$router.push({name: 'comparePageVSwithout2', params: {'gpu1': this.gpu1}})
         this.gpu1Thing = response.data["hydra:member"][0];
       } else if (gpuType === "gpu2" && this.gpu1 === null) {
         this.gpu1 = this.gpu2
         this.gpu2 = null
-        let response = await fetchComponents(null, null, null, this.gpu1)
+        let response = await fetchComponents(null, null, this.gpu1)
         await this.$router.push({name: 'comparePageVSwithout2', params: {'gpu1': this.gpu1}})
         this.gpu1Thing = response.data["hydra:member"][0];
       } else if (gpuType === "gpu2" && this.gpu1 !== null) {
-        let response = await fetchComponents(null, null, null, this.gpu2)
+        let response = await fetchComponents(null, null, this.gpu2)
         await this.$router.push({name: 'comparePageVS', params: {'gpu1': this.$route.params.gpu1, 'gpu2': this.gpu2}})
         this.gpu2Thing = response.data["hydra:member"][0];
       }

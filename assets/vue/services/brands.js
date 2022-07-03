@@ -12,12 +12,15 @@ export function fetchBrands() {
 
 /**
  *
- * @param id
+ * @param slug
  * @returns {Promise}
  */
-export function fetchSingleBrand(id) {
+export function fetchSingleBrand(slug) {
     return axios({
         method: 'get',
-        url: '/api/brands/' + id,
+        url: '/api/brands',
+        params: {
+            slug
+        }
     });
 }

@@ -28,7 +28,7 @@ use Vich\UploaderBundle\Mapping\Annotation as Vich;
  * )
  * @ORM\Entity(repositoryClass=BrandRepository::class)
  * @UniqueEntity(fields={"name"}, message="Cette marque est déjà répertioriée")
- * @ApiFilter(SearchFilter::class, properties={"name": "partial"})
+ * @ApiFilter(SearchFilter::class, properties={"name": "partial", "slug": "exact"})
  */
 class Brand
 {

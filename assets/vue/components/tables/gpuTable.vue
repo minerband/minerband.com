@@ -163,7 +163,7 @@ export default {
     return {
       components: {},
       loading: true,
-      searchTerm: '',
+      searchTerm: null,
       searchTimeout: null,
     }
   },
@@ -171,11 +171,11 @@ export default {
     this.loadComponents();
   },
   methods: {
-    async loadComponents(brandName) {
+    async loadComponents() {
       this.loading = true;
       let response;
       try {
-        response = await fetchComponents(1, this.searchTerm, brandName);
+        response = await fetchComponents(this.searchTerm, "gigabyte");
         this.loading = false;
       } catch (e) {
         this.loading = false;

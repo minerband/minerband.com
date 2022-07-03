@@ -24,12 +24,9 @@ use Vich\UploaderBundle\Mapping\Annotation as Vich;
  *          }
  *     },
  *     normalizationContext={"groups"={"component:read"}},
- *     attributes={
- *          "pagination_items_per_page"=10
- *     }
  * )
  * @ORM\Entity(repositoryClass=ComponentRepository::class)
- * @ApiFilter(SearchFilter::class, properties={"brand.name": "partial", "name": "partial", "slug": "exact"})
+ * @ApiFilter(SearchFilter::class, properties={"brand.slug": "partial", "name": "partial", "slug": "exact"})
  */
 class Component
 {
