@@ -17,7 +17,7 @@ import constructors from "../vue/pages/constructors";
 import singleConstructor from "../vue/pages/singleConstructor";
 import puce from "../vue/pages/puce";
 import component from "../vue/pages/component";
-import singleBenchmark from "../vue/pages/singleBenchmark";
+import singleBenchmark from "../vue/pages/benchmarks/singleBenchmark";
 import pool from "../vue/pages/pools/pool";
 import singlePool from "../vue/pages/pools/singlePool";
 import singleCoin from "../vue/pages/coins/singleCoin";
