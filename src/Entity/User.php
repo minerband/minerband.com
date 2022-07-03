@@ -381,7 +381,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     /**
      * @return string
-     * @Groups({"user:item:get", "benchmark:item:get"})
+     * @Groups({"user:read", "benchmark:item:get"})
      */
     public function getCreatedAtAgo(): string
     {
@@ -395,7 +395,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     /**
      * @return string
-     * @Groups({"user:item:get"})
+     * @Groups({"user:read"})
      */
     public function getUpdatedAtAgo(): string
     {
@@ -409,7 +409,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     /**
      * @return string
-     * @Groups({"user:item:get"})
+     * @Groups({"user:read"})
      */
     public function getLastConnexionAtAgo(): string
     {
