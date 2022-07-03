@@ -36,7 +36,7 @@
 
 <script>
 import {fetchSinglePage} from "@/vue/services/pages";
-import error from "@/vue/pages/error";
+import error from "@/vue/layouts/error";
 import loading from "@/vue/components/loading";
 
 export default {

@@ -3,7 +3,7 @@ import '../bootstrap';
 import {createRouter, createWebHistory} from "vue-router";
 import homepage from "../vue/pages/homepage";
 import calculator from "../vue/pages/softwares/calculator";
-import error from "../vue/pages/error";
+import error from "../vue/layouts/error";
 import contact from "../vue/pages/contact";
 import download from "../vue/pages/softwares/download";
 import blog from "../vue/pages/blog/blog";
