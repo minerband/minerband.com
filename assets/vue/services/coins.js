@@ -3,14 +3,16 @@ import axios from 'axios';
 /**
  *
  * @param name
+ * @param poolSlug
  * @returns {Promise}
  */
-export function fetchCoins(name) {
+export function fetchCoins(name = null, poolSlug = null) {
     return axios({
         method: 'get',
         url: '/api/coins',
         params: {
-            name
+            name,
+            "pool.slug": poolSlug,
         }
     });
 }

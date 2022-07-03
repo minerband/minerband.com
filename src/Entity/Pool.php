@@ -50,13 +50,12 @@ class Pool
 
     /**
      * @ORM\ManyToMany(targetEntity=Coin::class, inversedBy="pools")
-     * @Groups({"pool:item:get"})
+     * @Groups({"pool:read"})
      */
     private $coin;
 
     /**
      * @ORM\OneToMany(targetEntity=Benchmark::class, mappedBy="pool", orphanRemoval=true)
-     * @Groups({"pool:item:get"})
      */
     private $benchmarks;
 
@@ -165,7 +164,7 @@ class Pool
 
     /**
      * @return int
-     * @Groups({"coin:item:get", "pool:item:get"})
+     * @Groups({"coin:read", "pool:read"})
      */
     public function getBenchmarksNumber(): int
     {
