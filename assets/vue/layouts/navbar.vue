@@ -85,7 +85,9 @@
         <div class="w-full py-2">
           <div class="h-0.5 opacity-25 mx-auto w-64 my-0 py-0 bg-minerband-cyan"></div>
         </div>
-        <div class="flex items-center relative space-x-4 justify-center">
+        <div class="flex items-center relative space-x-4 justify-center"
+             v-if="path.logout === null"
+        >
           <a :href="path.login" class="rounded-md py-2 px-4 text-white">
             Connexion
           </a>
@@ -93,6 +95,18 @@
              class="rounded-md bg-gradient-to-br from-blue-500 to-indigo-700 py-2 px-4 text-white">
             Démarrer avec nous
           </a>
+        </div>
+        <div class="flex items-center relative space-x-4 justify-center"
+             v-if="path.logout !== null"
+        >
+          <a :href="path.logout" class="rounded-md py-2 px-4 text-white">
+            Déconnexion
+          </a>
+          <router-link :to="{name: 'profilePage', params: {username: path.profile}}"
+                       class="rounded-md bg-gradient-to-br from-blue-500 to-indigo-700 py-2 px-4 text-white"
+          >
+            Mon profil
+          </router-link>
         </div>
       </div>
     </DisclosurePanel>
