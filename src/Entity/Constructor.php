@@ -57,7 +57,7 @@ class Constructor
 
     /**
      * @ORM\Column(type="string", length=255)
-     * @Groups("constructor:read")
+     * @Groups({"constructor:read", "chip:read"})
      */
     private $slug;
 

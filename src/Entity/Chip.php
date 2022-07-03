@@ -25,7 +25,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  * )
  * @ORM\Entity(repositoryClass=ChipRepository::class)
  * @UniqueEntity(fields={"name"}, message="Cette puce est déjà répertiorié")
- * @ApiFilter(SearchFilter::class, properties={"name": "partial"})
+ * @ApiFilter(SearchFilter::class, properties={"name": "partial", "constructor.slug": "partial", "slug": "exact"})
  */
 class Chip
 {
