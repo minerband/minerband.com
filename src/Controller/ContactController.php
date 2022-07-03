@@ -8,13 +8,13 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class ContactController extends AbstractController
 {
-    /**
-     * @Route("/contact", name="app_contact")
-     */
-    public function index(): Response
-    {
-        return $this->render('contact/index.html.twig', [
-            'controller_name' => 'ContactController',
-        ]);
-    }
+//    /**
+//     * @Route("/contact", name="app_contact")
+//     */
+//    public function index(): Response
+//    {
+//        return $this->render('contact/index.html.twig', [
+//            'controller_name' => 'ContactController',
+//        ]);
+//    }
 }
