@@ -59,7 +59,7 @@ class SecurityController extends AbstractController
             // generate a signed url and email it to the user
             $this->emailVerifier->sendEmailConfirmation('app_verify_email', $user,
                 (new TemplatedEmail())
-                    ->from(new Address('no-repy@minerband.com', 'minerband'))
+                    ->from(new Address('no-reply@minerband.com', 'minerband'))
                     ->to($user->getEmail())
                     ->subject('Bienvenue sur minerband, vérifiez votre email !')
                     ->htmlTemplate('registration/confirmation_email.html.twig')
