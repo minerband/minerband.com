@@ -54,7 +54,7 @@ export default {
     },
     username: {
       type: String,
-      default: "",
+      default: null,
       required: false,
     },
   },
