@@ -16,7 +16,7 @@
           Venez découvrir le logiciel vous permettant de connaître et calculer la rentabilité de votre machine.
           Disponible sur toutes les plateformes !
         </p>
-        <div class="pt-5 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-0 text-center justify-center lg:justify-start w-full lg:w-auto lg:space-x-4">
+        <div class="pt-5 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-0 text-center justify-center lg:justify-start w-full lg:w-auto lg:space-x-4 relative z-10">
           <router-link :to="{name: 'downloadPage'}"
                        class="mx-auto lg:mx-0 lg:mx-0 hover:underline bg-white text-gray-800 font-bold rounded-full py-5 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300">
             <div class="inline-flex items-baseline space-x-2">
@@ -34,7 +34,7 @@
       </div>
       <!--Right Col-->
       <div class="w-full md:w-1/2 py-6 text-center">
-        <img class="w-full relative z-10" src="@/images/cryptomining.svg"
+        <img class="w-full relative animate-bounce-slow" src="@/images/cryptomining.svg"
              alt="Cartes graphiques minant du Bitcoin"/>
       </div>
     </div>

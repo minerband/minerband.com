@@ -7,6 +7,9 @@ module.exports = {
     ],
     theme: {
         extend: {
+            animation: {
+                'bounce-slow': 'bounce 5s ease infinite',
+            },
             colors: {
                 minerband: {
                     'dark': '#030512',
