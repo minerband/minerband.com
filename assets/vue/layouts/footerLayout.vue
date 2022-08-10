@@ -128,13 +128,13 @@
             © {{ year() }} minerband. Tous les droits sont réservés.
           </p>
           <div class="flex flex-row  align-middle space-x-8 text-2xl text-gray-500 justify-center mt-4">
-            <a href="mailto:minerband@kellis.fr" target="_blank">
+            <router-link :to="{name: 'contactPage'}">
               <svg class="h-8 w-8 relative -top-1" fill="currentColor" viewBox="0 0 20 20"
                    xmlns="http://www.w3.org/2000/svg">
                 <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
                 <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
               </svg>
-            </a>
+            </router-link>
             <a href="https://twitter.com/minerbandcom" target="_blank">
               <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"
                    xmlns="http://www.w3.org/2000/svg">
