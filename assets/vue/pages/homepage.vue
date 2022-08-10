@@ -3,6 +3,7 @@
     <homepage-main/>
     <homepage-softwares/>
     <homepage-benchmark/>
+    <newsletter/>
     <homepage-actus
         :articles="articles"
         :loading="loading"
@@ -18,6 +19,7 @@ import homepageActus from "../template-part/homepageActus";
 import Contact from "../template-part/contactPart";
 import homepageBenchmark from "../template-part/homepageBenchmark";
 import {fetchArticles} from "@/vue/services/articles";
+import newsletter from "@/vue/template-part/newsletter";
 
 export default {
   name: "homepage",
@@ -26,6 +28,7 @@ export default {
     homepageMain,
     homepageSoftwares,
     homepageBenchmark,
+    newsletter,
     homepageActus,
   },
   data() {
