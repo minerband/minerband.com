@@ -10,11 +10,11 @@
           <div class="px-4 sm:w-1/2 md:w-1/4 xl:w-1/6">
             <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">minerband</h4>
             <ul class="list-none footer-links border-b border-solid border-transparent font-light text-gray-300">
+<!--              <li class="mb-2">-->
+<!--                <router-link to="/">A propos</router-link>-->
+<!--              </li>-->
               <li class="mb-2">
-                <router-link to="/">A propos</router-link>
-              </li>
-              <li class="mb-2">
-                <router-link to="/">Branding</router-link>
+                <a href="@/files/minerband-branding-2022.pdf">Branding</a>
               </li>
 <!--              <li class="mb-2">-->
 <!--                <router-link to="/">Pricing</router-link>-->
@@ -29,7 +29,7 @@
                 <a href="https://status.minerband.com/" target="_blank">Status des serveurs</a>
               </li>
               <li class="mb-2">
-                <router-link to="/">CGU</router-link>
+                <router-link :to="{name: 'singlePage', params: {slug: 'cgu'}}">CGU</router-link>
               </li>
             </ul>
           </div>
@@ -53,12 +53,12 @@
               <li class="mb-2">
                 <a href="/api">APIs</a>
               </li>
-              <li class="mb-2">
-                <router-link to="/">Programme bug hunter</router-link>
-              </li>
-              <li class="mb-2">
-                <router-link to="/">Développement commercial</router-link>
-              </li>
+<!--              <li class="mb-2">-->
+<!--                <router-link to="/">Programme bug hunter</router-link>-->
+<!--              </li>-->
+<!--              <li class="mb-2">-->
+<!--                <router-link to="/">Développement commercial</router-link>-->
+<!--              </li>-->
             </ul>
           </div>
           <div class="px-4 sm:w-1/2 md:w-1/4 xl:w-1/6">
@@ -94,13 +94,13 @@
                 <router-link :to="{name:'blogPage'}">Blog</router-link>
               </li>
               <li class="mb-2">
-                <router-link to="/">Aide</router-link>
+                <router-link :to="{name: 'contactPage'}">Aide</router-link>
               </li>
+<!--              <li class="mb-2">-->
+<!--                <router-link to="/">Changelog</router-link>-->
+<!--              </li>-->
               <li class="mb-2">
-                <router-link to="/">Changelog</router-link>
-              </li>
-              <li class="mb-2">
-                <router-link to="/">Qui sommes-nous ?</router-link>
+                <router-link :to="{name: 'singlePage', params: {slug: 'about'}}">Qui sommes-nous ?</router-link>
               </li>
               <li class="mb-2">
                 <router-link :to="{name:'contactPage'}">Contactez-nous</router-link>
@@ -111,16 +111,13 @@
             <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">Autres liens</h4>
             <ul class="list-none footer-links border-b border-solid border-transparent font-light text-gray-300">
               <li class="mb-2">
-                <router-link to="/">Partenaires</router-link>
+                <router-link :to="{name: 'singlePage', params: {slug: 'whats-minerband'}}">A quoi sert minerband ?</router-link>
               </li>
               <li class="mb-2">
-                <router-link to="/">A quoi sert minerband ?</router-link>
+                <router-link :to="{name: 'blogPage'}">Débuter dans le trading</router-link>
               </li>
               <li class="mb-2">
-                <router-link to="/">Débuter dans le trading</router-link>
-              </li>
-              <li class="mb-2">
-                <router-link to="/">Débuter dans le mining</router-link>
+                <router-link :to="{name: 'blogPage'}">Débuter dans le mining</router-link>
               </li>
             </ul>
           </div>
