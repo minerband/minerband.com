@@ -14,7 +14,7 @@
 <!--                <router-link to="/">A propos</router-link>-->
 <!--              </li>-->
               <li class="mb-2">
-                <a href="@/files/minerband-branding-2022.pdf">Branding</a>
+                <a href="/files/minerband-branding-2022.pdf" target="_blank" download>Branding</a>
               </li>
 <!--              <li class="mb-2">-->
 <!--                <router-link to="/">Pricing</router-link>-->
