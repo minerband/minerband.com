@@ -121,6 +121,7 @@ const navigation = [
   {name: 'Convertisseur de hash', href: 'calculatorPage', current: true},
   {name: 'Comparateur de matériel', href: 'comparePage', current: false},
   {name: 'Blog', href: 'blogPage', current: false},
+  {name: 'Contactez-nous', href: 'contactPage', current: false},
 ]
 
 export default {
