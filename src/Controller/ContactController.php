@@ -46,8 +46,10 @@ class ContactController extends AbstractController
                     ->subject($subject)
                     ->htmlTemplate('contact/_template_admin.html.twig')
                     ->context([
-                        'expiration_date' => new \DateTime('+7 days'),
-                        'username' => 'foo',
+                        'subject' => $subject,
+                        'from' => "(".$form->get('email')->getData() . "), " . $form->get('fullname')->getData(),
+                        'message' => $form->get('message')->getData(),
+                        'date' => date('d/m/Y H:i:s'),
                     ]);
 
                 $mailer->send($email);
