@@ -23,13 +23,17 @@
                         <!--                <a to="/">Fonctionnalités</a>-->
                         <!--              </li>-->
                         <li class="mb-2">
-                            <a :href="path.login">Connexion</a>/<a :href="path.register">Inscription</a>
+                            {% if is_granted('IS_AUTHENTICATED') %}
+                                <a href="/profile/{{ app.user }}">Mon profil</a>/<a href="{{ path('app_logout') }}">Déconnexion</a>
+                            {% else %}
+                                <a href="{{ path('app_login') }}">Connexion</a>/<a href="{{ path('app_register') }}">Inscription</a>
+                            {% endif %}
                         </li>
                         <li class="mb-2">
                             <a href="https://status.minerband.com/" target="_blank">Status des serveurs</a>
                         </li>
                         <li class="mb-2">
-                            <a :to="{name: 'singlePage', params: {slug: 'cgu'}}">CGU</a>
+                            <a href="/cgu">CGU</a>
                         </li>
                     </ul>
                 </div>
@@ -37,13 +41,13 @@
                     <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">Fonctionnalités</h4>
                     <ul class="list-none footer-links border-b border-solid border-transparent font-light text-gray-300">
                         <li class="mb-2">
-                            <a :to="{name:'calculatorPage'}">Convertisseur de hash</a>
+                            <a href="/calculator">Convertisseur de hash</a>
                         </li>
                         <li class="mb-2">
-                            <a :to="{name:'comparePage'}">Comparaison de matériel</a>
+                            <a href="/compare">Comparaison de matériel</a>
                         </li>
                         <li class="mb-2">
-                            <a :to="{name:'blogPage'}">Actualités</a>
+                            <a href="/blog">Actualités</a>
                         </li>
                     </ul>
                 </div>
@@ -65,25 +69,25 @@
                     <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">Collections</h4>
                     <ul class="list-none footer-links border-b border-solid border-transparent font-light text-gray-300">
                         <li class="mb-2">
-                            <a :to="{name:'brandsPage'}">Marques</a>
+                            <a href="/brands">Marques</a>
                         </li>
                         <li class="mb-2">
-                            <a :to="{name:'constructorPage'}">Constructeurs</a>
+                            <a href="/constructors">Constructeurs</a>
                         </li>
                         <li class="mb-2">
-                            <a :to="{name:'chipPage'}">Puces</a>
+                            <a href="/chips">Puces</a>
                         </li>
                         <li class="mb-2">
-                            <a :to="{name:'componentPage'}">Composants</a>
+                            <a href="/components">Composants</a>
                         </li>
                         <li class="mb-2">
-                            <a :to="{name:'poolPage'}">Pools</a>
+                            <a href="/pools">Pools</a>
                         </li>
                         <li class="mb-2">
-                            <a :to="{name:'coinPage'}">Coins</a>
+                            <a href="/coins">Coins</a>
                         </li>
                         <li class="mb-2">
-                            <a :to="{name:'algorithmPage'}">Algorithmes</a>
+                            <a href="/algorithms">Algorithmes</a>
                         </li>
                     </ul>
                 </div>
@@ -91,19 +95,19 @@
                     <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">Contenu</h4>
                     <ul class="list-none footer-links border-b border-solid border-transparent font-light text-gray-300">
                         <li class="mb-2">
-                            <a :to="{name:'blogPage'}">Blog</a>
+                            <a href="/blog">Blog</a>
                         </li>
                         <li class="mb-2">
-                            <a :to="{name: 'contactPage'}">Aide</a>
+                            <a href="/contact">Aide</a>
                         </li>
                         <!--              <li class="mb-2">-->
                         <!--                <a to="/">Changelog</a>-->
                         <!--              </li>-->
                         <li class="mb-2">
-                            <a :to="{name: 'singlePage', params: {slug: 'about'}}">Qui sommes-nous ?</a>
+                            <a href="/about">Qui sommes-nous ?</a>
                         </li>
                         <li class="mb-2">
-                            <a :to="{name:'contactPage'}">Contactez-nous</a>
+                            <a href="/contact">Contactez-nous</a>
                         </li>
                     </ul>
                 </div>
@@ -111,13 +115,13 @@
                     <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">Autres liens</h4>
                     <ul class="list-none footer-links border-b border-solid border-transparent font-light text-gray-300">
                         <li class="mb-2">
-                            <a :to="{name: 'singlePage', params: {slug: 'whats-minerband'}}">A quoi sert minerband ?</a>
+                            <a href="/whats-minerband">A quoi sert minerband ?</a>
                         </li>
                         <li class="mb-2">
-                            <a :to="{name: 'blogPage'}">Débuter dans le trading</a>
+                            <a href="/blog">Débuter dans le trading</a>
                         </li>
                         <li class="mb-2">
-                            <a :to="{name: 'blogPage'}">Débuter dans le mining</a>
+                            <a href="/blog">Débuter dans le mining</a>
                         </li>
                     </ul>
                 </div>
@@ -128,7 +132,7 @@
                     © {{ 'now' | date('Y') }} minerband. Tous les droits sont réservés.
                 </p>
                 <div class="flex flex-row  align-middle space-x-8 text-2xl text-gray-500 justify-center mt-4">
-                    <a :to="{name: 'contactPage'}">
+                    <a href="/contact">
                         <svg class="h-8 w-8 relative -top-1" fill="currentColor" viewBox="0 0 20 20"
                              xmlns="http://www.w3.org/2000/svg">
                             <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
