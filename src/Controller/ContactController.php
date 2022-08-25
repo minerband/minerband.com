@@ -46,6 +46,7 @@ class ContactController extends AbstractController
                 $emailAdmin = (new TemplatedEmail())
                     ->from('no-reply@minerband.com')
                     ->to('web@omnip.fr')
+                    ->replyTo($form->get('email')->getData())
                     ->subject($subject)
                     ->htmlTemplate('contact/_template_admin.html.twig')
                     ->context([
@@ -60,6 +61,7 @@ class ContactController extends AbstractController
                 $emailClient = (new TemplatedEmail())
                     ->from('no-reply@minerband.com')
                     ->to($form->get('email')->getData())
+                    ->replyTo('web@omnip.fr')
                     ->subject('minerband | Nous avons bien reçu votre message')
                     ->htmlTemplate('contact/_template_client.html.twig')
                     ->context([
