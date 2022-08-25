@@ -30,13 +30,16 @@ class ContactController extends AbstractController
                         $subject = 'Autre';
                         break;
                     case 2:
-                        $subject = 'J\'ai un problème avec le système de connexion/inscription';
+                        $subject = 'J\'ai une demande';
                         break;
                     case 3:
-                        $subject = 'J\'ai un problème avec l\'API';
+                        $subject = 'J\'ai un problème';
                         break;
                     case 4:
-                        $subject = 'Je n\'arrive pas à utiliser le site';
+                        $subject = 'Je souhaite collaborer';
+                        break;
+                    case 5:
+                        $subject = 'Je souhaite contribuer au développement de minerband';
                         break;
                 }
 
@@ -47,7 +50,7 @@ class ContactController extends AbstractController
                     ->htmlTemplate('contact/_template_admin.html.twig')
                     ->context([
                         'subject' => $subject,
-                        'from' => "(".$form->get('email')->getData() . "), " . $form->get('fullname')->getData(),
+                        'from' => "(" . $form->get('email')->getData() . "), " . $form->get('fullname')->getData(),
                         'message' => $form->get('message')->getData(),
                         'date' => date('d/m/Y H:i:s'),
                     ]);
