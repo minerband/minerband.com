@@ -1,5 +1,4 @@
 <template>
-  <navbar/>
   <router-view v-slot="{ Component }">
     <Transition appear>
       <Component :is="Component"/>
