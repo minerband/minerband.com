@@ -22,11 +22,15 @@ class HomepageController extends AbstractController
         $form = $this->createForm(NewsletterType::class, $task);
 
         $form->handleRequest($request);
-        if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->persist($task);
-            $entityManager->flush();
+        if ($form->isSubmitted()) {
+            if ($form->isValid()) {
+                $entityManager->persist($task);
+                $entityManager->flush();
 
-            $this->addFlash('success', 'Votre email a bien été enregistrée !');
+                $this->addFlash('success', 'Votre email a bien été enregistrée !');
+            } else {
+                $this->addFlash('danger', 'Votre adresse mail a déjà été enregistrée');
+            }
             return $this->redirectToRoute('minerband');
         }
 
