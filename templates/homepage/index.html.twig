@@ -1,20 +1,187 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello HomepageController!{% endblock %}
+{% block title %}Minerband - Convertissez votre hash et informez vous sur la crypto !{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+    <div class="space-y-24 py-24">
+        <section id="first-section">
+            <div class="container px-3 mx-auto flex flex-wrap flex-col md:flex-row items-center">
+                <div class="flex flex-col w-full md:w-1/2 justify-center items-start text-center md:text-left space-y-8">
+                    <div class="relative">
+          <span
+                  class="top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-gray-900 opacity-30 font-grandis-bold lowercase text-center w-full md:text-left hidden md:block lg:text-9xl text-8xl font-bold leading-tight absolute">
+          minerband</span>
+                        <h1 class="text-white font-grandis capitalize text-center w-full md:text-left text-5xl md:text-7xl font-bold leading-tight relative z-10">
+                            Calculez la rentabilité de <span
+                                    class="text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-indigo-600 font-grandis-bold">votre PC !</span>
+                        </h1>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+                    </div>
+                    <p class="leading-normal text-lg text-gray-500">
+                        Venez découvrir le logiciel vous permettant de connaître et calculer la rentabilité de votre machine.
+                        Disponible sur toutes les plateformes !
+                    </p>
+                    <div class="pt-5 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-0 text-center justify-center lg:justify-start w-full lg:w-auto lg:space-x-4 relative z-10">
+                        <a :to="{name: 'downloadPage'}"
+                                     class="mx-auto lg:mx-0 lg:mx-0 hover:underline bg-white text-gray-800 font-bold rounded-full py-5 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300">
+                            <div class="inline-flex items-baseline space-x-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 self-center">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                                </svg>
+                                <span>Télécharger l'application</span>
+                            </div>
+                        </a>
+                        <a :to="{name: 'calculatorPage'}"
+                                     class="mx-auto lg:mx-0 lg:mx-0 hover:underline border-white border text-white hover:text-gray-800 hover:bg-white font-bold rounded-full py-5 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300">
+                            <div class="inline-flex items-baseline">
+                                <span class="self-center">Convertir votre hash</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <!--Right Col-->
+                <div class="w-full md:w-1/2 py-6 text-center">
+                    <img class="w-full relative animate-bounce-slow" src="{{ asset('assets/images/cryptomining.svg') }}"
+                         alt="Cartes graphiques minant du Bitcoin"/>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="container px-4 mx-auto m-8">
+                <h2 class="sr-only">Nos applications</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code><a href="{{ 'C:/Users/kelli/Github Desktop/minerband.com/src/Controller/HomepageController.php'|file_link(0) }}">src/Controller/HomepageController.php</a></code></li>
-        <li>Your template at <code><a href="{{ 'C:/Users/kelli/Github Desktop/minerband.com/templates/homepage/index.html.twig'|file_link(0) }}">templates/homepage/index.html.twig</a></code></li>
-    </ul>
-</div>
+                    <div class="md:transform hover:-translate-y-2 duration-200">
+                        <a :to="{name: 'calculatorPage'}">
+                            <div class="bg-gray-900 rounded-xl p-4 grid grid-cols-3 gap-4">
+                                <img src="{{ asset('assets/images/undraw_Calculator_0evy.svg') }}" alt="Calculatrice" class="w-full">
+                                <div class="block col-span-2 space-y-2">
+                                    <h3 class="text-white font-grandis uppercase text-center w-full md:text-left text-lg md:text-xl font-bold leading-tight break-words">
+                                        Convertisseur de hash</h3>
+                                    <p class="leading-tight text-md md:text-lg text-gray-500">Vérifiez la rentabilité de votre matériel en
+                                        temps réel grâce à notre large base de données continuellement actualisée</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="md:transform md:-translate-y-3 hover:-translate-y-5 duration-200 order-first md:order-none">
+                        <a :to="{name: 'downloadPage'}">
+                            <div class="bg-gradient-to-br from-blue-400 to-indigo-600 p-4 rounded-xl grid grid-cols-3 gap-4">
+                                <img src="{{ asset('assets/images/undraw_progressive_app_m-9-ms.svg') }}" alt="Application"
+                                     class="w-full transform md:-translate-y-10">
+                                <div class="block col-span-2 space-y-2">
+                                    <h3 class="text-minerband-dark font-grandis uppercase text-center w-full md:text-left text-lg md:text-xl font-bold leading-tight break-words">
+                                        Application</h3>
+                                    <p class="leading-tight text-md md:text-lg text-gray-800">Téléchargez notre application pour faciliter
+                                        le
+                                        calcul de rentabilité de votre machine !</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="md:transform hover:-translate-y-2 duration-200">
+                        <a :to="{name: 'comparePage'}">
+                            <div class="bg-gray-900 rounded-xl p-4 grid grid-cols-3 gap-4">
+                                <img src="{{ asset('assets/images/undraw_split_testing_l1uw.svg') }}" alt="Comparaison" class="w-full">
+                                <div class="block col-span-2 space-y-2">
+                                    <h3 class="text-white font-grandis uppercase text-center w-full md:text-left text-lg md:text-xl font-bold leading-tight break-words">
+                                        Comparateur de matériel</h3>
+                                    <p class="leading-tight text-md md:text-lg text-gray-500">Comparez la rentabilité et la puissance de
+                                        votre
+                                        matériel par rapport à d'autres composants</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <section class="container mx-auto px-4 py-8 text-center space-y-8 bg-cover bg-no-repeat bg-center bg-opacity-10"
+                 style="background-image: url({{ asset('assets/images/background-newsletter.svg') }})">
+            <p class="my-4 md:text-3xl text-xl leading-tight text-center">
+                Entrez votre email pour commencer gratuitement l'aventure avec minerband
+            </p>
+            <div class="bg-white rounded-lg p-1 block md:flex w-full lg:w-1/3 mx-auto gap-2">
+                <input type="email" class="focus:outline-none bg-transparent text-minerband-dark rounded-r-lg p-3 w-full md:w-3/5"
+                       placeholder="Votre adresse mail">
+                <button class="rounded-md bg-gradient-to-br from-blue-500 to-indigo-700 py-3 px-4 text-white w-full md:w-2/5">
+                    Démarrer avec nous
+                </button>
+            </div>
+        </section>
+        <section>
+            <div class="container px-4 mx-auto space-y-16">
+                <div class="relative w-full">
+       <span
+               class="top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-gray-900 opacity-30 font-grandis-bold lowercase text-center w-full hidden md:block lg:text-9xl text-8xl font-bold leading-tight absolute">
+          actualités</span>
+
+                    <h2 class="text-white font-grandis capitalize text-center w-full text-3xl md:text-5xl font-bold leading-tight relative z-10">
+                        Les dernières <span
+                                class="text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-indigo-600 font-grandis-bold">actualités</span>
+                        crypto !
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-3">
+                    <a
+                            :to="{name: 'singleArticle', params: {slug: article.slug}}"
+                            class="flex w-full bg-cover bg-no-repeat bg-center bg-gray-900 rounded-xl"
+                            :style="`background-image: url('/images/articles/${article.imageName}')`">
+                        <div class="bg-gradient-to-b from-transparent to-minerband-dark p-4 w-full">
+                            <h3 class="bottom-0 mt-24 md:mt-48 text-center font-grandis-bold">Lorem ipsum dolor sit amet.</h3>
+                            <p class="text-center">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consectetur, quos.</p>
+                        </div>
+                    </a>
+                    <a
+                            :to="{name: 'singleArticle', params: {slug: article.slug}}"
+                            class="flex w-full bg-cover bg-no-repeat bg-center bg-gray-900 rounded-xl"
+                            :style="`background-image: url('/images/articles/${article.imageName}')`">
+                        <div class="bg-gradient-to-b from-transparent to-minerband-dark p-4 w-full">
+                            <h3 class="bottom-0 mt-24 md:mt-48 text-center font-grandis-bold">Lorem ipsum dolor sit amet.</h3>
+                            <p class="text-center">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consectetur, quos.</p>
+                        </div>
+                    </a>
+                    <a
+                            :to="{name: 'singleArticle', params: {slug: article.slug}}"
+                            class="flex w-full bg-cover bg-no-repeat bg-center bg-gray-900 rounded-xl"
+                            :style="`background-image: url('/images/articles/${article.imageName}')`">
+                        <div class="bg-gradient-to-b from-transparent to-minerband-dark p-4 w-full">
+                            <h3 class="bottom-0 mt-24 md:mt-48 text-center font-grandis-bold">Lorem ipsum dolor sit amet.</h3>
+                            <p class="text-center">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consectetur, quos.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="justify-center flex">
+                <a :to="{name: 'blogPage'}"
+                             class="bg-indigo-600 text-white mx-auto lg:mx-0 hover:underline font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
+                    Parcourir tous les articles
+                </a>
+            </div>
+        </section>
+        <section class="container mx-auto px-4 text-center space-y-8 md:space-y-16">
+            <div class="relative w-full">
+       <span
+               class="top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-gray-900 opacity-30 font-grandis-bold lowercase text-center w-full hidden md:block lg:text-9xl text-8xl font-bold leading-tight absolute">
+          contact</span>
+                <h2 class="text-white font-grandis capitalize text-center w-full text-3xl md:text-5xl font-bold leading-tight relative z-10">
+                    Une <span
+                            class="text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-indigo-600 font-grandis-bold">question</span> ?
+                </h2>
+            </div>
+            <p class="my-4 md:text-3xl text-xl leading-tight text-center">
+                Si vous souhaitez devenir partenaire de minerband ou contribuer à l'aventure, n'hésitez pas à nous contacter. Nous tenons compte de tous les messages que vous nous envoyez !
+            </p>
+            <a :to="{name: 'contactPage'}">
+                <button
+                        class="mx-auto lg:mx-0 hover:underline bg-white text-gray-800 font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
+                    Nous contacter
+                </button>
+            </a>
+        </section>
+    </div>
 {% endblock %}
