@@ -40,7 +40,7 @@ class ContactController extends AbstractController
                         break;
                 }
 
-                $email = (new TemplatedEmail())
+                $emailAdmin = (new TemplatedEmail())
                     ->from('no-reply@minerband.com')
                     ->to('web@omnip.fr')
                     ->subject($subject)
@@ -52,7 +52,15 @@ class ContactController extends AbstractController
                         'date' => date('d/m/Y H:i:s'),
                     ]);
 
-                $mailer->send($email);
+                $mailer->send($emailAdmin);
+
+                $emailClient = (new TemplatedEmail())
+                    ->from('no-reply@minerband.com')
+                    ->to($form->get('email')->getData())
+                    ->subject($subject)
+                    ->htmlTemplate('contact/_template_client.html.twig');
+
+                $mailer->send($emailClient);
 
                 $this->addFlash('success', 'Votre email a bien été enregistrée !');
             } else {
