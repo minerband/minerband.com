@@ -62,7 +62,7 @@ class NewsletterEmails
 
     public function __toString()
     {
-        return $this->email;
+        return $this->fullname ? $this->fullname." ($this->email)" : $this->email;
     }
 
     public function __construct()
