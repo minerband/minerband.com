@@ -13,7 +13,7 @@ use Symfony\Component\Routing\Annotation\Route;
 class MinerbandController extends AbstractController
 {
     /**
-     * @Route("/{route}", name="minerband_pages", requirements={"route"="^((?!api)(?!contact)(?!images)(?!register)(?!verify)(?!login)(?!logout)(?!_wdt)(?!_profiler)(?!reset-password).)*$"})
+     * @Route("/{route}", name="minerband_pages", requirements={"route"="^((?!api)(?!next)(?!contact)(?!images)(?!register)(?!verify)(?!login)(?!logout)(?!_wdt)(?!_profiler)(?!reset-password).)*$"})
      */
     public function index(EntityManagerInterface $entityManager, Request $request, string $route = ''): Response
     {
