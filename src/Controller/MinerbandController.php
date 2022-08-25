@@ -10,7 +10,6 @@ use Symfony\Component\Routing\Annotation\Route;
 class MinerbandController extends AbstractController
 {
     /**
-     * @Route("/", name="minerband")
      * @Route("/{route}", name="minerband_pages", requirements={"route"="^((?!api)(?!images)(?!register)(?!verify)(?!login)(?!logout)(?!_wdt)(?!_profiler)(?!reset-password).)*$"})
      */
     public function index(Request $request, string $route = ''): Response
