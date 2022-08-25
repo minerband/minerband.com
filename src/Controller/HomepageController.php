@@ -2,7 +2,9 @@
 
 namespace App\Controller;
 
+use App\Entity\NewsletterEmails;
 use App\Form\NewsletterType;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -13,26 +15,23 @@ class HomepageController extends AbstractController
     /**
      * @Route("/", name="minerband")
      */
-    public function index(Request $request): Response
+    public function index(Request $request, EntityManagerInterface $entityManager): Response
     {
-        $task = new NewsletterType();
+        $task = new NewsletterEmails();
 
         $form = $this->createForm(NewsletterType::class, $task);
 
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            // $form->getData() holds the submitted values
-            // but, the original `$task` variable has also been updated
-            $task = $form->getData();
-
-            // ... perform some action, such as saving the task to the database
+            $entityManager->persist($task);
+            $entityManager->flush();
 
             $this->addFlash('success', 'Votre email a bien été enregistrée !');
             return $this->redirectToRoute('minerband');
         }
 
         return $this->render('homepage/index.html.twig', [
-            'form' => $form,
+            'newsletterEmail' => $form->createView(),
         ]);
     }
 }
