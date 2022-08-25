@@ -70,9 +70,9 @@ class ContactController extends AbstractController
 
                 $mailer->send($emailClient);
 
-                $this->addFlash('success', 'Votre email a bien été enregistrée !');
+                $this->addFlash('success', 'Votre message a bien été envoyé !');
             } else {
-                $this->addFlash('danger', 'Votre adresse mail a déjà été enregistrée');
+                $this->addFlash('danger', 'Il y a eu un problème lors de l\'envoi de votre message');
             }
             return $this->redirect($_SERVER['REQUEST_URI']);
         }
