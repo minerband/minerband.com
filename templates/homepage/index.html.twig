@@ -35,7 +35,7 @@
                                 <span class="hidden group-hover:block">Disponible bientôt</span>
                             </div>
                         </div>
-                        <a :to="{name: 'calculatorPage'}"
+                        <a href="/calculator"
                            class="mx-auto lg:mx-0 lg:mx-0 hover:underline border-white border text-white hover:text-gray-800 hover:bg-white font-bold rounded-full py-5 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300">
                             <div class="inline-flex items-baseline">
                                 <span class="self-center">Convertir votre hash</span>
@@ -54,9 +54,8 @@
             <div class="container px-4 mx-auto m-8">
                 <h2 class="sr-only">Nos applications</h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-
                     <div class="md:transform hover:-translate-y-2 duration-200">
-                        <a :to="{name: 'calculatorPage'}">
+                        <a href="/calculator">
                             <div class="bg-gray-900 rounded-xl p-4 grid grid-cols-3 gap-4">
                                 <img src="{{ asset('assets/images/undraw_Calculator_0evy.svg') }}" alt="Calculatrice"
                                      class="w-full">
@@ -70,9 +69,8 @@
                             </div>
                         </a>
                     </div>
-
                     <div class="md:transform md:-translate-y-3 hover:-translate-y-5 duration-200 order-first md:order-none">
-                        <a :to="{name: 'downloadPage'}">
+                        <div>
                             <div class="bg-gradient-to-br from-blue-400 to-indigo-600 p-4 rounded-xl grid grid-cols-3 gap-4">
                                 <img src="{{ asset('assets/images/undraw_progressive_app_m-9-ms.svg') }}"
                                      alt="Application"
@@ -86,11 +84,10 @@
                                         calcul de rentabilité de votre machine !</p>
                                 </div>
                             </div>
-                        </a>
+                        </div>
                     </div>
-
                     <div class="md:transform hover:-translate-y-2 duration-200">
-                        <a :to="{name: 'comparePage'}">
+                        <a href="/compare">
                             <div class="bg-gray-900 rounded-xl p-4 grid grid-cols-3 gap-4">
                                 <img src="{{ asset('assets/images/undraw_split_testing_l1uw.svg') }}" alt="Comparaison"
                                      class="w-full">
@@ -174,7 +171,7 @@
                 </div>
             </div>
             <div class="justify-center flex">
-                <a :to="{name: 'blogPage'}"
+                <a href="/blog"
                    class="bg-indigo-600 text-white mx-auto lg:mx-0 hover:underline font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
                     Parcourir tous les articles
                 </a>
@@ -195,7 +192,7 @@
                 Si vous souhaitez devenir partenaire de minerband ou contribuer à l'aventure, n'hésitez pas à nous
                 contacter. Nous tenons compte de tous les messages que vous nous envoyez !
             </p>
-            <a :to="{name: 'contactPage'}">
+            <a href="/contact">
                 <button
                         class="mx-auto lg:mx-0 hover:underline bg-white text-gray-800 font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
                     Nous contacter
