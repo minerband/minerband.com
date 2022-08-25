@@ -5,6 +5,7 @@ namespace App\Entity;
 use ApiPlatform\Core\Annotation\ApiResource;
 use App\Repository\NewsletterEmailsRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Annotation\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
@@ -15,6 +16,11 @@ use Symfony\Component\Validator\Constraints as Assert;
  *     itemOperations={},
  *     denormalizationContext={"groups"={"newsletteremails:write"}}
  * )
+ * @UniqueEntity(
+ * fields={"email"},
+ * errorPath="email",
+ * message="It appears you have already registered with this email."
+ *)
  */
 class NewsletterEmails
 {
@@ -26,9 +32,10 @@ class NewsletterEmails
     private $id;
 
     /**
-     * @ORM\Column(type="string", length=255)
+     * @ORM\Column(type="string", length=255, unique=true)
      * @Groups("newsletteremails:write")
      * @Assert\NotBlank()
+     * @Assert\Email()
      */
     private $email;
 
@@ -64,7 +71,7 @@ class NewsletterEmails
 
     public function __toString()
     {
-        return $this->fullname ? $this->fullname." ($this->email)" : $this->email;
+        return $this->fullname ? $this->fullname . " ($this->email)" : $this->email;
     }
 
     public function __construct()
