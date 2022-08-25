@@ -4,6 +4,7 @@ namespace App\Form;
 
 use App\Entity\NewsletterEmails;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -12,13 +13,7 @@ class NewsletterType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('email')
-            ->add('createdAt')
-            ->add('fullname')
-            ->add('date_of_birth')
-            ->add('country')
-            ->add('how_they_know_us')
-            ->add('phone')
+            ->add('email', EmailType::class)
         ;
     }
 
