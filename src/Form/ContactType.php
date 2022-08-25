@@ -37,9 +37,10 @@ class ContactType extends AbstractType
                     'class' => 'w-full bg-white bg-opacity-10 rounded border border-gray-300 focus:border-white focus:bg-opacity-70 text-base outline-none text-gray-300 focus:text-gray-900 p-3 leading-8 transition-colors duration-200 ease-in-out',
                 ),
                 'choices' => [
-                    'J\'ai un problème avec le système de connexion/inscription' => 2,
-                    'J\'ai un problème avec l\'API' => 3,
-                    'Je n\'arrive pas à utiliser le site' => 4,
+                    'J\'ai une demande' => 2,
+                    'J\'ai un problème' => 3,
+                    'Je souhaite collaborer' => 4,
+                    'Je souhaite contribuer au développement de minerband' => 5,
                     'Autre' => 1,
                 ],
             ))
