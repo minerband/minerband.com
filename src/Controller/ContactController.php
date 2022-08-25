@@ -2,19 +2,65 @@
 
 namespace App\Controller;
 
+use App\Form\ContactType;
+use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
+use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Routing\Annotation\Route;
 
 class ContactController extends AbstractController
 {
     /**
      * @Route("/contact", name="app_contact")
+     * @throws TransportExceptionInterface
      */
-    public function index(): Response
+    public function index(MailerInterface $mailer, Request $request): Response
     {
+        $form = $this->createForm(ContactType::class);
+
+        $form->handleRequest($request);
+        if ($form->isSubmitted()) {
+            if ($form->isValid()) {
+                switch ($form->get('subject')->getData()) {
+                    default:
+                    case 1:
+                        $subject = 'Autre';
+                        break;
+                    case 2:
+                        $subject = 'J\'ai un problème avec le système de connexion/inscription';
+                        break;
+                    case 3:
+                        $subject = 'J\'ai un problème avec l\'API';
+                        break;
+                    case 4:
+                        $subject = 'Je n\'arrive pas à utiliser le site';
+                        break;
+                }
+
+                $email = (new TemplatedEmail())
+                    ->from('no-reply@minerband.com')
+                    ->to('web@omnip.fr')
+                    ->subject($subject)
+                    ->htmlTemplate('contact/_template_admin.html.twig')
+                    ->context([
+                        'expiration_date' => new \DateTime('+7 days'),
+                        'username' => 'foo',
+                    ]);
+
+                $mailer->send($email);
+
+                $this->addFlash('success', 'Votre email a bien été enregistrée !');
+            } else {
+                $this->addFlash('danger', 'Votre adresse mail a déjà été enregistrée');
+            }
+            return $this->redirect($_SERVER['REQUEST_URI']);
+        }
+
         return $this->render('contact/index.html.twig', [
-            'controller_name' => 'ContactController',
+            'contactForm' => $form->createView(),
         ]);
     }
 }
