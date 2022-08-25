@@ -1,4 +1,4 @@
-{% if app.request.get('_route') != 'minerband' %}
+{% if app.request.get('_route') == 'minerband_pages' %}
     {% include '_includes/_newsletter.html.twig' %}
 {% endif %}
 
