@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-24 py-24 article">
+  <div class="space-y-24 py-24">
     <div
         class="container px-4 mx-auto space-y-16 pt-12"
         v-if="!loading"
@@ -27,7 +27,7 @@
               </div>
             </div>
 
-            <div class="col-span-2 w-full mx-auto space-y-4" id="content">
+            <div class="col-span-2 w-full mx-auto space-y-4 article" id="content">
               <p class="md:text-justify text-left text-xl"
                  v-html="articleDesc"
               >
