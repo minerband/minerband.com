@@ -18,28 +18,64 @@ use App\Entity\Coin;
 use App\Entity\Pool;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
 use Symfony\UX\Chartjs\Model\Chart;
 
 class DashboardController extends AbstractDashboardController
 {
-
-    private ChartBuilderInterface $chartBuilder;
-
-    public function __construct(ChartBuilderInterface $chartBuilder)
+    #[IsGranted('ROLE_ADMIN')]
+    #[Route('/admin', name: 'admin')]
+    public function index(ChartBuilderInterface $chartBuilder = null): Response
     {
-        $this->chartBuilder = $chartBuilder;
+        assert(null !== $chartBuilder);
+
+        return $this->render('admin/my-dashboard.html.twig', [
+            'chart' => $this->createChart($chartBuilder),
+        ]);
     }
 
-    private function createChart(): Chart
+    public function configureDashboard(): Dashboard
     {
-        $chart = $this->chartBuilder->createChart(Chart::TYPE_LINE);
+        return Dashboard::new()
+            ->setTitle('Minerband Com');
+    }
+
+    public function configureMenuItems(): iterable
+    {
+        return [
+            MenuItem::linkToDashboard('Dashboard', 'fa fa-dashboard'),
+        ];
+    }
+
+    public function configureActions(): Actions
+    {
+        return parent::configureActions()
+            ->add(Crud::PAGE_INDEX, Action::DETAIL)
+            ->update(Crud::PAGE_DETAIL, Action::EDIT, static function (Action $action) {
+                return $action->setIcon('fa fa-edit');
+            })
+            ->update(Crud::PAGE_DETAIL, Action::INDEX, static function (Action $action) {
+                return $action->setIcon('fa fa-list');
+            });
+    }
+
+    public function configureAssets(): Assets
+    {
+        return parent::configureAssets()
+            ->addWebpackEncoreEntry('admin');
+    }
+
+    private function createChart(ChartBuilderInterface $chartBuilder): Chart
+    {
+        $chart = $chartBuilder->createChart(Chart::TYPE_LINE);
         $chart->setData([
             'labels' => ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
             'datasets' => [
@@ -51,6 +87,7 @@ class DashboardController extends AbstractDashboardController
                 ],
             ],
         ]);
+
         $chart->setOptions([
             'scales' => [
                 'y' => [
@@ -59,12 +96,7 @@ class DashboardController extends AbstractDashboardController
                 ],
             ],
         ]);
-        return $chart;
-    }
 
-    /**
-     * @Route("/admin", name="admin")
-     */
     public function index(): Response
     {
         return $this->render('admin/my-dashboard.html.twig', [
@@ -134,5 +166,6 @@ class DashboardController extends AbstractDashboardController
             MenuItem::linkToLogout('Logout', 'fa fa-exit'),
         ];
         // yield MenuItem::linkToCrud('The Label', 'fas fa-list', EntityClass::class);
+        return $chart;
     }
 }
