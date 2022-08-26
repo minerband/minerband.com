@@ -6,7 +6,7 @@ import axios from 'axios';
 export function fetchArticles() {
     return axios({
         method: 'get',
-        url: '/api/articles',
+        url: 'http://localhost:8080/https://coinjournal.net/fr/actualites/feed/',
     });
 }
 
