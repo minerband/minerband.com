@@ -18,6 +18,7 @@ class NewsletterAdvancedType extends AbstractType
         $builder
             ->add('fullname', TextType::class, array(
                 'label' => 'Votre prénom',
+                'required' => false,
                 'attr' => array(
                     'class' => 'bg-white rounded-lg focus:outline-none text-minerband-dark p-4 w-full',
                     'placeholder' => 'Votre prénom'
@@ -33,6 +34,7 @@ class NewsletterAdvancedType extends AbstractType
             ))
             ->add('phone', TelType::class, array(
                 'label' => 'Votre numéro de téléphone',
+                'required' => false,
                 'attr' => array(
                     'class' => 'bg-white rounded-lg focus:outline-none text-minerband-dark p-4 w-full',
                     'placeholder' => 'Votre numéro de téléphone'
@@ -45,10 +47,12 @@ class NewsletterAdvancedType extends AbstractType
                     'placeholder' => 'Comment vous nous avez connu ?'
                 ),
                 'choices' => [
-                    'J\'ai une demande' => 2,
-                    'J\'ai un problème' => 3,
-                    'Je souhaite collaborer' => 4,
-                    'Je souhaite contribuer au développement de minerband' => 5,
+                    'Un ami m\'a parlé de minerband' => 2,
+                    'J\'ai vu une publicité minerband' => 3,
+                    'Sur un blog/forum de cryptomonnaie ou Web 3.0' => 4,
+                    'Via les réseaux sociaux (Facebook, Instagram, Snapchat, ...)' => 5,
+                    'Via un moteur de recherche (Google, Bing, Yahoo, ...)' => 6,
+                    'Par hasard' => 7,
                     'Autre' => 1,
                 ],
             ))
