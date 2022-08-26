@@ -122,13 +122,19 @@ class DashboardController extends AbstractDashboardController
     {
         $chart = $chartBuilder->createChart(Chart::TYPE_LINE);
         $chart->setData([
-            'labels' => ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+            'labels' => ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'],
             'datasets' => [
                 [
-                    'label' => 'My First dataset',
-                    'backgroundColor' => 'rgb(255, 99, 132)',
-                    'borderColor' => 'rgb(255, 99, 132)',
+                    'label' => '2022',
+                    'backgroundColor' => '#6BC4CA',
+                    'borderColor' => '#6BC4CA',
                     'data' => [0, 10, 5, 2, 20, 30, 45],
+                ],
+                [
+                    'label' => '2021',
+                    'backgroundColor' => '#422665',
+                    'borderColor' => '#422665',
+                    'data' => [10, 5, 2, 16, 17, 30, 45],
                 ],
             ],
         ]);
@@ -136,10 +142,15 @@ class DashboardController extends AbstractDashboardController
         $chart->setOptions([
             'scales' => [
                 'y' => [
-                    'suggestedMin' => 0,
-                    'suggestedMax' => 100,
+                    'beginAtZero' => true,
                 ],
             ],
+            'plugins' => [
+                'title' => [
+                    'display' => true,
+                    'text' => 'Utilisateurs inscrits'
+                ]
+            ]
         ]);
 
         return $chart;
