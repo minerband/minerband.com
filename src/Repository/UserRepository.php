@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\Exception;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\Security\Core\Exception\UnsupportedUserException;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
@@ -56,6 +57,26 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         $this->add($user, true);
     }
 
+    public function countByMonth()
+    {
+        $qb = $this->createQueryBuilder('p')
+            ->select('COUNT(u.id), MONTH(u.createdAt) as elouan')
+            ->from('App\Entity\User', 'u')
+            ->where("YEAR(u.createdAt) = '2022'")
+            ->groupBy("elouan");
+
+        $query = $qb->getQuery();
+
+        dd($query->execute());
+
+//        $conn = $this->getEntityManager();
+//
+////        $sql = "SELECT CONCAT(YEAR(p.created_at), '-', MONTH(p.created_at)) AS month, COUNT(p.id) AS total FROM user AS p GROUP BY YEAR(p.created_at), MONTH(p.created_at)";
+//        $sql = "SELECT COUNT(created_at) WHERE YEAR(created_at) = '2022' GROUP BY MONTH(created_at);";
+//        $stmt = $conn->createQuery($sql);
+//
+//        dd($stmt->getResult());
+    }
 //    /**
 //     * @return User[] Returns an array of User objects
 //     */
