@@ -62,15 +62,16 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
      */
     public function countByMonth($year, $month)
     {
+
+
         $qb = $this->createQueryBuilder('p')
-            ->select('COUNT(u.id)')
-            ->from('App\Entity\User', 'u')
-            ->where("YEAR(u.createdAt) = $year")
-            ->andWhere("MONTH(u.createdAt) = $month")
+            ->select('COUNT(p.id)')
+            ->where("YEAR(p.createdAt) = $year")
+            ->andWhere("MONTH(p.createdAt) = $month")
             ->getQuery()
             ->getOneOrNullResult();
-
-        return $qb[1] / 7;
+        
+        return $qb[1];
 
 
 //        $qb = $this->createQueryBuilder('p')
