@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-24 py-24">
+  <div class="space-y-24 py-24 article">
     <div
         class="container px-4 mx-auto space-y-16 pt-12"
         v-if="!loading"

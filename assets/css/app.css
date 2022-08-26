@@ -8,13 +8,13 @@
     background-size: 7.07px 7.07px;
 }
 
-.go-up {
+.go-up, .article a {
     text-decoration: none;
     position: relative;
     z-index: 1;
 }
 
-.go-up:after {
+.go-up:after, .article a:after {
     content: '';
     position: absolute;
     z-index: -1;
@@ -26,7 +26,7 @@
     background-color: #4F46E5
 }
 
-.go-up:hover:after {
+.go-up:hover:after, .article a:hover:after {
     top: 0;
 }
 
