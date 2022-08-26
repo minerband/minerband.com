@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\NewsletterEmails;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -37,6 +38,20 @@ class NewsletterEmailsRepository extends ServiceEntityRepository
         if ($flush) {
             $this->getEntityManager()->flush();
         }
+    }
+
+    /**
+     * @throws NonUniqueResultException
+     */
+    public function countByMonth($month)
+    {
+        $qb = $this->createQueryBuilder('p')
+            ->select('COUNT(p.id)')
+            ->where("MONTH(p.createdAt) = $month")
+            ->getQuery()
+            ->getOneOrNullResult();
+
+        return $qb[1];
     }
 
 //    /**
