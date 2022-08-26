@@ -56,9 +56,9 @@ class DashboardController extends AbstractDashboardController
                 MenuItem::linkToCrud('Tous les utilisateurs', 'fa fa-users', User::class),
                 MenuItem::linkToCrud('Ajouter un nouvel utilisateur', 'fa fa-plus', User::class)
                     ->setAction('new'),
-                MenuItem::linkToCrud('Profil', 'fa fa-user', User::class)
-                    ->setAction('detail')
-                    ->setEntityId($this->get('security.token_storage')->getToken()->getUser()->getId()),
+//                MenuItem::linkToCrud('Profil', 'fa fa-user', User::class)
+//                    ->setAction('detail')
+//                    ->setEntityId($this->getUser()->getUserIdentifier()),
             ]),
 
 
