@@ -26,6 +26,8 @@
 import {fetchArticles} from "../../services/articles";
 import ArticleContainer from "../../components/articles/articleContainer";
 
+const {XMLParser} = require("fast-xml-parser");
+
 export default {
   name: "blog",
   components: {ArticleContainer},
@@ -41,15 +43,19 @@ export default {
   methods: {
     async loadArticles() {
       this.loading = true;
-      let response;
+      let response, articlesOutput;
       try {
         response = await fetchArticles();
+
+        const parser = new XMLParser();
+        articlesOutput = parser.parse(response.data);
+
         this.loading = false;
       } catch (e) {
         this.loading = false;
         return;
       }
-      this.articles = response.data['hydra:member'];
+      this.articles = articlesOutput.rss.channel.item;
     },
   },
 }
