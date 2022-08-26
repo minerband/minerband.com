@@ -3,12 +3,30 @@
 {% block content_title %}{% endblock %}
 
 {% block main %}
-    <div class="flex">
-        <div class="w-full md:w-1/2">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
             {{ render_chart(registeredUsersChart) }}
+            <div class="space-y-4">
+                <h2 class="text-3xl font-black">Les 10 derniers utilisateurs inscrits</h2>
+                <div class="space-y-1">
+                    {% for email in usersLast %}
+                        <p>{{ email.email }} ({{ email.username }})
+                            à {{ email.createdAt|date('d/m/Y \à H:i:s') }}</p>
+                    {% endfor %}
+                </div>
+            </div>
         </div>
-        <div class="w-full md:w-1/2">
+        <div>
             {{ render_chart(newsletterChart) }}
+            <div class="space-y-4">
+                <h2 class="text-3xl font-black">Les 10 derniers inscrits à la newsletter</h2>
+                <div class="space-y-1">
+                    {% for email in newsletterLast %}
+                        <p>{{ email.email }} {% if email.fullname is not empty %}({{ email.fullname }}){% endif %}
+                            à {{ email.createdAt|date('d/m/Y \à H:i:s') }}</p>
+                    {% endfor %}
+                </div>
+            </div>
         </div>
     </div>
 {% endblock %}

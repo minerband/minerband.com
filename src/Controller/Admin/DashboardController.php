@@ -43,7 +43,19 @@ class DashboardController extends AbstractDashboardController
 
         return $this->render('admin/my-dashboard.html.twig', [
             'registeredUsersChart' => $this->userChart($chartBuilder, $userRepository),
+            'usersLast' => $userRepository->findBy(
+                array(),
+                array('id' => 'DESC'),
+                10,
+                0
+            ),
             'newsletterChart' => $this->newsletterChart($chartBuilder, $newsletterEmailsRepository),
+            'newsletterLast' => $newsletterEmailsRepository->findBy(
+                array(),
+                array('id' => 'DESC'),
+                10,
+                0
+            ),
         ]);
     }
 
@@ -171,6 +183,7 @@ class DashboardController extends AbstractDashboardController
 
         return $chart;
     }
+
     private function newsletterChart(ChartBuilderInterface $chartBuilder, NewsletterEmailsRepository $newsletterEmailsRepository): Chart
     {
         $currentYear = [];
