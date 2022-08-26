@@ -3,7 +3,12 @@
 {% block content_title %}{% endblock %}
 
 {% block main %}
-    <div class="w-full md:w-1/2">
-        {{ render_chart(registeredUsersChart) }}
+    <div class="flex">
+        <div class="w-full md:w-1/2">
+            {{ render_chart(registeredUsersChart) }}
+        </div>
+        <div class="w-full md:w-1/2">
+            {{ render_chart(newsletterChart) }}
+        </div>
     </div>
 {% endblock %}

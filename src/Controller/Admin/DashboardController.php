@@ -16,6 +16,7 @@ use App\Entity\BlogArticleStatus;
 use App\Entity\BlogArticleComment;
 use App\Entity\Coin;
 use App\Entity\Pool;
+use App\Repository\NewsletterEmailsRepository;
 use App\Repository\UserRepository;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
@@ -34,13 +35,15 @@ class DashboardController extends AbstractDashboardController
 {
     #[IsGranted('ROLE_ADMIN')]
     #[Route('/admin', name: 'admin')]
-    public function index(ChartBuilderInterface $chartBuilder = null, UserRepository $userRepository = null): Response
+    public function index(ChartBuilderInterface $chartBuilder = null, UserRepository $userRepository = null, NewsletterEmailsRepository $newsletterEmailsRepository = null): Response
     {
         assert(null !== $chartBuilder);
         assert(null !== $userRepository);
+        assert(null !== $newsletterEmailsRepository);
 
         return $this->render('admin/my-dashboard.html.twig', [
-            'registeredUsersChart' => $this->createChart($chartBuilder, $userRepository),
+            'registeredUsersChart' => $this->userChart($chartBuilder, $userRepository),
+            'newsletterChart' => $this->newsletterChart($chartBuilder, $newsletterEmailsRepository),
         ]);
     }
 
@@ -120,7 +123,7 @@ class DashboardController extends AbstractDashboardController
             ->addWebpackEncoreEntry('admin');
     }
 
-    private function createChart(ChartBuilderInterface $chartBuilder, UserRepository $userRepository): Chart
+    private function userChart(ChartBuilderInterface $chartBuilder, UserRepository $userRepository): Chart
     {
         $currentYear = [];
         $lastYear = [];
@@ -162,6 +165,46 @@ class DashboardController extends AbstractDashboardController
                 'title' => [
                     'display' => true,
                     'text' => 'Utilisateurs inscrits'
+                ]
+            ]
+        ]);
+
+        return $chart;
+    }
+    private function newsletterChart(ChartBuilderInterface $chartBuilder, NewsletterEmailsRepository $newsletterEmailsRepository): Chart
+    {
+        $currentYear = [];
+
+        for ($i = 1; $i <= 12; $i++) {
+            $currentYear[] += $newsletterEmailsRepository->countByMonth($i);
+        }
+
+        $chart = $chartBuilder->createChart(Chart::TYPE_LINE);
+        $chart->setData([
+            'labels' => ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'],
+            'datasets' => [
+                [
+                    'label' => '2022',
+                    'backgroundColor' => '#6BC4CA',
+                    'borderColor' => '#6BC4CA',
+                    'data' => $currentYear,
+                ],
+            ],
+        ]);
+
+        $chart->setOptions([
+            'scales' => [
+                'y' => [
+                    'beginAtZero' => true,
+                    'ticks' => [
+                        'stepSize' => 1
+                    ]
+                ],
+            ],
+            'plugins' => [
+                'title' => [
+                    'display' => true,
+                    'text' => 'Inscriptions à la Newsletter'
                 ]
             ]
         ]);
