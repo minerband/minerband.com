@@ -13,6 +13,7 @@
           class="flex w-full"
           v-for="(article, index) in articles"
           v-show="!loading"
+          :article-key="index"
           :key="index"
           :article="article"
       />
@@ -24,6 +25,7 @@
 import Loading from "@/vue/components/loading";
 import ArticleCard from "@/vue/components/articles/articleCard";
 import {fetchArticles} from "@/vue/services/articles";
+import {XMLParser} from "fast-xml-parser";
 
 export default {
   name: "articleSidebar",
@@ -43,15 +45,19 @@ export default {
   methods: {
     async loadArticles() {
       this.loading = true;
-      let response;
+      let response, articlesOutput;
       try {
         response = await fetchArticles();
+
+        const parser = new XMLParser();
+        articlesOutput = parser.parse(response.data);
+
         this.loading = false;
       } catch (e) {
         this.loading = false;
         return;
       }
-      this.articles = response.data["hydra:member"];
+      this.articles = articlesOutput.rss.channel.item;
     },
   },
 }
