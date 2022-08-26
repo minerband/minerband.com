@@ -4,8 +4,8 @@
       class="bg-cover bg-no-repeat bg-center bg-gray-900 rounded-xl"
       :style="`background-image: url('${articleInfo.img.src}')`">
     <div class="bg-gradient-to-b from-transparent to-minerband-dark p-4 w-full">
-      <h3 class="bottom-0 mt-24 md:mt-48 text-center font-grandis-bold">{{ article.title }}</h3>
-      <p class="text-center">{{ articleInfo.p[0] }}</p>
+      <h3 class="bottom-0 mt-24 md:mt-48 text-center font-grandis-bold" v-html="article.title"></h3>
+      <p class="text-center" v-html="articleInfo.p[0]"></p>
     </div>
   </router-link>
 </template>
