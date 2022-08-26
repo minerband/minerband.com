@@ -4,7 +4,7 @@ namespace App\Repository;
 
 use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\DBAL\Exception;
+use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\Security\Core\Exception\UnsupportedUserException;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
@@ -57,17 +57,32 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         $this->add($user, true);
     }
 
-    public function countByMonth()
+    /**
+     * @throws NonUniqueResultException
+     */
+    public function countByMonth($year, $month)
     {
         $qb = $this->createQueryBuilder('p')
-            ->select('COUNT(u.id), MONTH(u.createdAt) as elouan')
+            ->select('COUNT(u.id)')
             ->from('App\Entity\User', 'u')
-            ->where("YEAR(u.createdAt) = '2022'")
-            ->groupBy("elouan");
+            ->where("YEAR(u.createdAt) = $year")
+            ->andWhere("MONTH(u.createdAt) = $month")
+            ->getQuery()
+            ->getOneOrNullResult();
 
-        $query = $qb->getQuery();
+        return $qb[1] / 7;
 
-        dd($query->execute());
+
+//        $qb = $this->createQueryBuilder('p')
+//            ->select('COUNT(u.id), MONTH(u.createdAt) as elouan')
+//            ->from('App\Entity\User', 'u')
+//            ->where("YEAR(u.createdAt) = '2022'")
+//            ->groupBy("elouan");
+//
+//        $query = $qb->getQuery();
+//
+//        dd($query->execute());
+
 
 //        $conn = $this->getEntityManager();
 //
