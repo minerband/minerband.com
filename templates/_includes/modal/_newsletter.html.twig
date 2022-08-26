@@ -1,5 +1,5 @@
 <div id="newsletter-modal" tabindex="-1"
-     class="overflow-y-auto overflow-x-hidden fixed z-50 w-full inset-0 h-modal h-full justify-center items-center flex bg-minerband/50"
+     class="overflow-y-auto overflow-x-hidden hidden z-50 w-full inset-0 h-modal h-full justify-center items-center flex bg-minerband/50"
      aria-modal="true" role="dialog">
     <div class="relative p-4 w-full max-w-md h-auto">
         <div class="relative rounded-lg shadow bg-slate-900">
@@ -55,7 +55,29 @@
 <script>
     let newsletterModal = document.getElementById('newsletter-modal');
 
+    window.onload = function () {
+        if (getCookie('popupSignup') !== 'hidden' || getCookie('popupSignup') == null) {
+            newsletterModal.classList.replace('hidden', 'fixed');
+        }
+    }
     function closeModal() {
         newsletterModal.classList.toggle('hidden')
+        document.cookie = "popupNewsletter=hidden";
+    }
+
+    function getCookie(cname) {
+        let name = cname + "=";
+        let decodedCookie = decodeURIComponent(document.cookie);
+        let ca = decodedCookie.split(';');
+        for (let i = 0; i < ca.length; i++) {
+            let c = ca[i];
+            while (c.charAt(0) === ' ') {
+                c = c.substring(1);
+            }
+            if (c.indexOf(name) === 0) {
+                return c.substring(name.length, c.length);
+            }
+        }
+        return "";
     }
 </script>
