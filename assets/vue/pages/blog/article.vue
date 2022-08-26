@@ -11,9 +11,8 @@
 
         <h1 class="text-white font-grandis capitalize text-center w-full text-3xl md:text-5xl font-bold leading-tight relative z-10">
           <span
-              class="break-all text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-indigo-600 font-grandis-bold">{{
-              article.title
-            }}</span>
+              class="break-all text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-indigo-600 font-grandis-bold"
+              v-html="article.title"></span>
         </h1>
       </div>
 
