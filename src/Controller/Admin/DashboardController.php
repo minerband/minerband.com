@@ -16,6 +16,7 @@ use App\Entity\BlogArticleStatus;
 use App\Entity\BlogArticleComment;
 use App\Entity\Coin;
 use App\Entity\Pool;
+use App\Repository\UserRepository;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
@@ -33,12 +34,13 @@ class DashboardController extends AbstractDashboardController
 {
     #[IsGranted('ROLE_ADMIN')]
     #[Route('/admin', name: 'admin')]
-    public function index(ChartBuilderInterface $chartBuilder = null): Response
+    public function index(ChartBuilderInterface $chartBuilder = null, UserRepository $userRepository = null): Response
     {
         assert(null !== $chartBuilder);
+        assert(null !== $userRepository);
 
         return $this->render('admin/my-dashboard.html.twig', [
-            'registeredUsersChart' => $this->createChart($chartBuilder),
+            'registeredUsersChart' => $this->createChart($chartBuilder, $userRepository),
         ]);
     }
 
@@ -118,8 +120,16 @@ class DashboardController extends AbstractDashboardController
             ->addWebpackEncoreEntry('admin');
     }
 
-    private function createChart(ChartBuilderInterface $chartBuilder): Chart
+    private function createChart(ChartBuilderInterface $chartBuilder, UserRepository $userRepository): Chart
     {
+        $currentYear = [];
+        $lastYear = [];
+
+        for ($i = 1; $i <= 12; $i++) {
+            $currentYear[] += $userRepository->countByMonth(2022, $i);
+            $lastYear[] += $userRepository->countByMonth(2021, $i);
+        }
+
         $chart = $chartBuilder->createChart(Chart::TYPE_LINE);
         $chart->setData([
             'labels' => ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'],
@@ -128,13 +138,13 @@ class DashboardController extends AbstractDashboardController
                     'label' => '2022',
                     'backgroundColor' => '#6BC4CA',
                     'borderColor' => '#6BC4CA',
-                    'data' => [0, 10, 5, 2, 20, 30, 45],
+                    'data' => $currentYear,
                 ],
                 [
                     'label' => '2021',
                     'backgroundColor' => '#422665',
                     'borderColor' => '#422665',
-                    'data' => [10, 5, 2, 16, 17, 30, 45],
+                    'data' => $lastYear,
                 ],
             ],
         ]);
@@ -143,6 +153,9 @@ class DashboardController extends AbstractDashboardController
             'scales' => [
                 'y' => [
                     'beginAtZero' => true,
+                    'ticks' => [
+                        'stepSize' => 1
+                    ]
                 ],
             ],
             'plugins' => [
