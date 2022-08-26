@@ -38,7 +38,7 @@ class DashboardController extends AbstractDashboardController
         assert(null !== $chartBuilder);
 
         return $this->render('admin/my-dashboard.html.twig', [
-            'chart' => $this->createChart($chartBuilder),
+            'registeredUsersChart' => $this->createChart($chartBuilder),
         ]);
     }
 
