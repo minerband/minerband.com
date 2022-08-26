@@ -62,6 +62,7 @@ class NextController extends AbstractController
 
         return $this->render('next/index.html.twig', [
             'newsletterEmail' => $form->createView(),
+            'newsletterEmailModal' => $form->createView(),
         ]);
     }
 }
