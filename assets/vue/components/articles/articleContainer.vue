@@ -12,6 +12,7 @@
         v-for="(article, index) in articles"
         v-show="!loading"
         :key="index"
+        :article-key="index"
         :article="article"
     />
   </div>
