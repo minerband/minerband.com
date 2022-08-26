@@ -30,17 +30,17 @@
 
             <div class="col-span-2 w-full mx-auto space-y-4" id="content">
               <p class="md:text-justify text-left text-xl"
+                 v-html="articleDesc"
               >
-                {{ content[0] }}
               </p>
               <figure>
-                <img :src="`/images/articles/${article.imageName}`"
-                     :alt="`L'image de ${article.title}`"
+                <img :src="`${this.articleInfo.img.src}`"
+                     :alt="`L'image de l'article`"
                      class="w-full rounded-xl h-96 object-cover">
               </figure>
               <p class="md:text-justify text-left text-xl"
+                 v-html="content[1]"
               >
-                {{ content[1] }}
               </p>
             </div>
 
@@ -55,8 +55,9 @@
 </template>
 
 <script>
-import {fetchSingleArticle} from "../../services/articles";
+import {fetchArticles, fetchSingleArticle} from "../../services/articles";
 import ArticleSidebar from "@/vue/components/articles/articleSidebar";
+import {XMLParser} from "fast-xml-parser";
 
 export default {
   name: "article",
@@ -66,6 +67,8 @@ export default {
       article: {},
       loading: true,
       content: [],
+      articleInfo: String,
+      articleDesc: String,
     }
   },
   created() {
@@ -74,19 +77,32 @@ export default {
   methods: {
     async loadArticle() {
       this.loading = true;
-      let response;
+      let response, articlesOutput;
       try {
-        response = await fetchSingleArticle(this.$route.params.slug);
+        response = await fetchArticles();
+
+        const parser = new XMLParser();
+        articlesOutput = parser.parse(response.data);
+
         this.loading = false;
       } catch (e) {
         this.loading = false;
         return;
       }
-      this.article = response.data["hydra:member"][0];
+      this.article = articlesOutput.rss.channel.item[this.$route.params.slug];
 
-      let content = this.article.content.split(".");
-      (this.content).push((content.slice(0, 2)).join('. '));
-      (this.content).push((content.slice(2)).join('. '));
+      const options = {
+        ignoreAttributes: false,
+        attributeNamePrefix: "",
+      };
+      const parser2 = new XMLParser(options);
+      this.articleInfo = parser2.parse(this.article["content:encoded"]);
+
+      this.articleDesc = parser2.parse(this.article.description).p[0];
+
+      let content = this.article["content:encoded"].split(".");
+      (this.content).push((content.slice(0, 2)).join('.'));
+      (this.content).push((content.slice(2)).join('.'));
     },
   },
 }
