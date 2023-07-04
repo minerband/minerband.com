@@ -1,5 +1,3 @@
-import '../bootstrap';
-
 import {createRouter, createWebHistory} from "vue-router";
 import homepage from "../vue/pages/homepage";
 import calculator from "../vue/pages/softwares/calculator";
