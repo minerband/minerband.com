@@ -145,7 +145,7 @@
         ]
     },
     "sentry/sentry-symfony": {
-        "version": "4.9",
+        "version": "4.11",
         "recipe": {
             "repo": "github.com/symfony/recipes-contrib",
             "branch": "main",
@@ -236,7 +236,7 @@
         ]
     },
     "symfony/maker-bundle": {
-        "version": "1.49",
+        "version": "1.50",
         "recipe": {
             "repo": "github.com/symfony/recipes",
             "branch": "main",
@@ -321,7 +321,7 @@
         ]
     },
     "symfony/stimulus-bundle": {
-        "version": "2.9",
+        "version": "2.11",
         "recipe": {
             "repo": "github.com/symfony/recipes",
             "branch": "main",
@@ -356,7 +356,10 @@
         ]
     },
     "symfony/ux-chartjs": {
-        "version": "v2.9.1"
+        "version": "v2.11.1"
+    },
+    "symfony/ux-typed": {
+        "version": "v2.11.1"
     },
     "symfony/validator": {
         "version": "6.1",
@@ -418,7 +421,7 @@
         "version": "v1.13.0"
     },
     "twig/extra-bundle": {
-        "version": "v3.6.1"
+        "version": "v3.7.1"
     },
     "vich/uploader-bundle": {
         "version": "1.23",

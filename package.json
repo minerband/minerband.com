@@ -5,6 +5,7 @@
         "@symfony/stimulus-bridge": "^3.2.0",
         "@symfony/stimulus-bundle": "file:vendor/symfony/stimulus-bundle/assets",
         "@symfony/ux-chartjs": "file:vendor/symfony/ux-chartjs/assets",
+        "@symfony/ux-typed": "file:vendor/symfony/ux-typed/assets",
         "@symfony/webpack-encore": "^1.7.0",
         "@vue/compiler-sfc": "^3.2.37",
         "autoprefixer": "^10.4.8",
@@ -19,6 +20,7 @@
         "regenerator-runtime": "^0.13.2",
         "snarkdown": "^2.0.0",
         "tailwindcss": "^3.1.8",
+        "typed.js": "^2.0",
         "webpack-notifier": "^1.6.0"
     },
     "license": "UNLICENSED",
@@ -51,7 +53,7 @@
         "vue-typer": "^1.2.0",
         "vue-zoomer": "^0.3.10",
         "vue2-animate": "^2.1.4",
-        "webpack-dev-server": "^1.6.0",
+        "webpack-dev-server": "^4.15.1",
         "zoom-hover": "^1.1.0"
     }
 }
