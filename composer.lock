@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a6da26f3da1e927170dad73f921ba1aa",
+    "content-hash": "b7c3be3a20cb929702bdee879ac5d18f",
     "packages": [
         {
             "name": "api-platform/core",
@@ -2080,6 +2080,58 @@
                 "source": "https://github.com/google/recaptcha"
             },
             "time": "2023-02-18T17:41:46+00:00"
+        },
+        {
+            "name": "gumbraise/twig-heroicons",
+            "version": "2.0.18.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Gumbraise/twig-heroicons.git",
+                "reference": "71b5577be09037a2b17bdd8db317f766929f9614"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Gumbraise/twig-heroicons/zipball/71b5577be09037a2b17bdd8db317f766929f9614",
+                "reference": "71b5577be09037a2b17bdd8db317f766929f9614",
+                "shasum": ""
+            },
+            "require": {
+                "twig/twig": "^2.12|^3.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^9.6.10",
+                "symfony/framework-bundle": "^5.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "MarcW\\Heroicons\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Marc Weistroff",
+                    "email": "marc@weistroff.net",
+                    "homepage": "https://marc.weistroff.net/",
+                    "role": "Developer"
+                },
+                {
+                    "name": "Gumbraise",
+                    "email": "dev@kellis.fr",
+                    "homepage": "https://kellis.fr/",
+                    "role": "Forker"
+                }
+            ],
+            "description": "Unofficial Twig integration for Heroicons",
+            "homepage": "https://github.com/Gumbraise/twig-heroicons",
+            "support": {
+                "source": "https://github.com/Gumbraise/twig-heroicons/tree/2.0.18.2"
+            },
+            "time": "2023-08-03T22:38:44+00:00"
         },
         {
             "name": "guzzlehttp/promises",
