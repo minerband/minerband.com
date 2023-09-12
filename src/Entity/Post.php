@@ -49,9 +49,6 @@ class Post
     #[ORM\Column(type: "datetime_immutable")]
     private \DateTimeImmutable $updatedAt;
 
-    #[ORM\OneToMany(mappedBy: "blogArticle", targetEntity: BlogArticleComment::class)]
-    private ArrayCollection $blogArticleComments;
-
     #[ORM\Column(type: "string", length: 255)]
     #[Assert\NotBlank]
     private string $status;
@@ -75,7 +72,6 @@ class Post
     {
         $this->author = new ArrayCollection();
         $this->category = new ArrayCollection();
-        $this->blogArticleComments = new ArrayCollection();
         $this->status = Status::STATUS_PENDING;
 
         $this->createdAt = new \DateTimeImmutable();
@@ -203,36 +199,6 @@ class Post
     public function setImageName(string $imageName): self
     {
         $this->imageName = $imageName;
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, BlogArticleComment>
-     */
-    public function getBlogArticleComments(): Collection
-    {
-        return $this->blogArticleComments;
-    }
-
-    public function addBlogArticleComment(BlogArticleComment $blogArticleComment): self
-    {
-        if (!$this->blogArticleComments->contains($blogArticleComment)) {
-            $this->blogArticleComments[] = $blogArticleComment;
-            $blogArticleComment->setBlogArticle($this);
-        }
-
-        return $this;
-    }
-
-    public function removeBlogArticleComment(BlogArticleComment $blogArticleComment): self
-    {
-        if ($this->blogArticleComments->removeElement($blogArticleComment)) {
-            // set the owning side to null (unless already changed)
-            if ($blogArticleComment->getBlogArticle() === $this) {
-                $blogArticleComment->setBlogArticle(null);
-            }
-        }
 
         return $this;
     }

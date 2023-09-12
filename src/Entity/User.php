@@ -43,9 +43,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\ManyToMany(targetEntity: Post::class, mappedBy: "author")]
     private ArrayCollection $blogArticles;
 
-    #[ORM\OneToMany(mappedBy: "author", targetEntity: BlogArticleComment::class)]
-    private ArrayCollection $blogArticleComments;
-
     #[ORM\Column(type: "boolean")]
     private bool $isVerified = false;
 
@@ -75,7 +72,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function __construct()
     {
         $this->blogArticles = new ArrayCollection();
-        $this->blogArticleComments = new ArrayCollection();
         $this->benchmarks = new ArrayCollection();
         $this->biography = "Un utilisateur dont on ne sait rien";
 
@@ -189,36 +185,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         if ($this->blogArticles->removeElement($blogArticle)) {
             $blogArticle->removeAuthor($this);
-        }
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, BlogArticleComment>
-     */
-    public function getBlogArticleComments(): Collection
-    {
-        return $this->blogArticleComments;
-    }
-
-    public function addBlogArticleComment(BlogArticleComment $blogArticleComment): self
-    {
-        if (!$this->blogArticleComments->contains($blogArticleComment)) {
-            $this->blogArticleComments[] = $blogArticleComment;
-            $blogArticleComment->setAuthor($this);
-        }
-
-        return $this;
-    }
-
-    public function removeBlogArticleComment(BlogArticleComment $blogArticleComment): self
-    {
-        if ($this->blogArticleComments->removeElement($blogArticleComment)) {
-            // set the owning side to null (unless already changed)
-            if ($blogArticleComment->getAuthor() === $this) {
-                $blogArticleComment->setAuthor(null);
-            }
         }
 
         return $this;

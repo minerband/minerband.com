@@ -13,7 +13,6 @@ use App\Entity\Post;
 use App\Entity\Constructor;
 use App\Entity\BlogCategory;
 use App\Entity\BlogArticleStatus;
-use App\Entity\BlogArticleComment;
 use App\Entity\Coin;
 use App\Entity\Pool;
 use App\Repository\NewsletterEmailsRepository;
@@ -92,7 +91,6 @@ class DashboardController extends AbstractDashboardController
                 MenuItem::linkToCrud('Ajouter un catégorie', 'fa fa-plus', BlogCategory::class)
                     ->setAction('new'),
             ]),
-            MenuItem::linkToCrud('Commentaires', 'fa fa-comments', BlogArticleComment::class),
             MenuItem::linkToCrud('Status', 'fa fa-th-list', BlogArticleStatus::class),
 
             MenuItem::section(),
