@@ -6,6 +6,7 @@ use App\Repository\UserRepository;
 use Carbon\Carbon;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
@@ -46,10 +47,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: "boolean")]
     private bool $isVerified = false;
 
-    #[ORM\OneToMany(mappedBy: "user", targetEntity: Benchmark::class)]
-    private ArrayCollection $benchmarks;
-
-    #[ORM\Column(type: "text", nullable: true)]
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     private string $biography;
 
     #[ORM\Column(type: "string", length: 255)]
@@ -64,6 +62,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: "datetime_immutable")]
     private \DateTimeImmutable $lastConnexionAt;
 
+    #[ORM\OneToMany(mappedBy: 'user', targetEntity: Benchmark::class)]
+    private Collection $benchmarks;
+
     public function __toString()
     {
         return $this->username;
@@ -72,12 +73,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function __construct()
     {
         $this->posts = new ArrayCollection();
-        $this->benchmarks = new ArrayCollection();
         $this->biography = "Un utilisateur dont on ne sait rien";
 
         $this->createdAt = new \DateTimeImmutable();
         $this->updatedAt = new \DateTimeImmutable();
         $this->lastConnexionAt = new \DateTimeImmutable();
+        $this->benchmarks = new ArrayCollection();
     }
 
 
@@ -202,40 +203,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    /**
-     * @return Collection<int, Benchmark>
-     */
-    public function getBenchmarks(): Collection
-    {
-        return $this->benchmarks;
-    }
-    public function getBenchmarksNumber(): int
-    {
-        return count($this->benchmarks);
-    }
-
-    public function addBenchmark(Benchmark $benchmark): self
-    {
-        if (!$this->benchmarks->contains($benchmark)) {
-            $this->benchmarks[] = $benchmark;
-            $benchmark->setUser($this);
-        }
-
-        return $this;
-    }
-
-    public function removeBenchmark(Benchmark $benchmark): self
-    {
-        if ($this->benchmarks->removeElement($benchmark)) {
-            // set the owning side to null (unless already changed)
-            if ($benchmark->getUser() === $this) {
-                $benchmark->setUser(null);
-            }
-        }
-
-        return $this;
-    }
-
     public function getBiography(): ?string
     {
         return $this->biography;
@@ -294,5 +261,35 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getLastConnexionAtAgo(): string
     {
         return Carbon::instance($this->getLastConnexionAt())->diffForHumans();
+    }
+
+    /**
+     * @return Collection<int, Benchmark>
+     */
+    public function getBenchmarks(): Collection
+    {
+        return $this->benchmarks;
+    }
+
+    public function addBenchmark(Benchmark $benchmark): static
+    {
+        if (!$this->benchmarks->contains($benchmark)) {
+            $this->benchmarks->add($benchmark);
+            $benchmark->setUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeBenchmark(Benchmark $benchmark): static
+    {
+        if ($this->benchmarks->removeElement($benchmark)) {
+            // set the owning side to null (unless already changed)
+            if ($benchmark->getUser() === $this) {
+                $benchmark->setUser(null);
+            }
+        }
+
+        return $this;
     }
 }

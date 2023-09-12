@@ -33,12 +33,12 @@ class Post
     private ?string $content;
 
     #[ORM\ManyToMany(targetEntity: Category::class, inversedBy: "posts")]
-    private ?Collection $category;
+    private Collection $category;
 
     #[ORM\ManyToMany(targetEntity: User::class, inversedBy: "posts")]
     #[ORM\JoinColumn(nullable: false)]
     #[Assert\NotBlank]
-    private ?Collection $author;
+    private Collection $author;
 
     #[ORM\Column(type: "datetime_immutable")]
     private \DateTimeImmutable $createdAt;
@@ -145,9 +145,9 @@ class Post
     }
 
     /**
-     * @return Collection|null
+     * @return Collection<int, User>
      */
-    public function getAuthor(): ?Collection
+    public function getAuthor(): Collection
     {
         return $this->author;
     }

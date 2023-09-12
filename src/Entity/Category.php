@@ -33,7 +33,7 @@ class Category
     private \DateTimeImmutable $updatedAt;
 
     #[ORM\ManyToMany(targetEntity: Post::class, inversedBy: "category")]
-    private ArrayCollection $posts;
+    private Collection $posts;
 
     public function __toString()
     {
