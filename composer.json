@@ -14,6 +14,7 @@
         "doctrine/doctrine-migrations-bundle": "^3.2.2",
         "doctrine/orm": "^2.13.1",
         "easycorp/easyadmin-bundle": "^4.0",
+        "fakerphp/faker": "^1.23",
         "friendsofsymfony/ckeditor-bundle": "^2.4",
         "gumbraise/twig-heroicons": "2.0.18.2",
         "karser/karser-recaptcha3-bundle": "^0.1.24",
