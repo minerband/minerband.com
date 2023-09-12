@@ -2,7 +2,7 @@
 
 namespace App\Form;
 
-use App\Entity\BlogArticle;
+use App\Entity\Post;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -26,7 +26,7 @@ class BlogArticleType extends AbstractType
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-            'data_class' => BlogArticle::class,
+            'data_class' => Post::class,
         ]);
     }
 }

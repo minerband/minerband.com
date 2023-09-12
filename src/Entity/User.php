@@ -40,7 +40,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[Assert\Length(min: 8, minMessage: "Votre mot de passe doit faire {{ limit }} caractères minimum")]
     private string $password;
 
-    #[ORM\ManyToMany(targetEntity: BlogArticle::class, mappedBy: "author")]
+    #[ORM\ManyToMany(targetEntity: Post::class, mappedBy: "author")]
     private ArrayCollection $blogArticles;
 
     #[ORM\OneToMany(mappedBy: "author", targetEntity: BlogArticleComment::class)]
@@ -168,14 +168,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     }
 
     /**
-     * @return Collection<int, BlogArticle>
+     * @return Collection<int, Post>
      */
     public function getBlogArticles(): Collection
     {
         return $this->blogArticles;
     }
 
-    public function addBlogArticle(BlogArticle $blogArticle): self
+    public function addBlogArticle(Post $blogArticle): self
     {
         if (!$this->blogArticles->contains($blogArticle)) {
             $this->blogArticles[] = $blogArticle;
@@ -185,7 +185,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function removeBlogArticle(BlogArticle $blogArticle): self
+    public function removeBlogArticle(Post $blogArticle): self
     {
         if ($this->blogArticles->removeElement($blogArticle)) {
             $blogArticle->removeAuthor($this);

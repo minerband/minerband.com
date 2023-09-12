@@ -4,7 +4,7 @@ namespace App\Entity;
 
 use ApiPlatform\Core\Annotation\ApiFilter;
 use ApiPlatform\Core\Annotation\ApiResource;
-use App\Repository\BlogArticleRepository;
+use App\Repository\PostRepository;
 use Carbon\Carbon;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -34,7 +34,7 @@ use Vich\UploaderBundle\Mapping\Annotation as Vich;
  * @ORM\Entity(repositoryClass=BlogArticleRepository::class)
  * @ApiFilter(SearchFilter::class, properties={"title": "partial", "slug": "exact"})
  */
-class BlogArticle
+class Post
 {
     /**
      * @ORM\Id
@@ -345,7 +345,7 @@ class BlogArticle
     /**
      * Set the value of imageFile
      *
-     * @param  mixed  $imageFile
+     * @param mixed $imageFile
      *
      * @return  self
      */
@@ -353,7 +353,7 @@ class BlogArticle
     {
         $this->imageFile = $imageFile;
 
-        if ($imageFile){
+        if ($imageFile) {
             $this->updatedAt = new \DateTime();
         }
         return $this;

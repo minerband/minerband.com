@@ -2,7 +2,7 @@
 
 namespace App\Controller\Admin;
 
-use App\Entity\BlogArticle;
+use App\Entity\Post;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
@@ -15,11 +15,11 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use FOS\CKEditorBundle\Form\Type\CKEditorType;
 use Vich\UploaderBundle\Form\Type\VichImageType;
 
-class BlogArticleCrudController extends AbstractCrudController
+class PostCrudController extends AbstractCrudController
 {
     public static function getEntityFqcn(): string
     {
-        return BlogArticle::class;
+        return Post::class;
     }
 
     public function configureFields(string $pageName): iterable
@@ -29,7 +29,6 @@ class BlogArticleCrudController extends AbstractCrudController
 
         $fields = [
             TextField::new('title'),
-            AssociationField::new('status', 'BlogArticleStatus'),
             TextEditorField::new('content')->hideOnIndex()->setFormType(CKEditorType::class),
             AssociationField::new('category'),
             AssociationField::new('author'),

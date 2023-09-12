@@ -142,14 +142,14 @@ class BlogCategory
     }
 
     /**
-     * @return Collection<int, BlogArticle>
+     * @return Collection<int, Post>
      */
     public function getBlogArticles(): Collection
     {
         return $this->blogArticles;
     }
 
-    public function addBlogArticle(BlogArticle $blogArticle): self
+    public function addBlogArticle(Post $blogArticle): self
     {
         if (!$this->blogArticles->contains($blogArticle)) {
             $this->blogArticles[] = $blogArticle;
@@ -159,7 +159,7 @@ class BlogCategory
         return $this;
     }
 
-    public function removeBlogArticle(BlogArticle $blogArticle): self
+    public function removeBlogArticle(Post $blogArticle): self
     {
         if ($this->blogArticles->removeElement($blogArticle)) {
             $blogArticle->removeCategory($this);

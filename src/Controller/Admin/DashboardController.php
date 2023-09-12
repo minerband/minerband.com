@@ -9,7 +9,7 @@ use App\Entity\Page;
 use App\Entity\User;
 use App\Entity\Brand;
 use App\Entity\Component;
-use App\Entity\BlogArticle;
+use App\Entity\Post;
 use App\Entity\Constructor;
 use App\Entity\BlogCategory;
 use App\Entity\BlogArticleStatus;
@@ -82,8 +82,8 @@ class DashboardController extends AbstractDashboardController
 
             MenuItem::section('Blog'),
             MenuItem::subMenu('Articles', 'fa fa-file-text')->setSubItems([
-                MenuItem::linkToCrud('Tous les articles', 'fa fa-book', BlogArticle::class),
-                MenuItem::linkToCrud('Ajouter un article', 'fa fa-plus', BlogArticle::class)
+                MenuItem::linkToCrud('Tous les articles', 'fa fa-book', Post::class),
+                MenuItem::linkToCrud('Ajouter un article', 'fa fa-plus', Post::class)
                     ->setAction('new'),
 
             ]),

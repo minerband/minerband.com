@@ -2,26 +2,26 @@
 
 namespace App\Repository;
 
-use App\Entity\BlogArticle;
+use App\Entity\Post;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<BlogArticle>
+ * @extends ServiceEntityRepository<Post>
  *
- * @method BlogArticle|null find($id, $lockMode = null, $lockVersion = null)
- * @method BlogArticle|null findOneBy(array $criteria, array $orderBy = null)
- * @method BlogArticle[]    findAll()
- * @method BlogArticle[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ * @method Post|null find($id, $lockMode = null, $lockVersion = null)
+ * @method Post|null findOneBy(array $criteria, array $orderBy = null)
+ * @method Post[]    findAll()
+ * @method Post[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
-class BlogArticleRepository extends ServiceEntityRepository
+class PostRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
-        parent::__construct($registry, BlogArticle::class);
+        parent::__construct($registry, Post::class);
     }
 
-    public function add(BlogArticle $entity, bool $flush = false): void
+    public function add(Post $entity, bool $flush = false): void
     {
         $this->getEntityManager()->persist($entity);
 
@@ -30,7 +30,7 @@ class BlogArticleRepository extends ServiceEntityRepository
         }
     }
 
-    public function remove(BlogArticle $entity, bool $flush = false): void
+    public function remove(Post $entity, bool $flush = false): void
     {
         $this->getEntityManager()->remove($entity);
 
