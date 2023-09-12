@@ -2,7 +2,7 @@
 
 namespace App\Form;
 
-use App\Entity\NewsletterEmails;
+use App\Entity\NewsletterEmail;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -26,7 +26,7 @@ class NewsletterType extends AbstractType
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-            'data_class' => NewsletterEmails::class,
+            'data_class' => NewsletterEmail::class,
         ]);
     }
 }

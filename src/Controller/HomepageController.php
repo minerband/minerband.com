@@ -2,7 +2,7 @@
 
 namespace App\Controller;
 
-use App\Entity\NewsletterEmails;
+use App\Entity\NewsletterEmail;
 use App\Form\NewsletterType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -17,7 +17,7 @@ class HomepageController extends AbstractController
      */
     public function index(Request $request, EntityManagerInterface $entityManager): Response
     {
-        $task = new NewsletterEmails();
+        $task = new NewsletterEmail();
 
         $form = $this->createForm(NewsletterType::class, $task);
 
@@ -42,7 +42,7 @@ class HomepageController extends AbstractController
     #[Route('/nextr', name: 'mentions-legales')]
     public function mentionsLegales(Request $request, EntityManagerInterface $entityManager): Response
     {
-        $task = new NewsletterEmails();
+        $task = new NewsletterEmail();
 
         $form = $this->createForm(NewsletterType::class, $task);
 

@@ -2,7 +2,7 @@
 
 namespace App\Controller;
 
-use App\Entity\NewsletterEmails;
+use App\Entity\NewsletterEmail;
 use App\Form\NewsletterType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -17,7 +17,7 @@ class MinerbandController extends AbstractController
      */
     public function index(EntityManagerInterface $entityManager, Request $request, string $route = ''): Response
     {
-        $task = new NewsletterEmails();
+        $task = new NewsletterEmail();
 
         $form = $this->createForm(NewsletterType::class, $task);
 

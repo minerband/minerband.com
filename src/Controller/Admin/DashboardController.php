@@ -14,7 +14,7 @@ use App\Entity\Constructor;
 use App\Entity\Category;
 use App\Entity\Coin;
 use App\Entity\Pool;
-use App\Repository\NewsletterEmailsRepository;
+use App\Repository\NewsletterEmailRepository;
 use App\Repository\UserRepository;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
@@ -33,11 +33,11 @@ class DashboardController extends AbstractDashboardController
 {
     #[IsGranted('ROLE_ADMIN')]
     #[Route('/admin', name: 'admin')]
-    public function index(ChartBuilderInterface $chartBuilder = null, UserRepository $userRepository = null, NewsletterEmailsRepository $newsletterEmailsRepository = null): Response
+    public function index(ChartBuilderInterface $chartBuilder = null, UserRepository $userRepository = null, NewsletterEmailRepository $newsletterEmailRepository = null): Response
     {
         assert(null !== $chartBuilder);
         assert(null !== $userRepository);
-        assert(null !== $newsletterEmailsRepository);
+        assert(null !== $newsletterEmailRepository);
 
         return $this->render('admin/my-dashboard.html.twig', [
             'registeredUsersChart' => $this->userChart($chartBuilder, $userRepository),
@@ -47,8 +47,8 @@ class DashboardController extends AbstractDashboardController
                 10,
                 0
             ),
-            'newsletterChart' => $this->newsletterChart($chartBuilder, $newsletterEmailsRepository),
-            'newsletterLast' => $newsletterEmailsRepository->findBy(
+            'newsletterChart' => $this->newsletterChart($chartBuilder, $newsletterEmailRepository),
+            'newsletterLast' => $newsletterEmailRepository->findBy(
                 array(),
                 array('id' => 'DESC'),
                 10,
@@ -180,12 +180,12 @@ class DashboardController extends AbstractDashboardController
         return $chart;
     }
 
-    private function newsletterChart(ChartBuilderInterface $chartBuilder, NewsletterEmailsRepository $newsletterEmailsRepository): Chart
+    private function newsletterChart(ChartBuilderInterface $chartBuilder, NewsletterEmailRepository $newsletterEmailRepository): Chart
     {
         $currentYear = [];
 
         for ($i = 1; $i <= 12; $i++) {
-            $currentYear[] += $newsletterEmailsRepository->countByMonth($i);
+            $currentYear[] += $newsletterEmailRepository->countByMonth($i);
         }
 
         $chart = $chartBuilder->createChart(Chart::TYPE_LINE);
