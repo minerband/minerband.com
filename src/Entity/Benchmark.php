@@ -2,114 +2,51 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Core\Annotation\ApiFilter;
-use ApiPlatform\Core\Annotation\ApiResource;
 use App\Repository\BenchmarkRepository;
-use Carbon\Carbon;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Ramsey\Uuid\Uuid;
-use Symfony\Component\Serializer\Annotation\Groups;
-use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
+use Symfony\Bridge\Doctrine\Types\UuidType;
+use Symfony\Component\Uid\Uuid;
 
-/**
- *  @ApiResource(
- *     collectionOperations={"get","post"},
- *     itemOperations={
- *          "get"={
- *               "normalization_context"={"groups"={"benchmark:read", "benchmark:item:get"}}
- *          }
- *     },
- *     normalizationContext={"groups"={"benchmark:read"}},
- *     denormalizationContext={"groups"={"benchmark:write"}},
- *     attributes={
- *          "order"={"createdAt": "DESC"}
- *     },
- * )
- * @ORM\Entity(repositoryClass=BenchmarkRepository::class)
- * @ApiFilter(SearchFilter::class, properties={"user.username": "exact", "component.slug": "exact"})
- */
+#[ORM\Entity(repositoryClass: BenchmarkRepository::class)]
 class Benchmark
 {
-    /**
-     * @ORM\Id
-     * @ORM\GeneratedValue
-     * @ORM\Column(type="integer")
-     * @Groups({"user:item:get", "pool:item:get", "coin:item:get", "benchmark:read"})
-     */
-    private $id;
+    #[ORM\Id]
+    #[ORM\Column(type: UuidType::NAME, unique: true)]
+    #[ORM\GeneratedValue(strategy: 'CUSTOM')]
+    #[ORM\CustomIdGenerator(class: 'doctrine.uuid_generator')]
+    private ?Uuid $id = null;
 
-    /**
-     * @ORM\ManyToMany(targetEntity=Component::class, inversedBy="benchmarks")
-     * @Groups({"user:item:get", "pool:item:get", "coin:item:get", "benchmark:read", "benchmark:write"})
-     */
-    private $component;
+    #[ORM\Column]
+    private ?int $hash = null;
 
-    /**
-     * @ORM\Column(type="integer", length=255, nullable=true)
-     * @Groups({"user:item:get", "benchmark:read", "benchmark:write"})
-     */
-    private $hash;
+    #[ORM\ManyToOne(inversedBy: 'benchmarks')]
+    private ?User $user = null;
 
-    /**
-     * @ORM\ManyToOne(targetEntity=User::class, inversedBy="benchmarks")
-     * @Groups({"benchmark:read", "benchmark:write"})
-     */
-    private $user;
+    #[ORM\Column]
+    private ?\DateTimeImmutable $createdAt = null;
 
-    /**
-     * @ORM\Column(type="datetime")
-     */
-    private $createdAt;
+    #[ORM\ManyToOne(inversedBy: 'benchmarks')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Coin $coin = null;
 
-    /**
-     * @ORM\ManyToOne(targetEntity=Coin::class, inversedBy="benchmarks")
-     * @ORM\JoinColumn(nullable=false)
-     * @Groups({"benchmark:read", "benchmark:write"})
-     */
-    private $coin;
+    #[ORM\ManyToOne(inversedBy: 'benchmarks')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Pool $pool = null;
 
-    /**
-     * @ORM\ManyToOne(targetEntity=Pool::class, inversedBy="benchmarks")
-     * @ORM\JoinColumn(nullable=false)
-     * @Groups({"benchmark:read", "benchmark:write"})
-     */
-    private $pool;
+    #[ORM\ManyToMany(targetEntity: Component::class, mappedBy: 'benchmarks')]
+    private Collection $components;
 
     public function __construct()
     {
-        $this->component = new ArrayCollection();
-        $this->createdAt = new \DateTime();
+        $this->components = new ArrayCollection();
+        $this->createdAt = new \DateTimeImmutable();
     }
 
-    public function getId(): ?int
+    public function getId(): ?Uuid
     {
         return $this->id;
-    }
-
-    /**
-     * @return Collection<int, Component>
-     */
-    public function getComponent(): Collection
-    {
-        return $this->component;
-    }
-
-    public function addComponent(Component $component): self
-    {
-        if (!$this->component->contains($component)) {
-            $this->component[] = $component;
-        }
-
-        return $this;
-    }
-
-    public function removeComponent(Component $component): self
-    {
-        $this->component->removeElement($component);
-
-        return $this;
     }
 
     public function getHash(): ?int
@@ -117,7 +54,7 @@ class Benchmark
         return $this->hash;
     }
 
-    public function setHash(?int $hash): self
+    public function setHash(int $hash): static
     {
         $this->hash = $hash;
 
@@ -129,25 +66,23 @@ class Benchmark
         return $this->user;
     }
 
-    public function setUser(?User $user): self
+    public function setUser(?User $user): static
     {
         $this->user = $user;
 
         return $this;
     }
 
-    public function getCreatedAt(): ?\DateTimeInterface
+    public function getCreatedAt(): ?\DateTimeImmutable
     {
         return $this->createdAt;
     }
 
-    /**
-     * @return string
-     * @Groups({"benchmark:read"})
-     */
-    public function getCreatedAtAgo(): string
+    public function setCreatedAt(\DateTimeImmutable $createdAt): static
     {
-        return Carbon::instance($this->getCreatedAt())->diffForHumans();
+        $this->createdAt = $createdAt;
+
+        return $this;
     }
 
     public function getCoin(): ?Coin
@@ -155,7 +90,7 @@ class Benchmark
         return $this->coin;
     }
 
-    public function setCoin(Coin $coin): self
+    public function setCoin(?Coin $coin): static
     {
         $this->coin = $coin;
 
@@ -167,9 +102,36 @@ class Benchmark
         return $this->pool;
     }
 
-    public function setPool(?Pool $pool): self
+    public function setPool(?Pool $pool): static
     {
         $this->pool = $pool;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Component>
+     */
+    public function getComponents(): Collection
+    {
+        return $this->components;
+    }
+
+    public function addComponent(Component $component): static
+    {
+        if (!$this->components->contains($component)) {
+            $this->components->add($component);
+            $component->addBenchmark($this);
+        }
+
+        return $this;
+    }
+
+    public function removeComponent(Component $component): static
+    {
+        if ($this->components->removeElement($component)) {
+            $component->removeBenchmark($this);
+        }
 
         return $this;
     }
