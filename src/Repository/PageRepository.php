@@ -2,26 +2,26 @@
 
 namespace App\Repository;
 
-use App\Entity\Posts;
+use App\Entity\Page;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<Posts>
+ * @extends ServiceEntityRepository<Page>
  *
- * @method Posts|null find($id, $lockMode = null, $lockVersion = null)
- * @method Posts|null findOneBy(array $criteria, array $orderBy = null)
- * @method Posts[]    findAll()
- * @method Posts[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ * @method Page|null find($id, $lockMode = null, $lockVersion = null)
+ * @method Page|null findOneBy(array $criteria, array $orderBy = null)
+ * @method Page[]    findAll()
+ * @method Page[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
-class PostsRepository extends ServiceEntityRepository
+class PageRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
-        parent::__construct($registry, Posts::class);
+        parent::__construct($registry, Page::class);
     }
 
-    public function add(Posts $entity, bool $flush = false): void
+    public function add(Page $entity, bool $flush = false): void
     {
         $this->getEntityManager()->persist($entity);
 
@@ -30,7 +30,7 @@ class PostsRepository extends ServiceEntityRepository
         }
     }
 
-    public function remove(Posts $entity, bool $flush = false): void
+    public function remove(Page $entity, bool $flush = false): void
     {
         $this->getEntityManager()->remove($entity);
 

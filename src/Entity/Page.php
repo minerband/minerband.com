@@ -4,80 +4,52 @@ namespace App\Entity;
 
 use ApiPlatform\Core\Annotation\ApiFilter;
 use ApiPlatform\Core\Annotation\ApiResource;
-use App\Repository\PostsRepository;
+use App\Repository\PageRepository;
+use App\Services\Status;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Annotation\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
 
-/**
- *  @ApiResource(
- *     collectionOperations={"get"},
- *     itemOperations={
- *          "get"={
- *               "normalization_context"={"groups"={"posts:read", "posts:item:get"}}
- *          }
- *     },
- *     normalizationContext={"groups"={"posts:read"}},
- *     shortName="posts",
- * )
- * @ORM\Entity(repositoryClass=PostsRepository::class)
- * @ApiFilter(SearchFilter::class, properties={"slug": "exact"})
- */
-class Posts
+#[ORM\Entity(repositoryClass: PageRepository::class)]
+#[UniqueEntity(fields: ['slug'], message: "Ce")]
+class Page
 {
-    /**
-     * @ORM\Id
-     * @ORM\GeneratedValue
-     * @ORM\Column(type="integer")
-     */
-    private $id;
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column(type: "integer")]
+    private ?int $id;
 
-    /**
-     * @ORM\Column(type="string", length=255)
-     * @Groups({"posts:read"})
-     * @Assert\NotBlank()
-     */
-    private $title;
+    #[ORM\Column(type: "string", length: 255)]
+    #[Assert\NotBlank]
+    private ?string $title;
 
-    /**
-     * @ORM\Column(type="text")
-     * @Groups({"posts:read"})
-     * @Assert\NotBlank()
-     */
-    private $content;
+    #[ORM\Column(type: "text")]
+    #[Assert\NotBlank]
+    private ?string $content;
 
-    /**
-     * @ORM\ManyToOne(targetEntity=User::class)
-     * @ORM\JoinColumn(nullable=false)
-     */
-    private $author;
+    #[ORM\ManyToMany(targetEntity: User::class)]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?User $author;
 
-    /**
-     * @ORM\Column(type="datetime")
-     */
-    private $createdAt;
+    #[ORM\Column(type: "datetime_immutable")]
+    private \DateTimeImmutable $createdAt;
 
-    /**
-     * @ORM\Column(type="datetime")
-     */
-    private $updatedAt;
+    #[ORM\Column(type: "datetime_immutable")]
+    private \DateTimeImmutable $updatedAt;
 
-    /**
-     * @ORM\Column(type="boolean")
-     */
-    private $isPublished = false;
+    #[ORM\Column(type: "string", length: 255)]
+    private ?string $status;
 
-    /**
-     * @ORM\Column(type="string", length=255)
-     * @Groups("posts:read")
-     */
-    private $slug;
+    #[ORM\Column(type: "string", length: 255, unique: true)]
+    private ?string $slug;
 
     public function __construct()
     {
-        $this->createdAt = new \DateTime();
-        $this->updatedAt = new \DateTime();
+        $this->createdAt = new \DateTimeImmutable();
+        $this->updatedAt = new \DateTimeImmutable();
+        $this->status = Status::STATUS_PENDING;
     }
 
     public function getId(): ?int
