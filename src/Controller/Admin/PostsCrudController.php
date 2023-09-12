@@ -2,7 +2,7 @@
 
 namespace App\Controller\Admin;
 
-use App\Entity\Posts;
+use App\Entity\Page;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
@@ -15,7 +15,7 @@ class PostsCrudController extends AbstractCrudController
 {
     public static function getEntityFqcn(): string
     {
-        return Posts::class;
+        return Page::class;
     }
 
     public function configureFields(string $pageName): iterable
