@@ -21,24 +21,6 @@ class PoolRepository extends ServiceEntityRepository
         parent::__construct($registry, Pool::class);
     }
 
-    public function add(Pool $entity, bool $flush = false): void
-    {
-        $this->getEntityManager()->persist($entity);
-
-        if ($flush) {
-            $this->getEntityManager()->flush();
-        }
-    }
-
-    public function remove(Pool $entity, bool $flush = false): void
-    {
-        $this->getEntityManager()->remove($entity);
-
-        if ($flush) {
-            $this->getEntityManager()->flush();
-        }
-    }
-
 //    /**
 //     * @return Pool[] Returns an array of Pool objects
 //     */
