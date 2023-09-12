@@ -14,40 +14,26 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Entity(repositoryClass: CategoryRepository::class)]
 class Category
 {
-    /**
-     * @ORM\Id
-     * @ORM\GeneratedValue
-     * @ORM\Column(type="integer")
-     */
-    private $id;
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column(type: "integer")]
+    private ?int $id;
 
-    /**
-     * @ORM\Column(type="string", length=255)
-     * @Assert\NotBlank()
-     * @Groups({"article:read", "category:read", "user:item:get"})
-     */
-    private $title;
+    #[ORM\Column(type: "string", length: 255)]
+    #[Assert\NotBlank]
+    private ?string $title;
 
-    /**
-     * @ORM\Column(type="string", length=255).
-     * @Groups({"category:read"})
-     */
-    private $description;
+    #[ORM\Column(type: "string", length: 255)]
+    private ?string $description;
 
-    /**
-     * @ORM\Column(type="datetime")
-     */
-    private $createdAt;
+    #[ORM\Column(type: "datetime_immutable")]
+    private \DateTimeImmutable $createdAt;
 
-    /**
-     * @ORM\Column(type="datetime")
-     */
-    private $updatedAt;
+    #[ORM\Column(type: "datetime_immutable")]
+    private \DateTimeImmutable $updatedAt;
 
-    /**
-     * @ORM\ManyToMany(targetEntity=BlogArticle::class, mappedBy="category")
-     */
-    private $blogArticles;
+    #[ORM\ManyToMany(targetEntity: Post::class, inversedBy: "category")]
+    private ArrayCollection $posts;
 
     public function __toString()
     {
@@ -56,10 +42,10 @@ class Category
 
     public function __construct()
     {
-        $this->blogArticles = new ArrayCollection();
+        $this->posts = new ArrayCollection();
 
-        $this->createdAt = new \DateTime();
-        $this->updatedAt = new \DateTime();
+        $this->createdAt = new \DateTimeImmutable();
+        $this->updatedAt = new \DateTimeImmutable();
     }
 
     public function getId(): ?int
@@ -91,11 +77,6 @@ class Category
         return $this;
     }
 
-    /**
-     * @param string $description
-     * @return $this
-     * @SerializedName("description")
-     */
     public function getTextDescription(string $description): self
     {
         $this->description = nl2br($description);
@@ -135,25 +116,25 @@ class Category
     /**
      * @return Collection<int, Post>
      */
-    public function getBlogArticles(): Collection
+    public function getPosts(): Collection
     {
-        return $this->blogArticles;
+        return $this->posts;
     }
 
-    public function addBlogArticle(Post $blogArticle): self
+    public function addPost(Post $post): self
     {
-        if (!$this->blogArticles->contains($blogArticle)) {
-            $this->blogArticles[] = $blogArticle;
-            $blogArticle->addCategory($this);
+        if (!$this->posts->contains($post)) {
+            $this->posts[] = $post;
+            $post->addCategory($this);
         }
 
         return $this;
     }
 
-    public function removeBlogArticle(Post $blogArticle): self
+    public function removePost(Post $post): self
     {
-        if ($this->blogArticles->removeElement($blogArticle)) {
-            $blogArticle->removeCategory($this);
+        if ($this->posts->removeElement($post)) {
+            $post->removeCategory($this);
         }
 
         return $this;
