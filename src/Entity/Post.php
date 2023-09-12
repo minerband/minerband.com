@@ -7,8 +7,10 @@ use App\Services\Status;
 use Carbon\Carbon;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\Validator\Constraints as Assert;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
@@ -26,17 +28,17 @@ class Post
     #[Assert\NotBlank]
     private ?string $title;
 
-    #[ORM\Column(type: "text")]
+    #[ORM\Column(type: Types::TEXT)]
     #[Assert\NotBlank]
     private ?string $content;
 
-    #[ORM\ManyToMany(targetEntity: Category::class, inversedBy: "blogArticles")]
-    private ArrayCollection $category;
+    #[ORM\ManyToMany(targetEntity: Category::class, inversedBy: "posts")]
+    private ?Collection $category;
 
     #[ORM\ManyToMany(targetEntity: User::class, inversedBy: "posts")]
     #[ORM\JoinColumn(nullable: false)]
     #[Assert\NotBlank]
-    private ?ArrayCollection $author;
+    private ?Collection $author;
 
     #[ORM\Column(type: "datetime_immutable")]
     private \DateTimeImmutable $createdAt;
@@ -143,7 +145,7 @@ class Post
     }
 
     /**
-     * @return Collection<int, User>
+     * @return Collection|null
      */
     public function getAuthor(): ?Collection
     {
@@ -186,18 +188,6 @@ class Post
         return Carbon::instance($this->getUpdatedAt())->diffForHumans();
     }
 
-    public function getImageName(): ?string
-    {
-        return $this->imageName;
-    }
-
-    public function setImageName(string $imageName): self
-    {
-        $this->imageName = $imageName;
-
-        return $this;
-    }
-
     public function getStatus(): ?string
     {
         return $this->status;
@@ -222,30 +212,27 @@ class Post
         return $this;
     }
 
-    /**
-     * Get the value of imageFile
-     *
-     * @return  mixed
-     */
-    public function getImageFile(): mixed
+    public function setImageFile(File $imageFile = null): static
+    {
+        $this->imageFile = $imageFile;
+
+        return $this;
+    }
+
+    public function getImageFile()
     {
         return $this->imageFile;
     }
 
-    /**
-     * Set the value of imageFile
-     *
-     * @param mixed $imageFile
-     *
-     * @return  self
-     */
-    public function setImageFile(mixed $imageFile): self
+    public function setImageName($imageName): static
     {
-        $this->imageFile = $imageFile;
+        $this->imageName = $imageName;
 
-        if ($imageFile) {
-            $this->updatedAt = new \DateTimeImmutable();
-        }
         return $this;
+    }
+
+    public function getImageName(): ?string
+    {
+        return $this->imageName;
     }
 }

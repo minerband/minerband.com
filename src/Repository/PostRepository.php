@@ -40,7 +40,7 @@ class PostRepository extends ServiceEntityRepository
     }
 
 //    /**
-//     * @return BlogArticle[] Returns an array of BlogArticle objects
+//     * @return Post[] Returns an array of Post objects
 //     */
 //    public function findByExampleField($value): array
 //    {
@@ -54,7 +54,7 @@ class PostRepository extends ServiceEntityRepository
 //        ;
 //    }
 
-//    public function findOneBySomeField($value): ?BlogArticle
+//    public function findOneBySomeField($value): ?Post
 //    {
 //        return $this->createQueryBuilder('b')
 //            ->andWhere('b.exampleField = :val')
