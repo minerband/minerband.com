@@ -21,24 +21,6 @@ class AlgorithmRepository extends ServiceEntityRepository
         parent::__construct($registry, Algorithm::class);
     }
 
-    public function add(Algorithm $entity, bool $flush = false): void
-    {
-        $this->getEntityManager()->persist($entity);
-
-        if ($flush) {
-            $this->getEntityManager()->flush();
-        }
-    }
-
-    public function remove(Algorithm $entity, bool $flush = false): void
-    {
-        $this->getEntityManager()->remove($entity);
-
-        if ($flush) {
-            $this->getEntityManager()->flush();
-        }
-    }
-
 //    /**
 //     * @return Algorithm[] Returns an array of Algorithm objects
 //     */
