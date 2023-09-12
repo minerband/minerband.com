@@ -21,24 +21,6 @@ class ChipRepository extends ServiceEntityRepository
         parent::__construct($registry, Chip::class);
     }
 
-    public function add(Chip $entity, bool $flush = false): void
-    {
-        $this->getEntityManager()->persist($entity);
-
-        if ($flush) {
-            $this->getEntityManager()->flush();
-        }
-    }
-
-    public function remove(Chip $entity, bool $flush = false): void
-    {
-        $this->getEntityManager()->remove($entity);
-
-        if ($flush) {
-            $this->getEntityManager()->flush();
-        }
-    }
-
 //    /**
 //     * @return Chip[] Returns an array of Chip objects
 //     */

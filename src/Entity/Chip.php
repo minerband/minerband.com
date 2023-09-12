@@ -2,103 +2,54 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Core\Annotation\ApiFilter;
-use ApiPlatform\Core\Annotation\ApiResource;
 use App\Repository\ChipRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
-use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
-use Symfony\Component\Serializer\Annotation\Groups;
-use Symfony\Component\Serializer\Annotation\SerializedName;
+use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\Validator\Constraints as Assert;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
-/**
- * @Vich\Uploadable()
- * @ApiResource(
- *     collectionOperations={"get"},
- *     itemOperations={
- *          "get"={
- *               "normalization_context"={"groups"={"chip:read", "chip:item:get"}}
- *          }
- *     },
- *     normalizationContext={"groups"={"chip:read"}},
- * )
- * @ORM\Entity(repositoryClass=ChipRepository::class)
- * @UniqueEntity(fields={"name"}, message="Cette puce est déjà répertiorié")
- * @ApiFilter(SearchFilter::class, properties={"name": "partial", "constructor.slug": "partial", "slug": "exact"})
- */
+#[Vich\Uploadable]
+#[ORM\Entity(repositoryClass: ChipRepository::class)]
 class Chip
 {
-    /**
-     * @ORM\Id
-     * @ORM\GeneratedValue
-     * @ORM\Column(type="integer")
-     */
-    private $id;
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
 
-    /**
-     * @ORM\Column(type="string", length=255)
-     * @Assert\NotBlank()
-     * @Groups({"user:item:get", "pool:item:get", "coin:item:get", "chip:read", "constructor:item:get", "component:read", "benchmark:read", "brand:item:get"})
-     */
-    private $name;
+    #[ORM\Column(length: 255)]
+    private ?string $name = null;
 
-    /**
-     * @ORM\ManyToOne(targetEntity=Constructor::class, inversedBy="chips")
-     * @ORM\JoinColumn(nullable=false)
-     * @Groups({"chip:read"})
-     * @Assert\NotBlank()
-     * @Assert\Valid()
-     * @SerializedName("constructeur")
-     */
-    private $constructor;
+    #[ORM\Column]
+    private ?\DateTimeImmutable $productedAt = null;
 
-    /**
-     * @ORM\Column(type="datetime")
-     * @Groups({"chip:read", "constructor:item:get"})
-     */
-    private $productedAt;
+    #[ORM\Column(length: 255)]
+    private ?string $slug = null;
 
-    /**
-     * @ORM\OneToMany(targetEntity=Component::class, mappedBy="chip")
-     * @Groups({"chip:item:get", "constructor:item:get"})
-     */
-    private $components;
+    #[ORM\ManyToOne(inversedBy: 'chips')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Constructor $constructor = null;
 
-    /**
-     * @ORM\Column(type="string", length=255)
-     * @Groups({"chip:read", "component:read", "benchmark:item:get"})
-     */
-    private $slug;
+    #[ORM\OneToMany(mappedBy: 'chip', targetEntity: Component::class)]
+    private Collection $components;
 
-    /**
-     * @ORM\Column(type="string", length=255, nullable=true)
-     * @Groups({"chip:read"})
-     */
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
     private $imageName;
 
-    /**
-     * @var mixed
-     * @Assert\File(
-     *     maxSize = "8192k",
-     *     mimeTypes = {"image/jpeg", "image/png"}
-     * )
-     * @Vich\UploadableField(mapping="default", fileNameProperty="imageName")
-     */
+    #[Assert\File(maxSize: '1024k', mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'])]
+    #[Vich\UploadableField(mapping: "chips", fileNameProperty: "imageName")]
     private $imageFile;
-
-
-    public function __construct()
-    {
-        $this->components = new ArrayCollection();
-    }
 
     public function __toString()
     {
         return $this->name;
+    }
+
+    public function __construct()
+    {
+        $this->components = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -111,9 +62,33 @@ class Chip
         return $this->name;
     }
 
-    public function setName(string $name): self
+    public function setName(string $name): static
     {
         $this->name = $name;
+
+        return $this;
+    }
+
+    public function getProductedAt(): ?\DateTimeImmutable
+    {
+        return $this->productedAt;
+    }
+
+    public function setProductedAt(\DateTimeImmutable $productedAt): static
+    {
+        $this->productedAt = $productedAt;
+
+        return $this;
+    }
+
+    public function getSlug(): ?string
+    {
+        return $this->slug;
+    }
+
+    public function setSlug(string $slug): static
+    {
+        $this->slug = $slug;
 
         return $this;
     }
@@ -123,21 +98,9 @@ class Chip
         return $this->constructor;
     }
 
-    public function setConstructor(?Constructor $constructor): self
+    public function setConstructor(?Constructor $constructor): static
     {
         $this->constructor = $constructor;
-
-        return $this;
-    }
-
-    public function getProductedAt(): ?\DateTimeInterface
-    {
-        return $this->productedAt;
-    }
-
-    public function setProductedAt(\DateTimeInterface $productedAt): self
-    {
-        $this->productedAt = $productedAt;
 
         return $this;
     }
@@ -150,26 +113,17 @@ class Chip
         return $this->components;
     }
 
-    /**
-     * @return int
-     * @Groups({"chip:read"})
-     */
-    public function getComponentsNumber(): int
-    {
-        return count($this->components);
-    }
-
-    public function addComponent(Component $component): self
+    public function addComponent(Component $component): static
     {
         if (!$this->components->contains($component)) {
-            $this->components[] = $component;
+            $this->components->add($component);
             $component->setChip($this);
         }
 
         return $this;
     }
 
-    public function removeComponent(Component $component): self
+    public function removeComponent(Component $component): static
     {
         if ($this->components->removeElement($component)) {
             // set the owning side to null (unless already changed)
@@ -181,51 +135,27 @@ class Chip
         return $this;
     }
 
-    public function getSlug(): ?string
+    public function setImageFile(File $imageFile = null): static
     {
-        return $this->slug;
-    }
-
-    public function setSlug(string $slug): self
-    {
-        $this->slug = $slug;
+        $this->imageFile = $imageFile;
 
         return $this;
     }
 
-    public function getImageName(): ?string
+    public function getImageFile()
     {
-        return $this->imageName;
+        return $this->imageFile;
     }
 
-    public function setImageName(string $imageName): self
+    public function setImageName($imageName): static
     {
         $this->imageName = $imageName;
 
         return $this;
     }
 
-    /**
-     * Get the value of imageFile
-     *
-     * @return  mixed
-     */
-    public function getImageFile()
+    public function getImageName()
     {
-        return $this->imageFile;
-    }
-
-    /**
-     * Set the value of imageFile
-     *
-     * @param  mixed  $imageFile
-     *
-     * @return  self
-     */
-    public function setImageFile($imageFile)
-    {
-        $this->imageFile = $imageFile;
-
-        return $this;
+        return $this->imageName;
     }
 }
