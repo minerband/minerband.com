@@ -2,101 +2,58 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Core\Annotation\ApiFilter;
-use ApiPlatform\Core\Annotation\ApiResource;
 use App\Repository\CoinRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Serializer\Annotation\Groups;
-use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
+use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\Validator\Constraints as Assert;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
-/**
- * @Vich\Uploadable()
- * @ApiResource(
- *     collectionOperations={"get"},
- *     itemOperations={
- *          "get"={
- *               "normalization_context"={"groups"={"coin:read", "coin:item:get"}}
- *          }
- *     },
- *     normalizationContext={"groups"={"coin:read"}},
- * )
- * @ORM\Entity(repositoryClass=CoinRepository::class)
- * @ApiFilter(SearchFilter::class, properties={"name": "partial", "slug": "exact"})
- */
+#[Vich\Uploadable]
+#[ORM\Entity(repositoryClass: CoinRepository::class)]
 class Coin
 {
-    /**
-     * @ORM\Id
-     * @ORM\GeneratedValue
-     * @ORM\Column(type="integer")
-     */
-    private $id;
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
 
-    /**
-     * @ORM\Column(type="string", length=255)
-     * @Groups({"pool:item:get", "coin:read", "benchmark:read", "algorithm:read"})
-     */
-    private $name;
+    #[ORM\Column(length: 255)]
+    private ?string $name = null;
 
-    /**
-     * @ORM\ManyToMany(targetEntity=Algorithm::class, inversedBy="coins")
-     * @Groups({"pool:item:get", "coin:read", "benchmark:read"})
-     */
-    private $algorithm;
+    #[ORM\Column(length: 255)]
+    private ?string $slug = null;
 
-    /**
-     * @ORM\ManyToMany(targetEntity=Pool::class, mappedBy="coin")
-     * @Groups({"coin:read"})
-     */
-    private $pools;
+    #[ORM\Column(nullable: true)]
+    private ?float $usdPerHash = null;
 
-    /**
-     * @ORM\OneToMany(targetEntity=Benchmark::class, mappedBy="coin")
-     */
-    private $benchmarks;
+    #[ORM\OneToMany(mappedBy: 'coin', targetEntity: Benchmark::class)]
+    private Collection $benchmarks;
 
-    /**
-     * @ORM\Column(type="string", length=255)
-     * @Groups({"coin:read", "algorithm:read", "pool:read"})
-     */
-    private $slug;
+    #[ORM\ManyToMany(targetEntity: Algorithm::class, inversedBy: 'coins')]
+    private Collection $algorithms;
 
-    /**
-     * @ORM\Column(type="float", nullable=true)
-     * @Groups("coin:read")
-     */
-    private $eurByHash;
+    #[ORM\ManyToMany(targetEntity: Pool::class, mappedBy: 'coins')]
+    private Collection $pools;
 
-    /**
-     * @ORM\Column(type="string", length=255, nullable=true)
-     * @Groups("coin:read")
-     */
-    private $imageName;
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    private $logoName;
 
-    /**
-     * @var mixed
-     * @Assert\File(
-     *     maxSize = "8192k",
-     *     mimeTypes = {"image/jpeg", "image/png"}
-     * )
-     * @Vich\UploadableField(mapping="default", fileNameProperty="imageName")
-     */
-    private $imageFile;
-
-    public function __construct()
-    {
-        $this->algorithm = new ArrayCollection();
-        $this->pools = new ArrayCollection();
-        $this->benchmarks = new ArrayCollection();
-    }
+    #[Assert\File(maxSize: '1024k', mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'])]
+    #[Vich\UploadableField(mapping: "coins", fileNameProperty: "logoName")]
+    private $logoFile;
 
     public function __toString()
     {
         return $this->name;
+    }
+
+    public function __construct()
+    {
+        $this->benchmarks = new ArrayCollection();
+        $this->algorithms = new ArrayCollection();
+        $this->pools = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -109,69 +66,33 @@ class Coin
         return $this->name;
     }
 
-    public function setName(string $name): self
+    public function setName(string $name): static
     {
         $this->name = $name;
 
         return $this;
     }
 
-    /**
-     * @return Collection<int, Algorithm>
-     */
-    public function getAlgorithm(): Collection
+    public function getSlug(): ?string
     {
-        return $this->algorithm;
+        return $this->slug;
     }
 
-    public function addAlgorithm(Algorithm $algorithm): self
+    public function setSlug(string $slug): static
     {
-        if (!$this->algorithm->contains($algorithm)) {
-            $this->algorithm[] = $algorithm;
-        }
+        $this->slug = $slug;
 
         return $this;
     }
 
-    public function removeAlgorithm(Algorithm $algorithm): self
+    public function getUsdPerHash(): ?float
     {
-        $this->algorithm->removeElement($algorithm);
-
-        return $this;
+        return $this->usdPerHash;
     }
 
-    /**
-     * @return Collection<int, Pool>
-     */
-    public function getPools(): Collection
+    public function setUsdPerHash(?float $usdPerHash): static
     {
-        return $this->pools;
-    }
-
-    /**
-     * @return int
-     * @Groups({"pool:item:get", "coin:read", "algorithm:read"})
-     */
-    public function getPoolsNumber(): int
-    {
-        return count($this->pools);
-    }
-
-    public function addPool(Pool $pool): self
-    {
-        if (!$this->pools->contains($pool)) {
-            $this->pools[] = $pool;
-            $pool->addCoin($this);
-        }
-
-        return $this;
-    }
-
-    public function removePool(Pool $pool): self
-    {
-        if ($this->pools->removeElement($pool)) {
-            $pool->removeCoin($this);
-        }
+        $this->usdPerHash = $usdPerHash;
 
         return $this;
     }
@@ -184,26 +105,17 @@ class Coin
         return $this->benchmarks;
     }
 
-    /**
-     * @return int
-     * @Groups({"pool:item:get", "coin:read", "algorithm:read"})
-     */
-    public function getBenchmarksNumber(): int
-    {
-        return count($this->benchmarks);
-    }
-
-    public function addBenchmark(Benchmark $benchmark): self
+    public function addBenchmark(Benchmark $benchmark): static
     {
         if (!$this->benchmarks->contains($benchmark)) {
-            $this->benchmarks[] = $benchmark;
+            $this->benchmarks->add($benchmark);
             $benchmark->setCoin($this);
         }
 
         return $this;
     }
 
-    public function removeBenchmark(Benchmark $benchmark): self
+    public function removeBenchmark(Benchmark $benchmark): static
     {
         if ($this->benchmarks->removeElement($benchmark)) {
             // set the owning side to null (unless already changed)
@@ -215,63 +127,78 @@ class Coin
         return $this;
     }
 
-    public function getSlug(): ?string
+    /**
+     * @return Collection<int, Algorithm>
+     */
+    public function getAlgorithms(): Collection
     {
-        return $this->slug;
+        return $this->algorithms;
     }
 
-    public function setSlug(string $slug): self
+    public function addAlgorithm(Algorithm $algorithm): static
     {
-        $this->slug = $slug;
+        if (!$this->algorithms->contains($algorithm)) {
+            $this->algorithms->add($algorithm);
+        }
 
         return $this;
     }
 
-    public function getEurByHash(): ?float
+    public function removeAlgorithm(Algorithm $algorithm): static
     {
-        return $this->eurByHash;
-    }
-
-    public function setEurByHash(?float $eurByHash): self
-    {
-        $this->eurByHash = $eurByHash;
-
-        return $this;
-    }
-
-    public function getImageName(): ?string
-    {
-        return $this->imageName;
-    }
-
-    public function setImageName(string $imageName): self
-    {
-        $this->imageName = $imageName;
+        $this->algorithms->removeElement($algorithm);
 
         return $this;
     }
 
     /**
-     * Get the value of imageFile
-     *
-     * @return  mixed
+     * @return Collection<int, Pool>
      */
-    public function getImageFile()
+    public function getPools(): Collection
     {
-        return $this->imageFile;
+        return $this->pools;
     }
 
-    /**
-     * Set the value of imageFile
-     *
-     * @param  mixed  $imageFile
-     *
-     * @return  self
-     */
-    public function setImageFile($imageFile)
+    public function addPool(Pool $pool): static
     {
-        $this->imageFile = $imageFile;
+        if (!$this->pools->contains($pool)) {
+            $this->pools->add($pool);
+            $pool->addCoin($this);
+        }
 
         return $this;
+    }
+
+    public function removePool(Pool $pool): static
+    {
+        if ($this->pools->removeElement($pool)) {
+            $pool->removeCoin($this);
+        }
+
+        return $this;
+    }
+
+    public function setLogoFile(File $logoFile = null): static
+    {
+        $this->logoFile = $logoFile;
+
+        return $this;
+    }
+
+    public function getLogoFile()
+    {
+        return $this->logoFile;
+    }
+
+    public function setLogoName($logoName): static
+    {
+        $this->logoName = $logoName;
+
+        return $this;
+    }
+
+    public function getLogoName()
+    {
+        return $this->logoName;
     }
 }
