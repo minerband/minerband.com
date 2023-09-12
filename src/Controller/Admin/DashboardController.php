@@ -11,7 +11,7 @@ use App\Entity\Brand;
 use App\Entity\Component;
 use App\Entity\Post;
 use App\Entity\Constructor;
-use App\Entity\BlogCategory;
+use App\Entity\Category;
 use App\Entity\Coin;
 use App\Entity\Pool;
 use App\Repository\NewsletterEmailsRepository;
@@ -86,8 +86,8 @@ class DashboardController extends AbstractDashboardController
 
             ]),
             MenuItem::subMenu('Catégories', 'fa fa-bookmark')->setSubItems([
-                MenuItem::linkToCrud('Toutes les catégories', 'fa fa-bookmark-o', BlogCategory::class),
-                MenuItem::linkToCrud('Ajouter un catégorie', 'fa fa-plus', BlogCategory::class)
+                MenuItem::linkToCrud('Toutes les catégories', 'fa fa-bookmark-o', Category::class),
+                MenuItem::linkToCrud('Ajouter un catégorie', 'fa fa-plus', Category::class)
                     ->setAction('new'),
             ]),
 

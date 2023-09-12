@@ -2,8 +2,7 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Core\Annotation\ApiResource;
-use App\Repository\BlogCategoryRepository;
+use App\Repository\CategoryRepository;
 use Carbon\Carbon;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -12,16 +11,8 @@ use Symfony\Component\Serializer\Annotation\Groups;
 use Symfony\Component\Serializer\Annotation\SerializedName;
 use Symfony\Component\Validator\Constraints as Assert;
 
-/**
- *  @ApiResource(
- *     collectionOperations={"get"},
- *     itemOperations={"get"},
- *     normalizationContext={"groups"={"category:read"}},
- *     shortName="category",
- * )
- * @ORM\Entity(repositoryClass=BlogCategoryRepository::class)
- */
-class BlogCategory
+#[ORM\Entity(repositoryClass: CategoryRepository::class)]
+class Category
 {
     /**
      * @ORM\Id

@@ -2,26 +2,26 @@
 
 namespace App\Repository;
 
-use App\Entity\BlogCategory;
+use App\Entity\Category;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<BlogCategory>
+ * @extends ServiceEntityRepository<Category>
  *
- * @method BlogCategory|null find($id, $lockMode = null, $lockVersion = null)
- * @method BlogCategory|null findOneBy(array $criteria, array $orderBy = null)
- * @method BlogCategory[]    findAll()
- * @method BlogCategory[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ * @method Category|null find($id, $lockMode = null, $lockVersion = null)
+ * @method Category|null findOneBy(array $criteria, array $orderBy = null)
+ * @method Category[]    findAll()
+ * @method Category[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
-class BlogCategoryRepository extends ServiceEntityRepository
+class CategoryRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
-        parent::__construct($registry, BlogCategory::class);
+        parent::__construct($registry, Category::class);
     }
 
-    public function add(BlogCategory $entity, bool $flush = false): void
+    public function add(Category $entity, bool $flush = false): void
     {
         $this->getEntityManager()->persist($entity);
 
@@ -30,7 +30,7 @@ class BlogCategoryRepository extends ServiceEntityRepository
         }
     }
 
-    public function remove(BlogCategory $entity, bool $flush = false): void
+    public function remove(Category $entity, bool $flush = false): void
     {
         $this->getEntityManager()->remove($entity);
 
@@ -40,7 +40,7 @@ class BlogCategoryRepository extends ServiceEntityRepository
     }
 
 //    /**
-//     * @return BlogCategory[] Returns an array of BlogCategory objects
+//     * @return Category[] Returns an array of Category objects
 //     */
 //    public function findByExampleField($value): array
 //    {

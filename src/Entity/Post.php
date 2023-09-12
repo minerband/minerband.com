@@ -2,18 +2,13 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Core\Annotation\ApiFilter;
-use ApiPlatform\Core\Annotation\ApiResource;
 use App\Repository\PostRepository;
 use App\Services\Status;
 use Carbon\Carbon;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
-use Symfony\Component\Serializer\Annotation\Groups;
-use Symfony\Component\Serializer\Annotation\SerializedName;
 use Symfony\Component\Validator\Constraints as Assert;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
@@ -35,7 +30,7 @@ class Post
     #[Assert\NotBlank]
     private ?string $content;
 
-    #[ORM\ManyToMany(targetEntity: BlogCategory::class, inversedBy: "blogArticles")]
+    #[ORM\ManyToMany(targetEntity: Category::class, inversedBy: "blogArticles")]
     private ArrayCollection $category;
 
     #[ORM\ManyToMany(targetEntity: User::class, inversedBy: "posts")]
@@ -124,14 +119,14 @@ class Post
     }
 
     /**
-     * @return Collection<int, BlogCategory>
+     * @return Collection<int, Category>
      */
     public function getCategory(): Collection
     {
         return $this->category;
     }
 
-    public function addCategory(BlogCategory $category): self
+    public function addCategory(Category $category): self
     {
         if (!$this->category->contains($category)) {
             $this->category[] = $category;
@@ -140,7 +135,7 @@ class Post
         return $this;
     }
 
-    public function removeCategory(BlogCategory $category): self
+    public function removeCategory(Category $category): self
     {
         $this->category->removeElement($category);
 
