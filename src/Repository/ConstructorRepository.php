@@ -21,24 +21,6 @@ class ConstructorRepository extends ServiceEntityRepository
         parent::__construct($registry, Constructor::class);
     }
 
-    public function add(Constructor $entity, bool $flush = false): void
-    {
-        $this->getEntityManager()->persist($entity);
-
-        if ($flush) {
-            $this->getEntityManager()->flush();
-        }
-    }
-
-    public function remove(Constructor $entity, bool $flush = false): void
-    {
-        $this->getEntityManager()->remove($entity);
-
-        if ($flush) {
-            $this->getEntityManager()->flush();
-        }
-    }
-
 //    /**
 //     * @return Constructor[] Returns an array of Constructor objects
 //     */
