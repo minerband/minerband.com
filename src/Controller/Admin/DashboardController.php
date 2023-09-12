@@ -91,7 +91,6 @@ class DashboardController extends AbstractDashboardController
                 MenuItem::linkToCrud('Ajouter un catégorie', 'fa fa-plus', BlogCategory::class)
                     ->setAction('new'),
             ]),
-            MenuItem::linkToCrud('Status', 'fa fa-th-list', BlogArticleStatus::class),
 
             MenuItem::section(),
 
