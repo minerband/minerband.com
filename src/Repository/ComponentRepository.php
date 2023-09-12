@@ -21,24 +21,6 @@ class ComponentRepository extends ServiceEntityRepository
         parent::__construct($registry, Component::class);
     }
 
-    public function add(Component $entity, bool $flush = false): void
-    {
-        $this->getEntityManager()->persist($entity);
-
-        if ($flush) {
-            $this->getEntityManager()->flush();
-        }
-    }
-
-    public function remove(Component $entity, bool $flush = false): void
-    {
-        $this->getEntityManager()->remove($entity);
-
-        if ($flush) {
-            $this->getEntityManager()->flush();
-        }
-    }
-
 //    /**
 //     * @return Component[] Returns an array of Component objects
 //     */
