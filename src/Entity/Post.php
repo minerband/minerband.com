@@ -38,7 +38,7 @@ class Post
     #[ORM\ManyToMany(targetEntity: BlogCategory::class, inversedBy: "blogArticles")]
     private ArrayCollection $category;
 
-    #[ORM\ManyToMany(targetEntity: User::class, inversedBy: "blogArticles")]
+    #[ORM\ManyToMany(targetEntity: User::class, inversedBy: "posts")]
     #[ORM\JoinColumn(nullable: false)]
     #[Assert\NotBlank]
     private ?ArrayCollection $author;

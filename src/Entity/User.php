@@ -41,7 +41,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private string $password;
 
     #[ORM\ManyToMany(targetEntity: Post::class, mappedBy: "author")]
-    private ArrayCollection $blogArticles;
+    private ArrayCollection $posts;
 
     #[ORM\Column(type: "boolean")]
     private bool $isVerified = false;
@@ -71,7 +71,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function __construct()
     {
-        $this->blogArticles = new ArrayCollection();
+        $this->posts = new ArrayCollection();
         $this->benchmarks = new ArrayCollection();
         $this->biography = "Un utilisateur dont on ne sait rien";
 
@@ -166,25 +166,25 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /**
      * @return Collection<int, Post>
      */
-    public function getBlogArticles(): Collection
+    public function getPosts(): Collection
     {
-        return $this->blogArticles;
+        return $this->posts;
     }
 
-    public function addBlogArticle(Post $blogArticle): self
+    public function addPost(Post $post): self
     {
-        if (!$this->blogArticles->contains($blogArticle)) {
-            $this->blogArticles[] = $blogArticle;
-            $blogArticle->addAuthor($this);
+        if (!$this->posts->contains($post)) {
+            $this->posts[] = $post;
+            $post->addAuthor($this);
         }
 
         return $this;
     }
 
-    public function removeBlogArticle(Post $blogArticle): self
+    public function removePost(Post $post): self
     {
-        if ($this->blogArticles->removeElement($blogArticle)) {
-            $blogArticle->removeAuthor($this);
+        if ($this->posts->removeElement($post)) {
+            $post->removeAuthor($this);
         }
 
         return $this;
