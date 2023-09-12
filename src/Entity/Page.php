@@ -13,7 +13,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
 
 #[ORM\Entity(repositoryClass: PageRepository::class)]
-#[UniqueEntity(fields: ['slug'], message: "Ce")]
+#[UniqueEntity(fields: ['slug'], message: "Cette page existe déjà")]
 class Page
 {
     #[ORM\Id]
