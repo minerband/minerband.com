@@ -103,14 +103,14 @@ class Page
         return $this->updatedAt;
     }
 
-    public function isIsPublished(): ?bool
+    public function isStatus(): ?string
     {
-        return $this->isPublished;
+        return $this->status;
     }
 
-    public function setIsPublished(bool $isPublished): self
+    public function setStatus(string $status): self
     {
-        $this->isPublished = $isPublished;
+        $this->status = $status;
 
         return $this;
     }
