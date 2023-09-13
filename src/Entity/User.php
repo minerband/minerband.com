@@ -42,7 +42,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private string $password;
 
     #[ORM\ManyToMany(targetEntity: Post::class, mappedBy: "author")]
-    private ArrayCollection $posts;
+    private Collection $posts;
 
     #[ORM\Column(type: "boolean")]
     private bool $isVerified = false;
