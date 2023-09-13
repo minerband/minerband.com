@@ -3,9 +3,11 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Post;
+use App\Service\Status;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ImageField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\SlugField;
@@ -25,17 +27,26 @@ class PostCrudController extends AbstractCrudController
     public function configureFields(string $pageName): iterable
     {
         $imageFile = TextareaField::new('imageFile')->setFormType(VichImageType::class)->setLabel('Miniature');
-        $image = ImageField::new('imageName')->setBasePath('/images/articles');
+        $image = ImageField::new('imageName')->setBasePath('/images/posts');
 
         $fields = [
             TextField::new('title'),
             TextEditorField::new('content')->hideOnIndex()->setFormType(CKEditorType::class),
             AssociationField::new('category'),
             AssociationField::new('author'),
+            ChoiceField::new('status')
+                ->setChoices([
+                    'Publié' => Status::STATUS_PUBLISHED,
+                    'En attente' => Status::STATUS_PENDING,
+                    'Privé' => Status::STATUS_PRIVATE,
+                ])
+                ->renderExpanded()
+                ->allowMultipleChoices(false)
+                ->setValue(Status::STATUS_PENDING),
             SlugField::new('slug')->setTargetFieldName('title'),
         ];
 
-        if ($pageName == Crud::PAGE_INDEX || $pageName == Crud::PAGE_DETAIL){
+        if ($pageName == Crud::PAGE_INDEX || $pageName == Crud::PAGE_DETAIL) {
             $fields[] = $image;
         } else {
             $fields[] = $imageFile;
