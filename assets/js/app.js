@@ -4,8 +4,6 @@ import error from "../vue/layouts/error";
 import contact from "../vue/pages/contact";
 import download from "../vue/pages/softwares/download";
 import page from "../vue/pages/page";
-import brands from "../vue/pages/brands/brands";
-import singleBrand from "../vue/pages/brands/singleBrand";
 import singlePuce from "../vue/pages/puces/singlePuce";
 import singleComponent from "../vue/pages/components/singleComponent";
 import constructors from "../vue/pages/constructors/constructors";
@@ -30,8 +28,6 @@ const routes = [
     {name: 'comparePageVS', path: '/compare/:gpu1-vs-:gpu2', component: compare},
     {name: 'profilePage', path: '/profile/:username', component: profile},
     {name: 'contactPage', path: '/contact', component: contact},
-    {name: 'brandsPage', path: '/brands', component: brands},
-    {name: 'singleBrand', path: '/brands/:slug', component: singleBrand},
     {name: 'constructorPage', path: '/constructors', component: constructors},
     {name: 'singleConstructor', path: '/constructors/:slug', component: singleConstructor},
     {name: 'chipPage', path: '/chips', component: puce},
