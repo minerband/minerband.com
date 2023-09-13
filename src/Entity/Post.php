@@ -54,7 +54,7 @@ class Post
     private ?string $slug;
 
     #[ORM\Column(type: "string", length: 255, unique: true)]
-    private ?string $imageName;
+    private $imageName;
 
     #[Assert\File(maxSize: "8192k", mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'])]
     #[Vich\UploadableField(mapping: "posts", fileNameProperty: "imageName")]
