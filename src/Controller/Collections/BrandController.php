@@ -19,4 +19,12 @@ class BrandController extends AbstractController
             'brands' => $brandRepository->findAll(),
         ]);
     }
+
+    #[Route('/{slug}', name: '_brand')]
+    public function brand(Brand $brand): Response
+    {
+        return $this->render('brand/brand.html.twig', [
+            'brand' => $brand,
+        ]);
+    }
 }

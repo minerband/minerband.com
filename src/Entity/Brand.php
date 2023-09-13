@@ -98,6 +98,11 @@ class Brand
         return $this->components;
     }
 
+    public function getComponentsLenght(): int
+    {
+        return $this->components->count();
+    }
+
     public function addComponent(Component $component): static
     {
         if (!$this->components->contains($component)) {
