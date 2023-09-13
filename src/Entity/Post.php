@@ -16,7 +16,7 @@ use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 #[Vich\Uploadable]
 #[ORM\Entity(repositoryClass: PostRepository::class)]
-#[UniqueEntity(fields: ['slug'], message: "Cet article existe déjà")]
+#[UniqueEntity(fields: ['slug'], message: "Cet article.html.twig existe déjà")]
 class Post
 {
     #[ORM\Id]
@@ -58,7 +58,7 @@ class Post
 
     #[Assert\File(maxSize: "8192k", mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'])]
     #[Vich\UploadableField(mapping: "posts", fileNameProperty: "imageName")]
-    private mixed $imageFile;
+    private $imageFile;
 
     public function __toString()
     {
