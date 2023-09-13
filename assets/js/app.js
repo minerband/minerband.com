@@ -3,8 +3,6 @@ import calculator from "../vue/pages/softwares/calculator";
 import error from "../vue/layouts/error";
 import contact from "../vue/pages/contact";
 import download from "../vue/pages/softwares/download";
-import blog from "../vue/pages/blog/blog";
-import article from "../vue/pages/blog/article";
 import page from "../vue/pages/page";
 import brands from "../vue/pages/brands/brands";
 import singleBrand from "../vue/pages/brands/singleBrand";
@@ -49,8 +47,6 @@ const routes = [
     {name: 'algorithmPage', path: '/algorithms', component: algorithm},
     {name: 'singleAlgorithm', path: '/algorithms/:slug', component: singleAlgorithm},
     {name: 'downloadPage', path: '/download', component: download},
-    {name: 'blogPage', path: '/blog', component: blog},
-    {name: 'singleArticle', path: '/blog/:slug', component: article},
     {name: 'collaboratorsPage', path: '/collaborators', component: collaborators},
     {name: 'singlePage', path: '/:slug', component: page},
     {path: '/:pathMatch(.*)*', component: error},
