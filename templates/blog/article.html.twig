@@ -19,10 +19,12 @@
             <div class="antialiased text-summary text-slate-400">
                 <div class="max-w-8xl mx-auto">
                     <div
+                            {{ stimulus_controller('blog--summary') }}
                             class="grid lg:grid-cols-4 grid-cols-1 gap-4"
                     >
                         <div class="hidden lg:block col-span-1 w-full mx-auto">
                             <div
+                                    {{ stimulus_target('blog--summary', 'summary') }}
                                     class="sticky top-28 bg-slate-900 rounded-xl px-3 py-6 list-none">
                             </div>
                         </div>
@@ -34,6 +36,7 @@
                                      class="w-full rounded-xl aspect-[16/7] object-cover">
                             </figure>
                             <div
+                                    {{ stimulus_target('blog--summary', 'content') }}
                                     class="md:text-justify text-left text-xl"
                             >
                                 {{ post.content|raw }}
