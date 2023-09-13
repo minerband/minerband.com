@@ -48,7 +48,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private bool $isVerified = false;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
-    private string $biography;
+    private ?string $biography;
 
     #[ORM\Column(type: "string", length: 255)]
     private ?string $avatarUrl;
