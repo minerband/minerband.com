@@ -1,5 +1,4 @@
 import {createRouter, createWebHistory} from "vue-router";
-import homepage from "../vue/pages/homepage";
 import calculator from "../vue/pages/softwares/calculator";
 import error from "../vue/layouts/error";
 import contact from "../vue/pages/contact";
@@ -27,7 +26,6 @@ import singleAlgorithm from "../vue/pages/algorithms/singleAlgorithm";
 import collaborators from "@/vue/pages/collaborators";
 
 const routes = [
-    {name: 'homePage', path: '/', component: homepage},
     {name: 'calculatorPage', path: '/calculator', component: calculator},
     {name: 'comparePage', path: '/compare', component: compare},
     {name: 'comparePageVSwithout2', path: '/compare/:gpu1-vs-', component: compare},
