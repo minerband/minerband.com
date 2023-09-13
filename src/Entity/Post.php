@@ -57,7 +57,7 @@ class Post
     private ?string $imageName;
 
     #[Assert\File(maxSize: "8192k", mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'])]
-    #[Vich\UploadableField(mapping: "articles", fileNameProperty: "imageName")]
+    #[Vich\UploadableField(mapping: "posts", fileNameProperty: "imageName")]
     private mixed $imageFile;
 
     public function __toString()
