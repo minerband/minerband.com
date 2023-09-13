@@ -18,4 +18,12 @@ class BlogController extends AbstractController
             'posts' => $postRepository->findBy([], ['createdAt' => 'DESC']),
         ]);
     }
+
+    #[Route('/{slug}', name: '_article')]
+    public function article(Post $post): Response
+    {
+        return $this->render('blog/article.html.twig', [
+            'post' => $post,
+        ]);
+    }
 }
