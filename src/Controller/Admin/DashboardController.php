@@ -33,28 +33,9 @@ class DashboardController extends AbstractDashboardController
 {
     #[IsGranted('ROLE_ADMIN')]
     #[Route('/admin', name: 'admin')]
-    public function index(ChartBuilderInterface $chartBuilder = null, UserRepository $userRepository = null, NewsletterEmailRepository $newsletterEmailRepository = null): Response
+    public function index(): Response
     {
-        assert(null !== $chartBuilder);
-        assert(null !== $userRepository);
-        assert(null !== $newsletterEmailRepository);
-
-        return $this->render('admin/my-dashboard.html.twig', [
-            'registeredUsersChart' => $this->userChart($chartBuilder, $userRepository),
-            'usersLast' => $userRepository->findBy(
-                array(),
-                array('id' => 'DESC'),
-                10,
-                0
-            ),
-            'newsletterChart' => $this->newsletterChart($chartBuilder, $newsletterEmailRepository),
-            'newsletterLast' => $newsletterEmailRepository->findBy(
-                array(),
-                array('id' => 'DESC'),
-                10,
-                0
-            ),
-        ]);
+        return $this->render('admin/my-dashboard.html.twig');
     }
 
     public function configureDashboard(): Dashboard
@@ -129,95 +110,5 @@ class DashboardController extends AbstractDashboardController
     {
         return parent::configureAssets()
             ->addWebpackEncoreEntry('admin');
-    }
-
-    private function userChart(ChartBuilderInterface $chartBuilder, UserRepository $userRepository): Chart
-    {
-        $currentYear = [];
-        $lastYear = [];
-
-        for ($i = 1; $i <= 12; $i++) {
-            $currentYear[] += $userRepository->countByMonth(2022, $i);
-            $lastYear[] += $userRepository->countByMonth(2021, $i);
-        }
-
-        $chart = $chartBuilder->createChart(Chart::TYPE_LINE);
-        $chart->setData([
-            'labels' => ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'],
-            'datasets' => [
-                [
-                    'label' => '2022',
-                    'backgroundColor' => '#6BC4CA',
-                    'borderColor' => '#6BC4CA',
-                    'data' => $currentYear,
-                ],
-                [
-                    'label' => '2021',
-                    'backgroundColor' => '#422665',
-                    'borderColor' => '#422665',
-                    'data' => $lastYear,
-                ],
-            ],
-        ]);
-
-        $chart->setOptions([
-            'scales' => [
-                'y' => [
-                    'beginAtZero' => true,
-                    'ticks' => [
-                        'stepSize' => 1
-                    ]
-                ],
-            ],
-            'plugins' => [
-                'title' => [
-                    'display' => true,
-                    'text' => 'Utilisateurs inscrits'
-                ]
-            ]
-        ]);
-
-        return $chart;
-    }
-
-    private function newsletterChart(ChartBuilderInterface $chartBuilder, NewsletterEmailRepository $newsletterEmailRepository): Chart
-    {
-        $currentYear = [];
-
-        for ($i = 1; $i <= 12; $i++) {
-            $currentYear[] += $newsletterEmailRepository->countByMonth($i);
-        }
-
-        $chart = $chartBuilder->createChart(Chart::TYPE_LINE);
-        $chart->setData([
-            'labels' => ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'],
-            'datasets' => [
-                [
-                    'label' => '2022',
-                    'backgroundColor' => '#6BC4CA',
-                    'borderColor' => '#6BC4CA',
-                    'data' => $currentYear,
-                ],
-            ],
-        ]);
-
-        $chart->setOptions([
-            'scales' => [
-                'y' => [
-                    'beginAtZero' => true,
-                    'ticks' => [
-                        'stepSize' => 1
-                    ]
-                ],
-            ],
-            'plugins' => [
-                'title' => [
-                    'display' => true,
-                    'text' => 'Inscriptions à la Newsletter'
-                ]
-            ]
-        ]);
-
-        return $chart;
     }
 }
