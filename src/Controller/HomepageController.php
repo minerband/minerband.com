@@ -2,7 +2,7 @@
 
 namespace App\Controller;
 
-use App\Entity\NewsletterEmails;
+use App\Entity\NewsletterEmail;
 use App\Form\NewsletterType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -17,7 +17,7 @@ class HomepageController extends AbstractController
      */
     public function index(Request $request, EntityManagerInterface $entityManager): Response
     {
-        $task = new NewsletterEmails();
+        $task = new NewsletterEmail();
 
         $form = $this->createForm(NewsletterType::class, $task);
 
@@ -35,6 +35,31 @@ class HomepageController extends AbstractController
         }
 
         return $this->render('homepage/index.html.twig', [
+            'newsletterEmail' => $form->createView(),
+        ]);
+    }
+
+    #[Route('/nextr', name: 'mentions-legales')]
+    public function mentionsLegales(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $task = new NewsletterEmail();
+
+        $form = $this->createForm(NewsletterType::class, $task);
+
+        $form->handleRequest($request);
+        if ($form->isSubmitted()) {
+            if ($form->isValid()) {
+                $entityManager->persist($task);
+                $entityManager->flush();
+
+                $this->addFlash('success', 'Votre email a bien été enregistrée !');
+            } else {
+                $this->addFlash('danger', 'Votre adresse mail a déjà été enregistrée');
+            }
+            return $this->redirectToRoute('minerband');
+        }
+
+        return $this->render('homepage/nextr.html.twig', [
             'newsletterEmail' => $form->createView(),
         ]);
     }

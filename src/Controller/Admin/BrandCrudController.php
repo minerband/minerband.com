@@ -22,8 +22,8 @@ class BrandCrudController extends AbstractCrudController
 
     public function configureFields(string $pageName): iterable
     {
-        $imageFile = TextareaField::new('imageFile')->setFormType(VichImageType::class)->setLabel('Miniature');
-        $image = ImageField::new('imageName')->setBasePath('/images/default');
+        $imageFile = TextareaField::new('logoFile')->setFormType(VichImageType::class)->setLabel('Miniature');
+        $image = ImageField::new('logoName')->setBasePath('/images/brands');
 
         $fields = [
             TextField::new('name'),

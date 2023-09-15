@@ -26,9 +26,9 @@
           content="https://www.minerband.com{{ asset('assets/images/minerband_email_background.png') }}">
 
     <link rel="icon" href="{{ asset('assets/images/minerbandlogo.svg') }}">
-    <title>{% block title %}{{ title }}{% endblock %}</title>
+    <title>{% block title %}{% endblock %} | Minerband</title>
     {% block stylesheets %}
-        {{ encore_entry_link_tags('tailwind') }}
+        {{ encore_entry_link_tags('app') }}
         {{ encore_entry_link_tags('font') }}
     {% endblock %}
 </head>
@@ -36,7 +36,7 @@
         {{ stimulus_controller('notyf', {
             flashes: app.flashes(['success', 'warning', 'error'])|json_encode
         }) }}
-        class="leading-normal tracking-normal text-white bg-minerband-dark"
+        class="leading-normal tracking-normal text-white bg-minerband-blue-950"
 >
 {% include '_includes/_navbar.html.twig' %}
 

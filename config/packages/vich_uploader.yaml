@@ -2,12 +2,59 @@ vich_uploader:
     db_driver: orm
 
     mappings:
-        default:
-            uri_prefix: /images/default
-            upload_destination: '%kernel.project_dir%/public/images/default'
-        articles:
-            uri_prefix: /images/articles
-            upload_destination: '%kernel.project_dir%/public/images/articles'
+        brands:
+            uri_prefix: /images/brands
+            upload_destination: '%kernel.project_dir%/public/images/brands'
+            namer:
+                service: Vich\UploaderBundle\Naming\HashNamer
+                options: { algorithm: 'sha256', length: 50 }
+            delete_on_remove: true
+        chips:
+            uri_prefix: /images/chips
+            upload_destination: '%kernel.project_dir%/public/images/chips'
+            namer:
+                service: Vich\UploaderBundle\Naming\HashNamer
+                options: { algorithm: 'sha256', length: 50 }
+            delete_on_remove: true
+        coins:
+            uri_prefix: /images/coins
+            upload_destination: '%kernel.project_dir%/public/images/coins'
+            namer:
+                service: Vich\UploaderBundle\Naming\HashNamer
+                options: { algorithm: 'sha256', length: 50 }
+            delete_on_remove: true
+        components:
+            uri_prefix: /images/components
+            upload_destination: '%kernel.project_dir%/public/images/components'
+            namer:
+                service: Vich\UploaderBundle\Naming\HashNamer
+                options: { algorithm: 'sha256', length: 50 }
+            delete_on_remove: true
+        constructors:
+            uri_prefix: /images/constructors
+            upload_destination: '%kernel.project_dir%/public/images/constructors'
+            namer:
+                service: Vich\UploaderBundle\Naming\HashNamer
+                options: { algorithm: 'sha256', length: 50 }
+            delete_on_remove: true
+        pools:
+            uri_prefix: /images/pools
+            upload_destination: '%kernel.project_dir%/public/images/pools'
+            namer:
+                service: Vich\UploaderBundle\Naming\HashNamer
+                options: { algorithm: 'sha256', length: 50 }
+            delete_on_remove: true
+        posts:
+            uri_prefix: /images/posts
+            upload_destination: '%kernel.project_dir%/public/images/posts'
+            namer:
+                service: Vich\UploaderBundle\Naming\HashNamer
+                options: { algorithm: 'sha256', length: 50 }
+            delete_on_remove: true
         avatars:
             uri_prefix: /images/avatars
             upload_destination: '%kernel.project_dir%/public/images/avatars'
+            namer:
+                service: Vich\UploaderBundle\Naming\HashNamer
+                options: { algorithm: 'sha256', length: 50 }
+            delete_on_remove: true

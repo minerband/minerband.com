@@ -5,18 +5,16 @@ namespace App\Controller\Admin;
 use App\Entity\Algorithm;
 use App\Entity\Benchmark;
 use App\Entity\Chip;
-use App\Entity\Posts;
+use App\Entity\Page;
 use App\Entity\User;
 use App\Entity\Brand;
 use App\Entity\Component;
-use App\Entity\BlogArticle;
+use App\Entity\Post;
 use App\Entity\Constructor;
-use App\Entity\BlogCategory;
-use App\Entity\BlogArticleStatus;
-use App\Entity\BlogArticleComment;
+use App\Entity\Category;
 use App\Entity\Coin;
 use App\Entity\Pool;
-use App\Repository\NewsletterEmailsRepository;
+use App\Repository\NewsletterEmailRepository;
 use App\Repository\UserRepository;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
@@ -35,28 +33,9 @@ class DashboardController extends AbstractDashboardController
 {
     #[IsGranted('ROLE_ADMIN')]
     #[Route('/admin', name: 'admin')]
-    public function index(ChartBuilderInterface $chartBuilder = null, UserRepository $userRepository = null, NewsletterEmailsRepository $newsletterEmailsRepository = null): Response
+    public function index(): Response
     {
-        assert(null !== $chartBuilder);
-        assert(null !== $userRepository);
-        assert(null !== $newsletterEmailsRepository);
-
-        return $this->render('admin/my-dashboard.html.twig', [
-            'registeredUsersChart' => $this->userChart($chartBuilder, $userRepository),
-            'usersLast' => $userRepository->findBy(
-                array(),
-                array('id' => 'DESC'),
-                10,
-                0
-            ),
-            'newsletterChart' => $this->newsletterChart($chartBuilder, $newsletterEmailsRepository),
-            'newsletterLast' => $newsletterEmailsRepository->findBy(
-                array(),
-                array('id' => 'DESC'),
-                10,
-                0
-            ),
-        ]);
+        return $this->render('admin/my-dashboard.html.twig');
     }
 
     public function configureDashboard(): Dashboard
@@ -69,7 +48,7 @@ class DashboardController extends AbstractDashboardController
     {
         return [
             MenuItem::linkToDashboard('Dashboard', 'fa fa-dashboard'),
-            MenuItem::linkToCrud('Posts', 'fa fa-file-text', Posts::class),
+            MenuItem::linkToCrud('Posts', 'fa fa-file-text', Page::class),
             MenuItem::subMenu('Utilisateurs', 'fa fa-user')->setSubItems([
                 MenuItem::linkToCrud('Tous les utilisateurs', 'fa fa-users', User::class),
                 MenuItem::linkToCrud('Ajouter un nouvel utilisateur', 'fa fa-plus', User::class)
@@ -82,18 +61,16 @@ class DashboardController extends AbstractDashboardController
 
             MenuItem::section('Blog'),
             MenuItem::subMenu('Articles', 'fa fa-file-text')->setSubItems([
-                MenuItem::linkToCrud('Tous les articles', 'fa fa-book', BlogArticle::class),
-                MenuItem::linkToCrud('Ajouter un article', 'fa fa-plus', BlogArticle::class)
+                MenuItem::linkToCrud('Tous les articles', 'fa fa-book', Post::class),
+                MenuItem::linkToCrud('Ajouter un article', 'fa fa-plus', Post::class)
                     ->setAction('new'),
 
             ]),
             MenuItem::subMenu('Catégories', 'fa fa-bookmark')->setSubItems([
-                MenuItem::linkToCrud('Toutes les catégories', 'fa fa-bookmark-o', BlogCategory::class),
-                MenuItem::linkToCrud('Ajouter un catégorie', 'fa fa-plus', BlogCategory::class)
+                MenuItem::linkToCrud('Toutes les catégories', 'fa fa-bookmark-o', Category::class),
+                MenuItem::linkToCrud('Ajouter un catégorie', 'fa fa-plus', Category::class)
                     ->setAction('new'),
             ]),
-            MenuItem::linkToCrud('Commentaires', 'fa fa-comments', BlogArticleComment::class),
-            MenuItem::linkToCrud('Status', 'fa fa-th-list', BlogArticleStatus::class),
 
             MenuItem::section(),
 
@@ -133,95 +110,5 @@ class DashboardController extends AbstractDashboardController
     {
         return parent::configureAssets()
             ->addWebpackEncoreEntry('admin');
-    }
-
-    private function userChart(ChartBuilderInterface $chartBuilder, UserRepository $userRepository): Chart
-    {
-        $currentYear = [];
-        $lastYear = [];
-
-        for ($i = 1; $i <= 12; $i++) {
-            $currentYear[] += $userRepository->countByMonth(2022, $i);
-            $lastYear[] += $userRepository->countByMonth(2021, $i);
-        }
-
-        $chart = $chartBuilder->createChart(Chart::TYPE_LINE);
-        $chart->setData([
-            'labels' => ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'],
-            'datasets' => [
-                [
-                    'label' => '2022',
-                    'backgroundColor' => '#6BC4CA',
-                    'borderColor' => '#6BC4CA',
-                    'data' => $currentYear,
-                ],
-                [
-                    'label' => '2021',
-                    'backgroundColor' => '#422665',
-                    'borderColor' => '#422665',
-                    'data' => $lastYear,
-                ],
-            ],
-        ]);
-
-        $chart->setOptions([
-            'scales' => [
-                'y' => [
-                    'beginAtZero' => true,
-                    'ticks' => [
-                        'stepSize' => 1
-                    ]
-                ],
-            ],
-            'plugins' => [
-                'title' => [
-                    'display' => true,
-                    'text' => 'Utilisateurs inscrits'
-                ]
-            ]
-        ]);
-
-        return $chart;
-    }
-
-    private function newsletterChart(ChartBuilderInterface $chartBuilder, NewsletterEmailsRepository $newsletterEmailsRepository): Chart
-    {
-        $currentYear = [];
-
-        for ($i = 1; $i <= 12; $i++) {
-            $currentYear[] += $newsletterEmailsRepository->countByMonth($i);
-        }
-
-        $chart = $chartBuilder->createChart(Chart::TYPE_LINE);
-        $chart->setData([
-            'labels' => ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'],
-            'datasets' => [
-                [
-                    'label' => '2022',
-                    'backgroundColor' => '#6BC4CA',
-                    'borderColor' => '#6BC4CA',
-                    'data' => $currentYear,
-                ],
-            ],
-        ]);
-
-        $chart->setOptions([
-            'scales' => [
-                'y' => [
-                    'beginAtZero' => true,
-                    'ticks' => [
-                        'stepSize' => 1
-                    ]
-                ],
-            ],
-            'plugins' => [
-                'title' => [
-                    'display' => true,
-                    'text' => 'Inscriptions à la Newsletter'
-                ]
-            ]
-        ]);
-
-        return $chart;
     }
 }

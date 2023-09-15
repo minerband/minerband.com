@@ -1,14 +1,9 @@
 import {createRouter, createWebHistory} from "vue-router";
-import homepage from "../vue/pages/homepage";
 import calculator from "../vue/pages/softwares/calculator";
 import error from "../vue/layouts/error";
 import contact from "../vue/pages/contact";
 import download from "../vue/pages/softwares/download";
-import blog from "../vue/pages/blog/blog";
-import article from "../vue/pages/blog/article";
 import page from "../vue/pages/page";
-import brands from "../vue/pages/brands/brands";
-import singleBrand from "../vue/pages/brands/singleBrand";
 import singlePuce from "../vue/pages/puces/singlePuce";
 import singleComponent from "../vue/pages/components/singleComponent";
 import constructors from "../vue/pages/constructors/constructors";
@@ -27,15 +22,12 @@ import singleAlgorithm from "../vue/pages/algorithms/singleAlgorithm";
 import collaborators from "@/vue/pages/collaborators";
 
 const routes = [
-    {name: 'homePage', path: '/', component: homepage},
     {name: 'calculatorPage', path: '/calculator', component: calculator},
     {name: 'comparePage', path: '/compare', component: compare},
     {name: 'comparePageVSwithout2', path: '/compare/:gpu1-vs-', component: compare},
     {name: 'comparePageVS', path: '/compare/:gpu1-vs-:gpu2', component: compare},
     {name: 'profilePage', path: '/profile/:username', component: profile},
     {name: 'contactPage', path: '/contact', component: contact},
-    {name: 'brandsPage', path: '/brands', component: brands},
-    {name: 'singleBrand', path: '/brands/:slug', component: singleBrand},
     {name: 'constructorPage', path: '/constructors', component: constructors},
     {name: 'singleConstructor', path: '/constructors/:slug', component: singleConstructor},
     {name: 'chipPage', path: '/chips', component: puce},
@@ -51,8 +43,6 @@ const routes = [
     {name: 'algorithmPage', path: '/algorithms', component: algorithm},
     {name: 'singleAlgorithm', path: '/algorithms/:slug', component: singleAlgorithm},
     {name: 'downloadPage', path: '/download', component: download},
-    {name: 'blogPage', path: '/blog', component: blog},
-    {name: 'singleArticle', path: '/blog/:slug', component: article},
     {name: 'collaboratorsPage', path: '/collaborators', component: collaborators},
     {name: 'singlePage', path: '/:slug', component: page},
     {path: '/:pathMatch(.*)*', component: error},

@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block body %}
+    <div class="space-y-24 py-24">
+        <div class="container px-4 mx-auto space-y-16 pt-12">
+            <div class="relative w-full">
+            <span class="top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-gray-900 opacity-30 font-grandis-bold lowercase text-center w-full hidden md:block lg:text-9xl text-8xl font-bold leading-tight absolute">
+                article
+            </span>
+                <h1 class="text-white font-grandis capitalize text-center w-full text-3xl md:text-5xl font-bold leading-tight relative z-10">
+                <span class="break-all text-transparent bg-clip-text bg-gradient-to-br from-minerband-blue-400 to-minerband-blue-600 font-grandis-bold">
+                    {{ post.title }}
+                </span>
+                </h1>
+            </div>
+
+            <div class="antialiased text-summary text-slate-400">
+                <div class="max-w-8xl mx-auto">
+                    <div
+                            {{ stimulus_controller('blog--summary') }}
+                            class="grid lg:grid-cols-4 grid-cols-1 gap-4"
+                    >
+                        <div class="hidden lg:block col-span-1 w-full mx-auto">
+                            <div
+                                    {{ stimulus_target('blog--summary', 'summary') }}
+                                    class="sticky top-28 bg-slate-900 rounded-xl px-3 py-6 list-none">
+                            </div>
+                        </div>
+
+                        <div class="col-span-2 w-full mx-auto space-y-4 article">
+                            <figure>
+                                <img src="{{ vich_uploader_asset(post, 'imageFile') }}"
+                                     alt="L'image de l'article"
+                                     class="w-full rounded-xl aspect-[16/7] object-cover">
+                            </figure>
+                            <div
+                                    {{ stimulus_target('blog--summary', 'content') }}
+                                    class="md:text-justify text-left text-xl"
+                            >
+                                {{ post.content|raw }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

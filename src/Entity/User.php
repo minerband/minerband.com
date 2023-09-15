@@ -2,124 +2,68 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Core\Annotation\ApiFilter;
-use ApiPlatform\Core\Annotation\ApiResource;
 use App\Repository\UserRepository;
 use Carbon\Carbon;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Serializer\Annotation\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
-use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
 
-/**
- *  @ApiResource(
- *     collectionOperations={"get"},
- *     itemOperations={
- *          "get"={
- *               "normalization_context"={"groups"={"user:read", "user:item:get"}}
- *          },
- *          "put"
- *     },
- *     normalizationContext={"groups"={"user:read"}},
- *     denormalizationContext={"groups"={"user:write"}}
- * )
- * @ORM\Entity(repositoryClass=UserRepository::class)
- * @ORM\Table(name="`user`")
- * @UniqueEntity(fields={"username"}, message="Ce pseudo est déjà utilisé")
- * @UniqueEntity(fields={"email"}, message="Cette adresse email est déjà utilisé")
- * @ApiFilter(SearchFilter::class, properties={"username": "exact"})
- */
+#[ORM\Entity(repositoryClass: UserRepository::class)]
+#[ORM\Table(name: 'user')]
+#[UniqueEntity(fields: ['username'], message: "Ce pseudo est déjà utilisé")]
+#[UniqueEntity(fields: ['email'], message: "Cette adresse email est déjà utilisé")]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
-    /**
-     * @ORM\Id
-     * @ORM\GeneratedValue
-     * @ORM\Column(type="integer")
-     */
-    private $id;
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column(type: "integer")]
+    private ?int $id;
 
-    /**
-     * @ORM\Column(type="string", length=180, unique=true)
-     * @Groups({"user:read", "user:write", "comment:read", "article:read", "benchmark:item:get"})
-     * @Assert\NotBlank()
-     */
-    private $username;
+    #[ORM\Column(type: "string", length: 180, unique: true)]
+    #[Assert\NotBlank]
+    private string $username;
 
-    /**
-     * @ORM\Column(type="string", length=255, unique=true)
-     * @Groups({"user:read", "user:write"})
-     * @Assert\NotBlank()
-     * @Assert\Email()
-     */
-    private $email;
+    #[ORM\Column(type: "string", length: 255, unique: true)]
+    #[Assert\NotBlank]
+    #[Assert\Email]
+    private ?string $email;
 
-    /**
-     * @ORM\Column(type="json")
-     */
-    private $roles = [];
+    #[ORM\Column(type: "json")]
+    private array $roles = [];
 
-    /**
-     * @var string The hashed password
-     * @ORM\Column(type="string")
-     * @Assert\Length(min=8,minMessage="Votre mot de passe doit faire {{ limit }} caracteres minimum")
-     * @Groups({"user:write"})
-     */
-    private $password;
+    #[ORM\Column(type: "string")]
+    #[Assert\Length(min: 8, minMessage: "Votre mot de passe doit faire {{ limit }} caractères minimum")]
+    private string $password;
 
-    /**
-     * @ORM\ManyToMany(targetEntity=BlogArticle::class, mappedBy="author")
-     * @Groups({"user:read"})
-     */
-    private $blogArticles;
+    #[ORM\ManyToMany(targetEntity: Post::class, mappedBy: "author")]
+    private Collection $posts;
 
-    /**
-     * @ORM\OneToMany(targetEntity=BlogArticleComment::class, mappedBy="author")
-     * @Groups({"user:read"})
-     */
-    private $blogArticleComments;
+    #[ORM\Column(type: "boolean")]
+    private bool $isVerified = false;
 
-    /**
-     * @ORM\Column(type="boolean")
-     */
-    private $isVerified = false;
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $biography;
 
-    /**
-     * @ORM\OneToMany(targetEntity=Benchmark::class, mappedBy="user")
-     * @Groups({"user:read"})
-     */
-    private $benchmarks;
+    #[ORM\Column(type: "string", length: 255)]
+    private ?string $avatarUrl;
 
-    /**
-     * @ORM\Column(type="text", nullable=true)
-     * @Groups({"user:read", "user:write", "benchmark:item:get"})
-     */
-    private $biography;
+    #[ORM\Column(type: "datetime_immutable")]
+    private \DateTimeImmutable $createdAt;
 
-    /**
-     * @ORM\Column(type="string", length=255)
-     * @Groups({"user:read", "benchmark:item:get", "comment:read", "article:read"})
-     */
-    private $avatarUrl;
+    #[ORM\Column(type: "datetime_immutable")]
+    private \DateTimeImmutable $updatedAt;
 
-    /**
-     * @ORM\Column(type="datetime")
-     */
-    private $createdAt;
+    #[ORM\Column(type: "datetime_immutable")]
+    private \DateTimeImmutable $lastConnexionAt;
 
-    /**
-     * @ORM\Column(type="datetime")
-     */
-    private $updatedAt;
-
-    /**
-     * @ORM\Column(type="datetime")
-     */
-    private $lastConnexionAt;
+    #[ORM\OneToMany(mappedBy: 'user', targetEntity: Benchmark::class)]
+    private Collection $benchmarks;
 
     public function __toString()
     {
@@ -128,14 +72,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function __construct()
     {
-        $this->blogArticles = new ArrayCollection();
-        $this->blogArticleComments = new ArrayCollection();
-        $this->benchmarks = new ArrayCollection();
+        $this->posts = new ArrayCollection();
         $this->biography = "Un utilisateur dont on ne sait rien";
 
-        $this->createdAt = new \DateTime();
-        $this->updatedAt = new \DateTime();
-        $this->lastConnexionAt = new \DateTime();
+        $this->createdAt = new \DateTimeImmutable();
+        $this->updatedAt = new \DateTimeImmutable();
+        $this->lastConnexionAt = new \DateTimeImmutable();
+        $this->benchmarks = new ArrayCollection();
     }
 
 
@@ -143,13 +86,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         return $this->id;
     }
-
-    /**
-     * @deprecated since Symfony 5.3, use getUserIdentifier instead
-     */
     public function getUsername(): string
     {
-        return (string) $this->username;
+        return (string)$this->username;
     }
 
     public function setUsername(string $username): self
@@ -158,20 +97,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
         return $this;
     }
-
-    /**
-     * A visual identifier that represents this user.
-     *
-     * @see UserInterface
-     */
     public function getUserIdentifier(): string
     {
-        return (string) $this->username;
+        return (string)$this->username;
     }
-
-    /**
-     * @see UserInterface
-     */
     public function getRoles(): array
     {
         $roles = $this->roles;
@@ -236,57 +165,27 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     }
 
     /**
-     * @return Collection<int, BlogArticle>
+     * @return Collection<int, Post>
      */
-    public function getBlogArticles(): Collection
+    public function getPosts(): Collection
     {
-        return $this->blogArticles;
+        return $this->posts;
     }
 
-    public function addBlogArticle(BlogArticle $blogArticle): self
+    public function addPost(Post $post): self
     {
-        if (!$this->blogArticles->contains($blogArticle)) {
-            $this->blogArticles[] = $blogArticle;
-            $blogArticle->addAuthor($this);
+        if (!$this->posts->contains($post)) {
+            $this->posts[] = $post;
+            $post->addAuthor($this);
         }
 
         return $this;
     }
 
-    public function removeBlogArticle(BlogArticle $blogArticle): self
+    public function removePost(Post $post): self
     {
-        if ($this->blogArticles->removeElement($blogArticle)) {
-            $blogArticle->removeAuthor($this);
-        }
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, BlogArticleComment>
-     */
-    public function getBlogArticleComments(): Collection
-    {
-        return $this->blogArticleComments;
-    }
-
-    public function addBlogArticleComment(BlogArticleComment $blogArticleComment): self
-    {
-        if (!$this->blogArticleComments->contains($blogArticleComment)) {
-            $this->blogArticleComments[] = $blogArticleComment;
-            $blogArticleComment->setAuthor($this);
-        }
-
-        return $this;
-    }
-
-    public function removeBlogArticleComment(BlogArticleComment $blogArticleComment): self
-    {
-        if ($this->blogArticleComments->removeElement($blogArticleComment)) {
-            // set the owning side to null (unless already changed)
-            if ($blogArticleComment->getAuthor() === $this) {
-                $blogArticleComment->setAuthor(null);
-            }
+        if ($this->posts->removeElement($post)) {
+            $post->removeAuthor($this);
         }
 
         return $this;
@@ -300,45 +199,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setIsVerified(bool $isVerified): self
     {
         $this->isVerified = $isVerified;
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, Benchmark>
-     */
-    public function getBenchmarks(): Collection
-    {
-        return $this->benchmarks;
-    }
-
-    /**
-     * @return int
-     * @Groups({"user:read", "benchmark:item:get"})
-     */
-    public function getBenchmarksNumber(): int
-    {
-        return count($this->benchmarks);
-    }
-
-    public function addBenchmark(Benchmark $benchmark): self
-    {
-        if (!$this->benchmarks->contains($benchmark)) {
-            $this->benchmarks[] = $benchmark;
-            $benchmark->setUser($this);
-        }
-
-        return $this;
-    }
-
-    public function removeBenchmark(Benchmark $benchmark): self
-    {
-        if ($this->benchmarks->removeElement($benchmark)) {
-            // set the owning side to null (unless already changed)
-            if ($benchmark->getUser() === $this) {
-                $benchmark->setUser(null);
-            }
-        }
 
         return $this;
     }
@@ -374,45 +234,62 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function getCreatedAt(): ?\DateTimeInterface
+    public function getCreatedAt(): ?\DateTimeImmutable
     {
         return $this->createdAt;
     }
-
-    /**
-     * @return string
-     * @Groups({"user:read", "benchmark:item:get"})
-     */
     public function getCreatedAtAgo(): string
     {
         return Carbon::instance($this->getCreatedAt())->diffForHumans();
     }
 
-    public function getUpdatedAt(): ?\DateTimeInterface
+    public function getUpdatedAt(): ?\DateTimeImmutable
     {
         return $this->updatedAt;
     }
 
-    /**
-     * @return string
-     * @Groups({"user:read"})
-     */
     public function getUpdatedAtAgo(): string
     {
         return Carbon::instance($this->getUpdatedAt())->diffForHumans();
     }
 
-    public function getLastConnexionAt(): ?\DateTimeInterface
+    public function getLastConnexionAt(): ?\DateTimeImmutable
     {
         return $this->lastConnexionAt;
     }
 
-    /**
-     * @return string
-     * @Groups({"user:read"})
-     */
     public function getLastConnexionAtAgo(): string
     {
         return Carbon::instance($this->getLastConnexionAt())->diffForHumans();
+    }
+
+    /**
+     * @return Collection<int, Benchmark>
+     */
+    public function getBenchmarks(): Collection
+    {
+        return $this->benchmarks;
+    }
+
+    public function addBenchmark(Benchmark $benchmark): static
+    {
+        if (!$this->benchmarks->contains($benchmark)) {
+            $this->benchmarks->add($benchmark);
+            $benchmark->setUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeBenchmark(Benchmark $benchmark): static
+    {
+        if ($this->benchmarks->removeElement($benchmark)) {
+            // set the owning side to null (unless already changed)
+            if ($benchmark->getUser() === $this) {
+                $benchmark->setUser(null);
+            }
+        }
+
+        return $this;
     }
 }

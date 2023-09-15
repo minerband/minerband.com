@@ -2,101 +2,51 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Core\Annotation\ApiFilter;
-use App\Entity\Component;
-use Doctrine\ORM\Mapping as ORM;
-use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
 use App\Repository\BrandRepository;
-use Doctrine\Common\Collections\Collection;
-use ApiPlatform\Core\Annotation\ApiResource;
 use Doctrine\Common\Collections\ArrayCollection;
-use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
-use Symfony\Component\Serializer\Annotation\Groups;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\Validator\Constraints as Assert;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
-/**
- * @Vich\Uploadable()
- * @ApiResource(
- *     collectionOperations={"get"},
- *     itemOperations={
- *          "get"={
- *               "normalization_context"={"groups"={"brand:read", "brand:item:get"}}
- *          }
- *     },
- *     normalizationContext={"groups"={"brand:read"}},
- * )
- * @ORM\Entity(repositoryClass=BrandRepository::class)
- * @UniqueEntity(fields={"name"}, message="Cette marque est déjà répertioriée")
- * @ApiFilter(SearchFilter::class, properties={"name": "partial", "slug": "exact"})
- */
+#[Vich\Uploadable]
+#[ORM\Entity(repositoryClass: BrandRepository::class)]
 class Brand
 {
-    /**
-     * @ORM\Id
-     * @ORM\GeneratedValue
-     * @ORM\Column(type="integer")
-     */
-    private $id;
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
 
-    /**
-     * @ORM\Column(type="string", length=255)
-     * @Assert\NotBlank()
-     * @Groups({"user:item:get", "brand:read", "component:read"})
-     */
-    private $name;
+    #[ORM\Column(length: 255)]
+    private ?string $name = null;
 
-    /**
-     * @ORM\Column(type="string", length=255, nullable=true)
-     * @Groups({"brand:read"})
-     */
-    private $description;
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $description = null;
 
-    /**
-     * @ORM\OneToMany(targetEntity=Component::class, mappedBy="brand")
-     * @Groups({"brand:read"})
-     */
-    private $components;
+    #[ORM\Column(length: 255)]
+    private ?string $slug = null;
 
-    /**
-     * @ORM\Column(type="string", length=255)
-     * @Groups({"brand:read", "component:read"})
-     */
-    private $slug;
+    #[ORM\OneToMany(mappedBy: 'brand', targetEntity: Component::class)]
+    private Collection $components;
 
-    /**
-     * @ORM\Column(type="string", length=255, nullable=true)
-     * @Groups("brand:read")
-     */
-    private $imageName;
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    private $logoName;
 
-    /**
-     * @var mixed
-     * @Assert\File(
-     *     maxSize = "8192k",
-     *     mimeTypes = {"image/jpeg", "image/png"}
-     * )
-     * @Vich\UploadableField(mapping="default", fileNameProperty="imageName")
-     */
-    private $imageFile;
-
-    public function __construct()
-    {
-        $this->components = new ArrayCollection();
-    }
+    #[Assert\File(maxSize: '1024k', mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'])]
+    #[Vich\UploadableField(mapping: "brands", fileNameProperty: "logoName")]
+    private $logoFile;
 
     public function __toString()
     {
         return $this->name;
     }
 
-    /**
-     * @return int
-     * @Groups({"brand:read"})
-     */
-    public function getComponentsNumber(): int
+    public function __construct()
     {
-        return count($this->components);
+        $this->components = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -109,7 +59,7 @@ class Brand
         return $this->name;
     }
 
-    public function setName(string $name): self
+    public function setName(string $name): static
     {
         $this->name = $name;
 
@@ -121,9 +71,21 @@ class Brand
         return $this->description;
     }
 
-    public function setDescription(?string $description): self
+    public function setDescription(?string $description): static
     {
         $this->description = $description;
+
+        return $this;
+    }
+
+    public function getSlug(): ?string
+    {
+        return $this->slug;
+    }
+
+    public function setSlug(string $slug): static
+    {
+        $this->slug = $slug;
 
         return $this;
     }
@@ -136,17 +98,22 @@ class Brand
         return $this->components;
     }
 
-    public function addComponent(Component $component): self
+    public function getComponentsLenght(): int
+    {
+        return $this->components->count();
+    }
+
+    public function addComponent(Component $component): static
     {
         if (!$this->components->contains($component)) {
-            $this->components[] = $component;
+            $this->components->add($component);
             $component->setBrand($this);
         }
 
         return $this;
     }
 
-    public function removeComponent(Component $component): self
+    public function removeComponent(Component $component): static
     {
         if ($this->components->removeElement($component)) {
             // set the owning side to null (unless already changed)
@@ -158,51 +125,27 @@ class Brand
         return $this;
     }
 
-    public function getSlug(): ?string
+    public function setLogoFile(File $logoFile = null): static
     {
-        return $this->slug;
-    }
-
-    public function setSlug(string $slug): self
-    {
-        $this->slug = $slug;
+        $this->logoFile = $logoFile;
 
         return $this;
     }
 
-    public function getImageName(): ?string
+    public function getLogoFile()
     {
-        return $this->imageName;
+        return $this->logoFile;
     }
 
-    public function setImageName(string $imageName): self
+    public function setLogoName($logoName): static
     {
-        $this->imageName = $imageName;
+        $this->logoName = $logoName;
 
         return $this;
     }
 
-    /**
-     * Get the value of imageFile
-     *
-     * @return  mixed
-     */
-    public function getImageFile()
+    public function getLogoName()
     {
-        return $this->imageFile;
-    }
-
-    /**
-     * Set the value of imageFile
-     *
-     * @param  mixed  $imageFile
-     *
-     * @return  self
-     */
-    public function setImageFile($imageFile)
-    {
-        $this->imageFile = $imageFile;
-
-        return $this;
+        return $this->logoName;
     }
 }

@@ -2,145 +2,76 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Core\Annotation\ApiFilter;
-use ApiPlatform\Core\Annotation\ApiResource;
-use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
 use App\Repository\ComponentRepository;
-use Carbon\Carbon;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Serializer\Annotation\Groups;
+use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\Validator\Constraints as Assert;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
-/**
- * @Vich\Uploadable()
- * @ApiResource(
- *     collectionOperations={"get"},
- *     itemOperations={
- *          "get"={
- *               "normalization_context"={"groups"={"component:read", "component:read"}}
- *          }
- *     },
- *     normalizationContext={"groups"={"component:read"}},
- *     attributes={
- *          "order"={"productedAt": "DESC"}
- *     },
- * )
- * @ORM\Entity(repositoryClass=ComponentRepository::class)
- * @ApiFilter(SearchFilter::class, properties={"brand.slug": "partial", "name": "partial", "slug": "exact", "chip.slug": "exact"})
- */
+#[Vich\Uploadable]
+#[ORM\Entity(repositoryClass: ComponentRepository::class)]
 class Component
 {
-    /**
-     * @ORM\Id
-     * @ORM\GeneratedValue
-     * @ORM\Column(type="integer")
-     */
-    private $id;
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
 
-    /**
-     * @ORM\Column(type="string", length=255)
-     * @Groups({"user:item:get", "chip:item:get", "component:read", "benchmark:read", "brand:item:get", "constructor:item:get"})
-     */
-    private $name;
+    #[ORM\Column(length: 255)]
+    private ?string $name = null;
 
-    /**
-     * @ORM\Column(type="datetime")
-     * @Groups({"chip:item:get", "component:read", "brand:item:get", "constructor:item:get"})
-     */
-    private $productedAt;
+    #[ORM\Column]
+    private ?\DateTimeImmutable $productedAt = null;
 
-    /**
-     * @ORM\ManyToOne(targetEntity=Brand::class, inversedBy="components")
-     * @ORM\JoinColumn(nullable=false)
-     * @Groups({"user:item:get", "component:read"})
-     * @Assert\Valid()
-     * @Assert\NotBlank()
-     */
-    private $brand;
+    #[ORM\Column(length: 255)]
+    private ?string $slug = null;
 
-    /**
-     * @ORM\ManyToOne(targetEntity=Chip::class, inversedBy="components")
-     * @ORM\JoinColumn(nullable=false)
-     * @Groups({"user:item:get", "pool:item:get", "coin:item:get", "component:read", "benchmark:read", "brand:item:get"})
-     * @Assert\Valid()
-     * @Assert\NotBlank()
-     */
-    private $chip;
+    #[ORM\Column(nullable: true)]
+    private ?int $freqOc = null;
 
-    /**
-     * @ORM\Column(type="integer", nullable=true)
-     * @Groups({"component:read"})
-     */
-    private $freqOc;
+    #[ORM\Column(nullable: true)]
+    private ?int $freqBase = null;
 
-    /**
-     * @ORM\Column(type="integer", nullable=true)
-     * @Groups({"component:read"})
-     */
-    private $freqBase;
+    #[ORM\Column(nullable: true)]
+    private ?int $bandwidth = null;
 
-    /**
-     * @ORM\Column(type="integer", nullable=true)
-     * @Groups({"component:read"})
-     */
-    private $bandwidth;
+    #[ORM\Column(nullable: true)]
+    private ?int $memoryInterface = null;
 
-    /**
-     * @ORM\Column(type="integer", nullable=true)
-     * @Groups({"component:read"})
-     */
-    private $memoryInterface;
+    #[ORM\Column(nullable: true)]
+    private ?int $power = null;
 
-    /**
-     * @ORM\Column(type="integer", nullable=true)
-     * @Groups({"component:read"})
-     */
-    private $power;
+    #[ORM\Column(nullable: true)]
+    private ?float $priceUSD = null;
 
-    /**
-     * @ORM\ManyToMany(targetEntity=Benchmark::class, mappedBy="component")
-     */
-    private $benchmarks;
+    #[ORM\ManyToOne(inversedBy: 'components')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Brand $brand = null;
 
-    /**
-     * @ORM\Column(type="integer", nullable=true)
-     * @Groups({"chip:item:get", "component:read", "component:read", "brand:item:get", "constructor:item:get"})
-     */
-    private $price;
+    #[ORM\ManyToOne(inversedBy: 'components')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Chip $chip = null;
 
-    /**
-     * @ORM\Column(type="string", length=255)
-     * @Groups({"component:read", "benchmark:read"})
-     */
-    private $slug;
+    #[ORM\ManyToMany(targetEntity: benchmark::class, inversedBy: 'components')]
+    private Collection $benchmarks;
 
-    /**
-     * @ORM\Column(type="string", length=255, nullable=true)
-     * @Groups({"component:read", "benchmark:read"})
-     */
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
     private $imageName;
 
-    /**
-     * @var mixed
-     * @Assert\File(
-     *     maxSize = "8192k",
-     *     mimeTypes = {"image/jpeg", "image/png"}
-     * )
-     * @Vich\UploadableField(mapping="default", fileNameProperty="imageName")
-     */
+    #[Assert\File(maxSize: '1024k', mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'])]
+    #[Vich\UploadableField(mapping: "components", fileNameProperty: "imageName")]
     private $imageFile;
-
-    public function __construct()
-    {
-        $this->benchmarks = new ArrayCollection();
-    }
 
     public function __toString()
     {
         return $this->name;
+    }
+
+    public function __construct()
+    {
+        $this->benchmarks = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -153,54 +84,33 @@ class Component
         return $this->name;
     }
 
-    public function setName(string $name): self
+    public function setName(string $name): static
     {
         $this->name = $name;
 
         return $this;
     }
 
-    public function getProductedAt(): ?\DateTimeInterface
+    public function getProductedAt(): ?\DateTimeImmutable
     {
         return $this->productedAt;
     }
 
-    /**
-     * @return string
-     * @Groups({"component:read"})
-     */
-    public function getProductedAtAgo(): string
-    {
-        return Carbon::instance($this->getProductedAt())->diffForHumans();
-    }
-
-    public function setProductedAt(\DateTimeInterface $productedAt): self
+    public function setProductedAt(\DateTimeImmutable $productedAt): static
     {
         $this->productedAt = $productedAt;
 
         return $this;
     }
 
-    public function getBrand(): ?Brand
+    public function getSlug(): ?string
     {
-        return $this->brand;
+        return $this->slug;
     }
 
-    public function setBrand(Brand $brand): self
+    public function setSlug(string $slug): static
     {
-        $this->brand = $brand;
-
-        return $this;
-    }
-
-    public function getChip(): ?Chip
-    {
-        return $this->chip;
-    }
-
-    public function setChip(?Chip $chip): self
-    {
-        $this->chip = $chip;
+        $this->slug = $slug;
 
         return $this;
     }
@@ -210,7 +120,7 @@ class Component
         return $this->freqOc;
     }
 
-    public function setFreqOc(int $freqOc): self
+    public function setFreqOc(?int $freqOc): static
     {
         $this->freqOc = $freqOc;
 
@@ -222,7 +132,7 @@ class Component
         return $this->freqBase;
     }
 
-    public function setFreqBase(?int $freqBase): self
+    public function setFreqBase(?int $freqBase): static
     {
         $this->freqBase = $freqBase;
 
@@ -234,7 +144,7 @@ class Component
         return $this->bandwidth;
     }
 
-    public function setBandwidth(int $bandwidth): self
+    public function setBandwidth(?int $bandwidth): static
     {
         $this->bandwidth = $bandwidth;
 
@@ -246,7 +156,7 @@ class Component
         return $this->memoryInterface;
     }
 
-    public function setMemoryInterface(?int $memoryInterface): self
+    public function setMemoryInterface(?int $memoryInterface): static
     {
         $this->memoryInterface = $memoryInterface;
 
@@ -258,106 +168,94 @@ class Component
         return $this->power;
     }
 
-    public function setPower(?int $power): self
+    public function setPower(?int $power): static
     {
         $this->power = $power;
 
         return $this;
     }
 
+    public function getPriceUSD(): ?float
+    {
+        return $this->priceUSD;
+    }
+
+    public function setPriceUSD(?float $priceUSD): static
+    {
+        $this->priceUSD = $priceUSD;
+
+        return $this;
+    }
+
+    public function getBrand(): ?Brand
+    {
+        return $this->brand;
+    }
+
+    public function setBrand(?Brand $brand): static
+    {
+        $this->brand = $brand;
+
+        return $this;
+    }
+
+    public function getChip(): ?Chip
+    {
+        return $this->chip;
+    }
+
+    public function setChip(?Chip $chip): static
+    {
+        $this->chip = $chip;
+
+        return $this;
+    }
+
     /**
-     * @return Collection<int, Benchmark>
+     * @return Collection<int, benchmark>
      */
     public function getBenchmarks(): Collection
     {
         return $this->benchmarks;
     }
 
-    /**
-     * @return int
-     * @Groups({"component:read"})
-     */
-    public function getBenchmarksNumber(): int
-    {
-        return count($this->benchmarks);
-    }
-
-    public function addBenchmark(Benchmark $benchmark): self
+    public function addBenchmark(benchmark $benchmark): static
     {
         if (!$this->benchmarks->contains($benchmark)) {
-            $this->benchmarks[] = $benchmark;
-            $benchmark->addComponent($this);
+            $this->benchmarks->add($benchmark);
         }
 
         return $this;
     }
 
-    public function removeBenchmark(Benchmark $benchmark): self
+    public function removeBenchmark(benchmark $benchmark): static
     {
-        if ($this->benchmarks->removeElement($benchmark)) {
-            $benchmark->removeComponent($this);
-        }
+        $this->benchmarks->removeElement($benchmark);
 
         return $this;
     }
 
-    public function getPrice(): ?int
+    public function setImageFile(File $imageFile = null): static
     {
-        return $this->price;
-    }
-
-    public function setPrice(?int $price): self
-    {
-        $this->price = $price;
+        $this->imageFile = $imageFile;
 
         return $this;
     }
 
-    public function getSlug(): ?string
+    public function getImageFile()
     {
-        return $this->slug;
+        return $this->imageFile;
     }
 
-    public function setSlug(string $slug): self
-    {
-        $this->slug = $slug;
-
-        return $this;
-    }
-
-    public function getImageName(): ?string
-    {
-        return $this->imageName;
-    }
-
-    public function setImageName(string $imageName): self
+    public function setImageName($imageName): static
     {
         $this->imageName = $imageName;
 
         return $this;
     }
 
-    /**
-     * Get the value of imageFile
-     *
-     * @return  mixed
-     */
-    public function getImageFile()
+    public function getImageName()
     {
-        return $this->imageFile;
-    }
-
-    /**
-     * Set the value of imageFile
-     *
-     * @param  mixed  $imageFile
-     *
-     * @return  self
-     */
-    public function setImageFile($imageFile)
-    {
-        $this->imageFile = $imageFile;
-
-        return $this;
+        return $this->imageName;
     }
 }

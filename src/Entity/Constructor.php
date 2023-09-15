@@ -2,91 +2,51 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Core\Annotation\ApiFilter;
-use ApiPlatform\Core\Annotation\ApiResource;
 use App\Repository\ConstructorRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
-use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
-use Symfony\Component\Serializer\Annotation\Groups;
+use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\Validator\Constraints as Assert;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
-/**
- * @Vich\Uploadable()
- * @ApiResource(
- *     collectionOperations={"get"},
- *     itemOperations={
- *          "get"={
- *               "normalization_context"={"groups"={"constructor:read", "constructor:item:get"}}
- *          }
- *     },
- *     normalizationContext={"groups"={"constructor:read"}},
- * )
- * @ORM\Entity(repositoryClass=ConstructorRepository::class)
- * @UniqueEntity(fields={"name"}, message="Ce constructeur est déjà répertiorié")
- * @ApiFilter(SearchFilter::class, properties={"name": "partial", "slug": "exact"})
- */
+#[Vich\Uploadable]
+#[ORM\Entity(repositoryClass: ConstructorRepository::class)]
 class Constructor
 {
-    /**
-     * @ORM\Id
-     * @ORM\GeneratedValue
-     * @ORM\Column(type="integer")
-     */
-    private $id;
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
 
-    /**
-     * @ORM\Column(type="string", length=255)
-     * @Assert\NotBlank()
-     * @Groups({"constructor:read", "chip:read", "component:read"})
-     */
-    private $name;
+    #[ORM\Column(length: 255)]
+    private ?string $name = null;
 
-    /**
-     * @ORM\Column(type="string", length=255, nullable=true)
-     * @Groups({"constructor:read"})
-     */
-    private $description;
+    #[ORM\Column(length: 255)]
+    private ?string $slug = null;
 
-    /**
-     * @ORM\OneToMany(targetEntity=Chip::class, mappedBy="constructor")
-     * @Groups({"constructor:read"})
-     */
-    private $chips;
+    #[ORM\Column(type: Types::TEXT)]
+    private ?string $description = null;
 
-    /**
-     * @ORM\Column(type="string", length=255)
-     * @Groups({"constructor:read", "chip:read"})
-     */
-    private $slug;
+    #[ORM\OneToMany(mappedBy: 'constructor', targetEntity: Chip::class)]
+    private Collection $chips;
 
-    /**
-     * @ORM\Column(type="string", length=255, nullable=true)
-     * @Groups("constructor:read")
-     */
-    private $imageName;
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    private $logoName;
 
-    /**
-     * @var mixed
-     * @Assert\File(
-     *     maxSize = "8192k",
-     *     mimeTypes = {"image/jpeg", "image/png"}
-     * )
-     * @Vich\UploadableField(mapping="default", fileNameProperty="imageName")
-     */
-    private $imageFile;
-
-    public function __construct()
-    {
-        $this->chips = new ArrayCollection();
-    }
+    #[Assert\File(maxSize: '1024k', mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'])]
+    #[Vich\UploadableField(mapping: "constructors", fileNameProperty: "logoName")]
+    private $logoFile;
 
     public function __toString()
     {
         return $this->name;
+    }
+
+    public function __construct()
+    {
+        $this->chips = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -99,9 +59,21 @@ class Constructor
         return $this->name;
     }
 
-    public function setName(string $name): self
+    public function setName(string $name): static
     {
         $this->name = $name;
+
+        return $this;
+    }
+
+    public function getSlug(): ?string
+    {
+        return $this->slug;
+    }
+
+    public function setSlug(string $slug): static
+    {
+        $this->slug = $slug;
 
         return $this;
     }
@@ -111,7 +83,7 @@ class Constructor
         return $this->description;
     }
 
-    public function setDescription(?string $description): self
+    public function setDescription(string $description): static
     {
         $this->description = $description;
 
@@ -126,26 +98,17 @@ class Constructor
         return $this->chips;
     }
 
-    /**
-     * @return int
-     * @Groups({"constructor:read"})
-     */
-    public function getChipsNumber(): int
-    {
-        return count($this->chips);
-    }
-
-    public function addChip(Chip $chip): self
+    public function addChip(Chip $chip): static
     {
         if (!$this->chips->contains($chip)) {
-            $this->chips[] = $chip;
+            $this->chips->add($chip);
             $chip->setConstructor($this);
         }
 
         return $this;
     }
 
-    public function removeChip(Chip $chip): self
+    public function removeChip(Chip $chip): static
     {
         if ($this->chips->removeElement($chip)) {
             // set the owning side to null (unless already changed)
@@ -157,51 +120,27 @@ class Constructor
         return $this;
     }
 
-    public function getSlug(): ?string
+    public function setLogoFile(File $logoFile = null): static
     {
-        return $this->slug;
-    }
-
-    public function setSlug(string $slug): self
-    {
-        $this->slug = $slug;
+        $this->logoFile = $logoFile;
 
         return $this;
     }
 
-    public function getImageName(): ?string
+    public function getLogoFile()
     {
-        return $this->imageName;
+        return $this->logoFile;
     }
 
-    public function setImageName(string $imageName): self
+    public function setLogoName($logoName): static
     {
-        $this->imageName = $imageName;
+        $this->logoName = $logoName;
 
         return $this;
     }
 
-    /**
-     * Get the value of imageFile
-     *
-     * @return  mixed
-     */
-    public function getImageFile()
+    public function getLogoName()
     {
-        return $this->imageFile;
-    }
-
-    /**
-     * Set the value of imageFile
-     *
-     * @param  mixed  $imageFile
-     *
-     * @return  self
-     */
-    public function setImageFile($imageFile)
-    {
-        $this->imageFile = $imageFile;
-
-        return $this;
+        return $this->logoName;
     }
 }

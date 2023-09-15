@@ -2,7 +2,7 @@
 
 namespace App\Controller;
 
-use App\Entity\NewsletterEmails;
+use App\Entity\NewsletterEmail;
 use App\Form\NewsletterType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -12,12 +12,10 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class MinerbandController extends AbstractController
 {
-    /**
-     * @Route("/{route}", name="minerband_pages", requirements={"route"="^((?!api)(?!next)(?!contact)(?!images)(?!register)(?!verify)(?!login)(?!logout)(?!_wdt)(?!_profiler)(?!reset-password).)*$"})
-     */
+    #[Route('/{route}', name: 'minerband_pages', requirements: ['route' => '^((?!api)(?!next)(?!contact)(?!images)(?!register)(?!verify)(?!login)(?!logout)(?!_wdt)(?!_profiler)(?!reset-password).)*$'], priority: -1)]
     public function index(EntityManagerInterface $entityManager, Request $request, string $route = ''): Response
     {
-        $task = new NewsletterEmails();
+        $task = new NewsletterEmail();
 
         $form = $this->createForm(NewsletterType::class, $task);
 

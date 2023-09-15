@@ -1,0 +1,10 @@
+<a href="{{ path('app_blog_article', {slug:post.slug}) }}"
+   class="bg-cover bg-no-repeat bg-center bg-minerband-blue-900 rounded-xl"
+   style="background-image: url('{{ vich_uploader_asset(post, 'imageFile') }}')">
+    <div class="bg-gradient-to-b from-transparent to-minerband-blue-950 p-4 w-full">
+        <h3 class="bottom-0 mt-24 md:mt-48 text-center font-grandis-bold">
+            {{ post.title }}
+        </h3>
+        <p class="text-center">{{ post.shortContent }}</p>
+    </div>
+</a>
