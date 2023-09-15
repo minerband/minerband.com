@@ -1,3 +1,5 @@
+{% set flashes = app.flashes(['success', 'warning', 'error']) %}
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -33,8 +35,8 @@
     {% endblock %}
 </head>
 <body
-        {{ stimulus_controller('notyf', {
-            flashes: app.flashes(['success', 'warning', 'error'])|json_encode
+        {{ flashes is defined ? stimulus_controller('notyf', {
+            flashes: flashes|json_encode,
         }) }}
         class="leading-normal tracking-normal text-white bg-minerband-blue-950"
 >
