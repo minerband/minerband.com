@@ -7,7 +7,7 @@
     "php": ">=8.2",
     "ext-ctype": "*",
     "ext-iconv": "*",
-    "api-platform/core": "^3.2.x-dev",
+    "api-platform/core": "^v3.1.17",
     "cocur/slugify": "^4.4.x-dev",
     "doctrine/annotations": "^1.14.3",
     "doctrine/doctrine-bundle": "^2.10.0",
