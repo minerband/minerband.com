@@ -34,7 +34,7 @@ class SecurityController extends AbstractController
     {
         if ($this->getUser()) {
             $this->addFlash('notice', 'Vous êtes déjà connecté en tant que '.$this->getUser()->getUsername());
-            return $this->redirectToRoute('minerband');
+            return $this->redirectToRoute('app_homepage');
         }
 
         $user = new User();
@@ -104,7 +104,7 @@ class SecurityController extends AbstractController
     {
         if ($this->getUser()) {
             $this->addFlash('notice', 'Vous êtes déjà connecté en tant que '.$this->getUser()->getUsername());
-            return $this->redirectToRoute('minerband');
+            return $this->redirectToRoute('app_homepage');
         }
 
         // get the login error if there is one

@@ -53,7 +53,7 @@ class NextController extends AbstractController
                 $entityManager->flush();
 
                 $this->addFlash('success', 'Votre email a bien été enregistrée !');
-                return $this->redirectToRoute('minerband');
+                return $this->redirectToRoute('app_homepage');
             } else {
                 $this->addFlash('danger', 'Votre adresse mail a déjà été enregistrée');
                 return $this->redirect($_SERVER['REQUEST_URI']);

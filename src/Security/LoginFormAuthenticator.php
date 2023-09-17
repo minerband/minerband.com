@@ -20,7 +20,7 @@ class LoginFormAuthenticator extends AbstractLoginFormAuthenticator
     use TargetPathTrait;
 
     public const LOGIN_ROUTE = 'app_login';
-    public const HOME_ROUTE = 'minerband';
+    public const HOME_ROUTE = 'app_homepage';
 
     private UrlGeneratorInterface $urlGenerator;
 
