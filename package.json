@@ -51,6 +51,7 @@
         "ga-gtag": "^1.1.7",
         "notyf": "^3.10.0",
         "portal-vue": "^3.0.0",
+        "swiper": "^10.2.0",
         "typewriter-effect": "^2.20.1",
         "vue": "^3.3.4",
         "vue-easy-slider": "^5.3.4",
