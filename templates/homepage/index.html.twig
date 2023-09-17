@@ -3,187 +3,245 @@
 {% block title %}Minerband - Convertissez votre hash et informez vous sur la crypto !{% endblock %}
 
 {% block body %}
-    <div class="space-y-24 py-24">
-        <section id="first-section">
-            <div class="container px-3 mx-auto flex flex-wrap flex-col md:flex-row items-center">
-                <div class="flex flex-col w-full md:w-1/2 justify-center items-start text-center md:text-left space-y-8">
-                    <div class="relative">
-          <span
-                  class="top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-gray-900 opacity-30 font-grandis-bold lowercase text-center w-full md:text-left hidden md:block lg:text-9xl text-8xl font-bold leading-tight absolute">
-          minerband</span>
-                        <h1 class="text-white font-grandis capitalize text-center w-full md:text-left text-5xl md:text-7xl font-bold leading-tight relative z-10">
-                            Calculez la rentabilité de <span
-                                    class="text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-indigo-600 font-grandis-bold">votre PC !</span>
-                        </h1>
-
-                    </div>
-                    <p class="leading-normal text-lg text-gray-500">
-                        Venez découvrir le logiciel vous permettant de connaître et calculer la rentabilité de votre
-                        machine.
-                        Disponible sur toutes les plateformes !
-                    </p>
-                    <div class="pt-5 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-0 text-center justify-center lg:justify-start w-full lg:w-auto lg:space-x-4 relative z-10">
-                        <div class="group cursor-pointer mx-auto lg:mx-0 lg:mx-0 hover:underline bg-white text-gray-800 font-bold rounded-full py-5 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300">
-                            <div class="inline-flex items-baseline space-x-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                     stroke-width="1.5" stroke="currentColor" class="w-6 h-6 self-center">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                          d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
-                                </svg>
-                                <span class="group-hover:hidden">Télécharger l'application</span>
-                                <span class="hidden group-hover:block">Disponible bientôt</span>
-                            </div>
-                        </div>
-                        <a href="/calculator"
-                           class="mx-auto lg:mx-0 lg:mx-0 hover:underline border-white border text-white hover:text-gray-800 hover:bg-white font-bold rounded-full py-5 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300">
-                            <div class="inline-flex items-baseline">
-                                <span class="self-center">Convertir votre hash</span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-                <!--Right Col-->
-                <div class="w-full md:w-1/2 py-6 text-center">
-                    <img class="w-full relative animate-bounce-slow" src="{{ asset('assets/images/cryptomining.svg') }}"
-                         alt="Cartes graphiques minant du Bitcoin"/>
-                </div>
-            </div>
-        </section>
-        <section>
-            <div class="container px-4 mx-auto m-8">
-                <h2 class="sr-only">Nos applications</h2>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <div class="md:transform hover:-translate-y-2 duration-200">
-                        <a href="/calculator">
-                            <div class="bg-gray-900 rounded-xl p-4 grid grid-cols-3 gap-4">
-                                <img src="{{ asset('assets/images/undraw_Calculator_0evy.svg') }}" alt="Calculatrice"
-                                     class="w-full">
-                                <div class="block col-span-2 space-y-2">
-                                    <h3 class="text-white font-grandis uppercase text-center w-full md:text-left text-lg md:text-xl font-bold leading-tight break-words">
-                                        Convertisseur de hash</h3>
-                                    <p class="leading-tight text-md md:text-lg text-gray-500">Vérifiez la rentabilité de
-                                        votre matériel en
-                                        temps réel grâce à notre large base de données continuellement actualisée</p>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="md:transform md:-translate-y-3 hover:-translate-y-5 duration-200 order-first md:order-none">
-                        <div>
-                            <div class="bg-gradient-to-br from-blue-400 to-indigo-600 p-4 rounded-xl grid grid-cols-3 gap-4">
-                                <img src="{{ asset('assets/images/undraw_progressive_app_m-9-ms.svg') }}"
-                                     alt="Application"
-                                     class="w-full transform md:-translate-y-10">
-                                <div class="block col-span-2 space-y-2">
-                                    <h3 class="text-minerband-dark font-grandis uppercase text-center w-full md:text-left text-lg md:text-xl font-bold leading-tight break-words">
-                                        Application</h3>
-                                    <p class="leading-tight text-md md:text-lg text-gray-800">Téléchargez notre
-                                        application pour faciliter
-                                        le
-                                        calcul de rentabilité de votre machine !</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="md:transform hover:-translate-y-2 duration-200">
-                        <a href="/compare">
-                            <div class="bg-gray-900 rounded-xl p-4 grid grid-cols-3 gap-4">
-                                <img src="{{ asset('assets/images/undraw_split_testing_l1uw.svg') }}" alt="Comparaison"
-                                     class="w-full">
-                                <div class="block col-span-2 space-y-2">
-                                    <h3 class="text-white font-grandis uppercase text-center w-full md:text-left text-lg md:text-xl font-bold leading-tight break-words">
-                                        Comparateur de matériel</h3>
-                                    <p class="leading-tight text-md md:text-lg text-gray-500">Comparez la rentabilité et
-                                        la puissance de
-                                        votre
-                                        matériel par rapport à d'autres composants</p>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-        {% include '_includes/_newsletter.html.twig' %}
-        <section>
-            <div class="container px-4 mx-auto space-y-16">
-                <div class="relative w-full">
-       <span
-               class="top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-gray-900 opacity-30 font-grandis-bold lowercase text-center w-full hidden md:block lg:text-9xl text-8xl font-bold leading-tight absolute">
-          actualités</span>
-
-                    <h2 class="text-white font-grandis capitalize text-center w-full text-3xl md:text-5xl font-bold leading-tight relative z-10">
-                        Les dernières <span
-                                class="text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-indigo-600 font-grandis-bold">actualités</span>
-                        crypto !
-                    </h2>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-3">
-                    <a
-                            :to="{name: 'singleArticle', params: {slug: article.slug}}"
-                            class="flex w-full bg-cover bg-no-repeat bg-center bg-gray-900 rounded-xl"
-                            :style="`background-image: url('/images/articles/${article.imageName}')`">
-                        <div class="bg-gradient-to-b from-transparent to-minerband-dark p-4 w-full">
-                            <h3 class="bottom-0 mt-24 md:mt-48 text-center font-grandis-bold">Lorem ipsum dolor sit
-                                amet.</h3>
-                            <p class="text-center">Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                                Consectetur, quos.</p>
-                        </div>
-                    </a>
-                    <a
-                            :to="{name: 'singleArticle', params: {slug: article.slug}}"
-                            class="flex w-full bg-cover bg-no-repeat bg-center bg-gray-900 rounded-xl"
-                            :style="`background-image: url('/images/articles/${article.imageName}')`">
-                        <div class="bg-gradient-to-b from-transparent to-minerband-dark p-4 w-full">
-                            <h3 class="bottom-0 mt-24 md:mt-48 text-center font-grandis-bold">Lorem ipsum dolor sit
-                                amet.</h3>
-                            <p class="text-center">Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                                Consectetur, quos.</p>
-                        </div>
-                    </a>
-                    <a
-                            :to="{name: 'singleArticle', params: {slug: article.slug}}"
-                            class="flex w-full bg-cover bg-no-repeat bg-center bg-gray-900 rounded-xl"
-                            :style="`background-image: url('/images/articles/${article.imageName}')`">
-                        <div class="bg-gradient-to-b from-transparent to-minerband-dark p-4 w-full">
-                            <h3 class="bottom-0 mt-24 md:mt-48 text-center font-grandis-bold">Lorem ipsum dolor sit
-                                amet.</h3>
-                            <p class="text-center">Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                                Consectetur, quos.</p>
-                        </div>
-                    </a>
-                </div>
-            </div>
-            <div class="justify-center flex">
-                <a href="/blog"
-                   class="bg-indigo-600 text-white mx-auto lg:mx-0 hover:underline font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
-                    Parcourir tous les articles
+    <main
+            {{ stimulus_controller('aos') }}
+            class="mx-auto py-16"
+    >
+        <section class="px-4 md:px-8 pb-64 text-center space-y-10 max-w-screen-lg mx-auto">
+            <h1 data-aos="fade-down"
+                data-aos-duration="2000"
+                data-aos-easing="ease-in-out-back"
+                data-aos-once="true"
+                class="text-white font-grandis-bold capitalize w-full text-4xl md:text-6xl font-bold relative z-10 flex flex-col">
+                <span class="flex flex-col lg:flex-row justify-center">
+                    <span>
+                        <span
+                            {{ stimulus_controller('symfony/ux-typed', {
+                                strings: [
+                                    '<span class="text-transparent bg-clip-text bg-gradient-to-br from-minerband-blue-400 to-minerband-blue-600">Calculez</span>',
+                                    '<span class="text-transparent bg-clip-text bg-gradient-to-br from-amber-400 to-amber-600">Comparez</span>',
+                                    '<span class="text-transparent bg-clip-text bg-gradient-to-br from-minerband-purple-500 to-minerband-purple-700">Optimisez</span>'
+                                ],
+                                typeSpeed: 70,
+                                loop: true,
+                                showCursor: true,
+                                cursorChar: '&nbsp;',
+                            }) }}
+                        ></span>
+                    </span>
+                    <span>la rentabilité</span>
+                </span>
+                <span>de votre PC !</span>
+            </h1>
+            <p data-aos="fade-down"
+               data-aos-delay="200"
+               data-aos-duration="2000"
+               data-aos-easing="ease-in-out-back"
+               data-aos-once="true"
+               class="text-lg md:text-2xl text-gray-300 max-w-screen-md mx-auto">
+                Venez découvrir le logiciel vous permettant de connaître et calculer la rentabilité de votre machine.
+                Disponible sur toutes les plateformes !
+            </p>
+            <div data-aos="fade-down"
+                 data-aos-delay="600"
+                 data-aos-duration="2000"
+                 data-aos-easing="ease-in-out-back"
+                 data-aos-once="true"
+                 class="text-lg pt-4 flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#"
+                   class="w-full md:w-auto self-center items-baseline block rounded-md bg-gradient-to-br from-minerband-blue-400 to-minerband-blue-600 hover:from-minerband-blue-500 hover:to-minerband-blue-700 focus:from-minerband-blue-600 focus:to-minerband-blue-800 text-white font-bold py-4 px-8">
+                    Télécharger l'application
+                </a>
+                <a href="#"
+                   class="w-full md:w-auto self-center items-baseline block rounded-md border-2 border-minerband-blue-700 hover:bg-minerband-blue-700/20 focus:bg-minerband-blue-700/40 text-white font-bold py-4 px-8">
+                    Convertir votre hash
                 </a>
             </div>
-        </section>
-        <section class="container mx-auto px-4 text-center space-y-8 md:space-y-16">
-            <div class="relative w-full">
-       <span
-               class="top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-gray-900 opacity-30 font-grandis-bold lowercase text-center w-full hidden md:block lg:text-9xl text-8xl font-bold leading-tight absolute">
-          contact</span>
-                <h2 class="text-white font-grandis capitalize text-center w-full text-3xl md:text-5xl font-bold leading-tight relative z-10">
-                    Une <span
-                            class="text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-indigo-600 font-grandis-bold">question</span>
-                    ?
-                </h2>
+
+            <div data-aos="fade-down"
+                 data-aos-delay="1000"
+                 data-aos-duration="2000"
+                 data-aos-easing="ease-in-out-back"
+                 data-aos-once="true"
+                 class="pt-8">
+                <div class="w-full rounded-3xl shadow-lg p-1 bg-gradient-to-br from-minerband-blue-500 to-minerband-blue-700 shadow-minerband-blue-600/50">
+                    <img src="{{ asset('assets/static/minerband_benchmark_app.webp') }}"
+                         alt="L'application Minerband Benchmark"
+                         class="rounded-3xl">
+                </div>
             </div>
-            <p class="my-4 md:text-3xl text-xl leading-tight text-center">
-                Si vous souhaitez devenir partenaire de minerband ou contribuer à l'aventure, n'hésitez pas à nous
-                contacter. Nous tenons compte de tous les messages que vous nous envoyez !
-            </p>
-            <a href="{{ path('app_contact') }}">
-                <button
-                        class="mx-auto lg:mx-0 hover:underline bg-white text-gray-800 font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
-                    Nous contacter
-                </button>
-            </a>
         </section>
-    </div>
+        <section class="bg-minerband-blue-600 pt-32 md:px-8">
+            <div data-aos="fade-down"
+                 data-aos-easing="ease-in-out"
+                 data-aos-once="true"
+            >
+                <div class="px-8 py-16 lg:p-32 space-y-16 max-w-screen-xl mx-auto -translate-y-64 relative -mb-48 bg-gradient-to-br from-minerband-blue-400 to-minerband-blue-600 md:rounded-3xl shadow-lg">
+                    <div class="flex flex-row lg:flex-col">
+                        <h2 class="text-2xl lg:text-3xl text-center lg:text-left font-bold w-full lg:w-1/2">
+                            Minerband est un logiciel complet qui vous permet de concentrer toutes les
+                            informations dont vous avez besoin sur la crypto. Avec Minerband vous pouvez :
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+                        <div data-aos="fade"
+                             data-aos-delay="400"
+                             data-aos-easing="ease-in-out"
+                             data-aos-once="true"
+                             class="block">
+                            {{ heroicon('arrow-trending-up', 'outline', {
+                                'class': 'h-8 w-8 stroke-white fill-transparent',
+                            }) }}
+                            <h3 class="mt-2 text-xl font-bold text-white">Calculatrice de Rendement</h3>
+                            <p class="mt-4 text-lg text-gray-200 leading-tight">
+                                Notre calculatrice de rendement crypto vous permet de connaître précisément combien vous
+                                pouvez gagner en fonction du hashrate de votre équipement et des cryptomonnaies que vous
+                                minez.
+                            </p>
+                        </div>
+                        <div data-aos="fade"
+                             data-aos-delay="700"
+                             data-aos-easing="ease-in-out"
+                             data-aos-once="true"
+                             class="block">
+                            {{ heroicon('bars-arrow-up', 'outline', {
+                                'class': 'h-8 w-8 stroke-white fill-transparent',
+                            }) }}
+                            <h3 class="mt-2 text-xl font-bold text-white">Comparateur de Matériel</h3>
+                            <p class="mt-4 text-lg text-gray-200 leading-tight">
+                                Trouvez la carte graphique parfaite pour votre rig de minage en comparant les
+                                caractéristiques essentielles telles que la puissance énergétique, le prix, le hashrate,
+                                et
+                                bien plus encore.
+                            </p>
+                        </div>
+                        <div data-aos="fade"
+                             data-aos-delay="1000"
+                             data-aos-easing="ease-in-out"
+                             data-aos-once="true"
+                             class="block">
+                            {{ heroicon('bolt', 'outline', {
+                                'class': 'h-8 w-8 stroke-white fill-transparent',
+                            }) }}
+                            <h3 class="mt-2 text-xl font-bold text-white">Logiciel de Surveillance</h3>
+                            <p class="mt-4 text-lg text-gray-200 leading-tight">
+                                Téléchargez notre logiciel de surveillance pour suivre en temps réel le rendement de
+                                votre
+                                machine, identifiez les goulots d'étranglement et optimisez votre minage.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section
+                class="px-4 md:px-8 py-16 bg-gradient-to-b from-minerband-blue-600 to-50% to-minerband-blue-950 text-center space-y-12">
+            <div class="max-w-screen-md mx-auto space-y-10">
+                <h2 class="text-white font-grandis-bold w-full text-3xl md:text-5xl font-bold relative">
+                    Un outil différent des autres
+                </h2>
+                <p class="text-2xl text-gray-300">
+                    Développé par des mineurs, pour des mineurs, Minerband est un outil complet qui vous permet de vous
+                    concentrer sur l'essentiel.
+                </p>
+            </div>
+            <div class="max-w-screen-lg mx-auto text-lg pt-4 grid grid-cols-1 lg:grid-cols-3 gap-4 justify-center">
+                <div class="lg:col-span-2 rounded-3xl border border-neutral-800 border-t-transparent p-16 bg-gradient-to-b from-transparent to-neutral-900/50">
+                    <div class="flex items-center">
+                        <div class="w-full md:w-2/3 mx-auto space-y-2">
+                            <h3 class="text-white text-xl md:text-2xl font-bold">Développé pour les débutants</h3>
+                            <p class="text-gray-300 text-sm font-semibold">Découvrez les avantages de l'overclocking
+                                pour améliorer
+                                les performances de votre matériel de minage.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="rounded-3xl border border-neutral-800 border-t-transparent p-16 bg-gradient-to-b from-transparent to-neutral-900/50">
+                    <div class="w-full space-y-2 relative bottom-0">
+                        <h3 class="text-white text-xl md:text-2xl font-bold">Développé pour les débutants</h3>
+                        <p class="text-gray-300 text-sm font-semibold">Découvrez les avantages de l'overclocking pour
+                            améliorer
+                            les performances de votre matériel de minage.</p>
+                    </div>
+                </div>
+                <div class="rounded-3xl border border-neutral-800 border-t-transparent p-16 bg-gradient-to-b from-transparent to-neutral-900/50">
+                    <div class="w-full space-y-2 relative bottom-0">
+                        <h3 class="text-white text-xl md:text-2xl font-bold">Développé pour les débutants</h3>
+                        <p class="text-gray-300 text-sm font-semibold">Découvrez les avantages de l'overclocking pour
+                            améliorer
+                            les performances de votre matériel de minage.</p>
+                    </div>
+                </div>
+                <div class="lg:col-span-2 rounded-3xl border border-neutral-800 border-t-transparent p-16 bg-gradient-to-b from-transparent to-neutral-900/50">
+                    <div class="flex items-center">
+                        <div class="w-full md:w-2/3 mx-auto space-y-2">
+                            <h3 class="text-white text-xl md:text-2xl font-bold">Développé pour les débutants</h3>
+                            <p class="text-gray-300 text-sm font-semibold">Découvrez les avantages de l'overclocking
+                                pour améliorer
+                                les performances de votre matériel de minage.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="px-4 md:px-8 py-16 md:p-32 bg-slate-950 space-y-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-screen-2xl mx-auto">
+                <div class="max-w-screen-lg mx-auto text-lg pt-4 justify-center">
+                </div>
+                <div class="space-y-10">
+                    <h2 class="text-white font-grandis-bold w-full text-3xl md:text-5xl font-bold relative">
+                        Fonctionne partout
+                    </h2>
+                    <p class="text-lg md:text-2xl text-gray-300">
+                        Le logiciel de benchmark Minerband est disponible sur toutes les plateformes. Que vous soyez sur
+                        PC, Mac ou Linux, vous pouvez télécharger l'application et commencer à calculer votre taux de
+                        rendement en quelques minutes.
+                    </p>
+                    <div class="text-lg pt-4 flex flex-row justify-start">
+                        <a href="#"
+                           class="w-full md:w-auto self-center items-baseline block rounded-md bg-gradient-to-br from-minerband-blue-400 to-minerband-blue-600 hover:from-minerband-blue-500 hover:to-minerband-blue-700 focus:from-minerband-blue-600 focus:to-minerband-blue-800 text-white font-bold py-4 px-8">
+                            Télécharger l'application
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="py-16 lg:py-32 space-y-10">
+            <div class="px-4 md:px-8 max-w-screen-2xl mx-auto space-y-10">
+                <h2 class="w-full lg:w-1/2 text-white font-grandis-bold text-3xl md:text-5xl font-bold relative">
+                    Nos articles de blog pour les cryptomans
+                </h2>
+                <p class="w-full lg:w-2/3 text-lg md:text-2xl text-gray-300">
+                    Découvrez nos articles de blog pour vous tenir informé des dernières actualités sur la crypto et le
+                    minage. Écrits par des passionnés, pour des passionnés.
+                </p>
+            </div>
+            <div class="text-lg pt-4">
+                <div
+                        {{ stimulus_controller('swiper') }}
+                        class="swiper"
+                >
+                    <div class="swiper-wrapper">
+                        {% for key, post in posts %}
+                            <div class="swiper-slide">
+                                <a href="{{ path('app_blog_article', {slug: post.slug}) }}"
+                                   target="_blank"
+                                   class="block relative group">
+                                    <img src="{{ vich_uploader_asset(post, 'imageFile')|imagine_filter('360_square') }}"
+                                         alt="Thumbnail de l'article de blog {{ post.title }}"
+                                         class="px-0 rounded-lg w-full aspect-square object-center object-cover mx-auto"/>
+                                    <div class="px-4 py-3 text-center w-full">
+                                        <h3 class="truncate font-semibold text-indigo-700 group-hover:text-indigo-800 duration-100">
+                                            {{ post.title }}
+                                        </h3>
+                                    </div>
+                                </a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 {% endblock %}
