@@ -62,7 +62,7 @@ Encore
     })
 
     // enables Sass/SCSS support
-    //.enableSassLoader()
+    .enableSassLoader()
 
     .enableVueLoader()
     .enablePostCssLoader((options) => {
