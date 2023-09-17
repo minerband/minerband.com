@@ -46,8 +46,5 @@ class UserFixtures extends Fixture
 
         $manager->flush();
         $this->addReference(self::ADMIN_USER_REFERENCE, $admin);
-
-        dd($this->hasReference(UserFixtures::ADMIN_USER_REFERENCE));
-
     }
 }
