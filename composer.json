@@ -14,8 +14,11 @@
     "doctrine/doctrine-migrations-bundle": "^3.2.3",
     "doctrine/orm": "^2.16.2",
     "easycorp/easyadmin-bundle": "^v4.7.6",
+    "fakerphp/faker": "^1.23",
     "friendsofsymfony/ckeditor-bundle": "^2.4.0",
+    "gumbraise/twig-heroicons": "2.0.18.2",
     "karser/karser-recaptcha3-bundle": "^v0.1.24",
+    "liip/imagine-bundle": "^2.11",
     "nelmio/cors-bundle": "^2.3.1",
     "nesbot/carbon": "^2.70.0",
     "oro/doctrine-extensions": "^2.0.2",
@@ -24,8 +27,6 @@
     "sensio/framework-extra-bundle": "^v6.2.10",
     "sentry/sentry-symfony": "^4.11.0",
     "symfony/apache-pack": "^v1.0.1",
-    "fakerphp/faker": "^1.23",
-    "gumbraise/twig-heroicons": "2.0.18.2",
     "symfony/asset": "6.3.*",
     "symfony/console": "*",
     "symfony/doctrine-messenger": "6.3.*",
@@ -51,6 +52,7 @@
     "symfony/translation": "6.3.*",
     "symfony/twig-bundle": "6.3.*",
     "symfony/ux-chartjs": "^v2.11.1",
+    "symfony/ux-typed": "^2.11",
     "symfony/validator": "6.3.*",
     "symfony/web-link": "6.3.*",
     "symfony/webpack-encore-bundle": "^v2.0.1",
@@ -60,8 +62,7 @@
     "twig/extra-bundle": "^2.12|^v3.7.1",
     "twig/twig": "^2.12|^v3.7.1",
     "vich/uploader-bundle": "^2.2.0",
-    "webonyx/graphql-php": "^v15.6.3",
-    "symfony/ux-typed": "^2.11"
+    "webonyx/graphql-php": "^v15.6.3"
   },
   "config": {
     "allow-plugins": {
