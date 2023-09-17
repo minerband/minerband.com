@@ -74,8 +74,8 @@ Encore
         '@': path.resolve(__dirname, 'assets'),
     })
 
-// uncomment if you use TypeScript
-//.enableTypeScriptLoader()
+    // uncomment if you use TypeScript
+    .enableTypeScriptLoader()
 
 // uncomment if you use React
 //.enableReactPreset()
