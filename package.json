@@ -44,6 +44,7 @@
         "@heroicons/vue": "^2.0.18",
         "@sentry/tracing": "^7.68.0",
         "@sentry/vue": "^7.68.0",
+        "aos": "^2.3.4",
         "axios": "^1.5.0",
         "copy-webpack-plugin": "^11.0.0",
         "css-loader": "^6.8.1",
