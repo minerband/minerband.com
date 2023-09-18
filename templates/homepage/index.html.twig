@@ -48,10 +48,14 @@
                  data-aos-easing="ease-in-out-back"
                  data-aos-once="true"
                  class="text-lg pt-4 flex flex-col md:flex-row gap-4 justify-center">
-                <a href="#"
-                   class="w-full md:w-auto self-center items-baseline block rounded-md bg-gradient-to-br from-minerband-blue-400 to-minerband-blue-600 hover:from-minerband-blue-500 hover:to-minerband-blue-700 focus:from-minerband-blue-600 focus:to-minerband-blue-800 text-white font-bold py-4 px-8">
+                <button
+                        {{ stimulus_controller('tippy', {
+                            text: 'Bientôt disponible',
+                        }) }}
+                        class="w-full md:w-auto self-center items-baseline block rounded-md bg-gradient-to-br from-minerband-blue-400 to-minerband-blue-600 hover:from-minerband-blue-500 hover:to-minerband-blue-700 focus:from-minerband-blue-600 focus:to-minerband-blue-800 text-white font-bold py-4 px-8"
+                >
                     Télécharger l'application
-                </a>
+                </button>
                 <a href="#"
                    class="w-full md:w-auto self-center items-baseline block rounded-md border-2 border-minerband-blue-700 hover:bg-minerband-blue-700/20 focus:bg-minerband-blue-700/40 text-white font-bold py-4 px-8">
                     Convertir votre hash
@@ -239,10 +243,14 @@
                         rendement en quelques minutes.
                     </p>
                     <div class="text-lg pt-4 flex flex-row justify-start">
-                        <a href="#"
-                           class="w-full md:w-auto self-center items-baseline block rounded-md bg-gradient-to-br from-minerband-blue-400 to-minerband-blue-600 hover:from-minerband-blue-500 hover:to-minerband-blue-700 focus:from-minerband-blue-600 focus:to-minerband-blue-800 text-white font-bold py-4 px-8">
+                        <button
+                                {{ stimulus_controller('tippy', {
+                                    text: 'Bientôt disponible',
+                                }) }}
+                                class="w-full md:w-auto self-center items-baseline block rounded-md bg-gradient-to-br from-minerband-blue-400 to-minerband-blue-600 hover:from-minerband-blue-500 hover:to-minerband-blue-700 focus:from-minerband-blue-600 focus:to-minerband-blue-800 text-white font-bold py-4 px-8"
+                        >
                             Télécharger l'application
-                        </a>
+                        </button>
                     </div>
                 </div>
                 <div class="max-w-screen-lg mx-auto text-lg pt-4 justify-center order-last md:order-first">
