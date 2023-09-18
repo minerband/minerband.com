@@ -1,0 +1,41 @@
+homepage:
+  default:
+    download: Télécharger l'application
+    convert: Convertir votre hash
+    minerband_benchmark_alt: L'application Minerband Benchmark
+    soon: Bientôt disponible
+    post_alt: Thumbnail de l'article de blog
+  sections:
+    - titles:
+        - Calculez
+        - Comparez
+        - Optimisez
+      yield: la rentabilité
+      computer: de votre PC
+      content: Venez découvrir le logiciel vous permettant de connaître et calculer la rentabilité de votre machine. Disponible sur toutes les plateformes !
+    - content: Minerband est un logiciel complet qui vous permet de concentrer toutes les informations dont vous avez besoin sur la crypto. Avec Minerband vous pouvez
+      subsections:
+        - title: Calculatrice de Rendement
+          content: Notre calculatrice de rendement crypto vous permet de connaître précisément combien vous pouvez gagner en fonction du hashrate de votre équipement et des cryptomonnaies que vous minez.
+        - title: Comparateur de Matériel
+          content: Trouvez la carte graphique parfaite pour votre rig de minage en comparant les caractéristiques essentielles telles que la puissance énergétique, le prix, le hashrate, et bien plus encore.
+        - title: Logiciel de Surveillance
+          content: Téléchargez notre logiciel de surveillance pour suivre en temps réel le rendement de votre machine, identifiez les goulots d'étranglement et optimisez votre minage.
+    - title: Un outil différent des autres
+      content: Développé par des mineurs, pour des mineurs, Minerband est un outil complet qui vous permet de vous concentrer sur l'essentiel.
+      subsections:
+        - title: Une application optimisée
+          content: Découvrez les avantages de l'overclocking pour améliorer les performances de votre matériel de minage.
+        - title: Une application optimisée
+          content: Découvrez les avantages de l'overclocking pour améliorer les performances de votre matériel de minage.
+        - title: Une application optimisée
+          content: Découvrez les avantages de l'overclocking pour améliorer les performances de votre matériel de minage.
+        - title: Une application optimisée
+          content: Découvrez les avantages de l'overclocking pour améliorer les performances de votre matériel de minage.
+    - title: Fonctionne partout
+      content: Le logiciel de benchmark Minerband est disponible sur toutes les plateformes. Que vous soyez sur PC, Mac ou Linux, vous pouvez télécharger l'application et commencer à calculer votre taux de rendement en quelques minutes.
+      image_alt: Un ordinateur et un smartphone avec l'application Minerband lancée
+    - title: Nos articles de blog pour les cryptomans
+      content: Découvrez nos articles de blog pour vous tenir informé des dernières actualités sur la crypto et le minage. Écrits par des passionnés, pour des passionnés.
+
+

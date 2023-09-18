@@ -18,9 +18,9 @@
                         <span
                             {{ stimulus_controller('symfony/ux-typed', {
                                 strings: [
-                                    '<span class="text-transparent bg-clip-text bg-gradient-to-br from-minerband-blue-400 to-minerband-blue-600">Calculez</span>',
-                                    '<span class="text-transparent bg-clip-text bg-gradient-to-br from-amber-400 to-amber-600">Comparez</span>',
-                                    '<span class="text-transparent bg-clip-text bg-gradient-to-br from-minerband-purple-500 to-minerband-purple-700">Optimisez</span>'
+                                    '<span class="text-transparent bg-clip-text bg-gradient-to-br from-minerband-blue-400 to-minerband-blue-600">'~'homepage.sections.0.titles.0'|trans~'</span>',
+                                    '<span class="text-transparent bg-clip-text bg-gradient-to-br from-amber-400 to-amber-600">'~'homepage.sections.0.titles.1'|trans~'</span>',
+                                    '<span class="text-transparent bg-clip-text bg-gradient-to-br from-minerband-purple-500 to-minerband-purple-700">'~'homepage.sections.0.titles.2'|trans~'</span>'
                                 ],
                                 typeSpeed: 70,
                                 loop: true,
@@ -29,9 +29,9 @@
                             }) }}
                         ></span>
                     </span>
-                    <span>la rentabilité</span>
+                    <span>{{ 'homepage.sections.0.yield'|trans }}</span>
                 </span>
-                <span>de votre PC !</span>
+                <span>{{ 'homepage.sections.0.computer'|trans }} !</span>
             </h1>
             <p data-aos="fade-down"
                data-aos-delay="200"
@@ -39,8 +39,7 @@
                data-aos-easing="ease-in-out-back"
                data-aos-once="true"
                class="text-lg md:text-2xl text-gray-300 max-w-screen-md mx-auto">
-                Venez découvrir le logiciel vous permettant de connaître et calculer la rentabilité de votre machine.
-                Disponible sur toutes les plateformes !
+                {{ 'homepage.sections.0.content'|trans }}
             </p>
             <div data-aos="fade-down"
                  data-aos-delay="600"
@@ -50,15 +49,15 @@
                  class="text-lg pt-4 flex flex-col md:flex-row gap-4 justify-center">
                 <button
                         {{ stimulus_controller('tippy', {
-                            text: 'Bientôt disponible',
+                            text: 'homepage.default.soon'|trans,
                         }) }}
                         class="w-full md:w-auto self-center items-baseline block rounded-md bg-gradient-to-br from-minerband-blue-400 to-minerband-blue-600 hover:from-minerband-blue-500 hover:to-minerband-blue-700 focus:from-minerband-blue-600 focus:to-minerband-blue-800 text-white font-bold py-4 px-8"
                 >
-                    Télécharger l'application
+                    {{ 'homepage.default.download'|trans }}
                 </button>
                 <a href="#"
                    class="w-full md:w-auto self-center items-baseline block rounded-md border-2 border-minerband-blue-700 hover:bg-minerband-blue-700/20 focus:bg-minerband-blue-700/40 text-white font-bold py-4 px-8">
-                    Convertir votre hash
+                    {{ 'homepage.default.convert'|trans }}
                 </a>
             </div>
 
@@ -71,7 +70,7 @@
                 <div class="pt-8">
                     <div class="w-full rounded-3xl shadow-lg p-1 bg-gradient-to-br from-minerband-blue-500 to-minerband-blue-700 shadow-minerband-blue-600/50">
                         <img src="{{ asset('assets/static/minerband_benchmark_app.webp') }}"
-                             alt="L'application Minerband Benchmark"
+                             alt="{{ 'homepage.default.minerband_benchmark_alt'|trans }}"
                              class="rounded-3xl">
                     </div>
                 </div>
@@ -125,8 +124,7 @@
                 <div class="px-8 py-16 lg:p-32 space-y-16 max-w-screen-xl mx-auto -translate-y-64 relative -mb-48 bg-gradient-to-br from-minerband-blue-400 to-minerband-blue-600 md:rounded-3xl shadow-lg">
                     <div class="flex flex-row lg:flex-col">
                         <h2 class="text-2xl lg:text-3xl text-center lg:text-left font-bold w-full lg:w-1/2">
-                            Minerband est un logiciel complet qui vous permet de concentrer toutes les
-                            informations dont vous avez besoin sur la crypto. Avec Minerband vous pouvez :
+                            {{ 'homepage.sections.1.content'|trans }} :
                         </h2>
                     </div>
 
@@ -139,11 +137,9 @@
                             {{ heroicon('arrow-trending-up', 'outline', {
                                 'class': 'h-8 w-8 stroke-white fill-transparent',
                             }) }}
-                            <h3 class="mt-2 text-xl font-bold text-white">Calculatrice de Rendement</h3>
+                            <h3 class="mt-2 text-xl font-bold text-white">{{ 'homepage.sections.1.subsections.0.title'|trans }}</h3>
                             <p class="mt-4 text-lg text-gray-200 leading-tight">
-                                Notre calculatrice de rendement crypto vous permet de connaître précisément combien vous
-                                pouvez gagner en fonction du hashrate de votre équipement et des cryptomonnaies que vous
-                                minez.
+                                {{ 'homepage.sections.1.subsections.0.content'|trans }}
                             </p>
                         </div>
                         <div data-aos="fade"
@@ -154,12 +150,9 @@
                             {{ heroicon('bars-arrow-up', 'outline', {
                                 'class': 'h-8 w-8 stroke-white fill-transparent',
                             }) }}
-                            <h3 class="mt-2 text-xl font-bold text-white">Comparateur de Matériel</h3>
+                            <h3 class="mt-2 text-xl font-bold text-white">{{ 'homepage.sections.1.subsections.1.title'|trans }}</h3>
                             <p class="mt-4 text-lg text-gray-200 leading-tight">
-                                Trouvez la carte graphique parfaite pour votre rig de minage en comparant les
-                                caractéristiques essentielles telles que la puissance énergétique, le prix, le hashrate,
-                                et
-                                bien plus encore.
+                                {{ 'homepage.sections.1.subsections.1.content'|trans }}
                             </p>
                         </div>
                         <div data-aos="fade"
@@ -170,11 +163,9 @@
                             {{ heroicon('bolt', 'outline', {
                                 'class': 'h-8 w-8 stroke-white fill-transparent',
                             }) }}
-                            <h3 class="mt-2 text-xl font-bold text-white">Logiciel de Surveillance</h3>
+                            <h3 class="mt-2 text-xl font-bold text-white">{{ 'homepage.sections.1.subsections.2.title'|trans }}</h3>
                             <p class="mt-4 text-lg text-gray-200 leading-tight">
-                                Téléchargez notre logiciel de surveillance pour suivre en temps réel le rendement de
-                                votre
-                                machine, identifiez les goulots d'étranglement et optimisez votre minage.
+                                {{ 'homepage.sections.1.subsections.2.content'|trans }}
                             </p>
                         </div>
                     </div>
@@ -185,47 +176,38 @@
                 class="px-4 md:px-8 py-16 bg-gradient-to-b from-minerband-blue-600 to-50% to-minerband-blue-950 text-center space-y-12">
             <div class="max-w-screen-md mx-auto space-y-10">
                 <h2 class="text-white font-grandis-bold w-full text-3xl md:text-5xl font-bold relative">
-                    Un outil différent des autres
+                    {{ 'homepage.sections.2.title'|trans }}
                 </h2>
                 <p class="text-lg md:text-2xl text-gray-300">
-                    Développé par des mineurs, pour des mineurs, Minerband est un outil complet qui vous permet de vous
-                    concentrer sur l'essentiel.
+                    {{ 'homepage.sections.2.content'|trans }}
                 </p>
             </div>
             <div class="max-w-screen-lg mx-auto text-lg pt-4 grid grid-cols-1 lg:grid-cols-3 gap-4 justify-center">
                 <div class="lg:col-span-2 rounded-3xl border border-neutral-800 border-t-transparent p-16 bg-gradient-to-b from-transparent to-neutral-900/50">
                     <div class="flex items-center">
                         <div class="w-full md:w-2/3 mx-auto space-y-2">
-                            <h3 class="text-white text-xl md:text-2xl font-bold">Développé pour les débutants</h3>
-                            <p class="text-gray-300 text-sm font-semibold">Découvrez les avantages de l'overclocking
-                                pour améliorer
-                                les performances de votre matériel de minage.</p>
+                            <h3 class="text-white text-xl md:text-2xl font-bold">{{ 'homepage.sections.2.subsections.0.title'|trans }}</h3>
+                            <p class="text-gray-300 text-sm font-semibold">{{ 'homepage.sections.2.subsections.0.content'|trans }}</p>
                         </div>
                     </div>
                 </div>
                 <div class="rounded-3xl border border-neutral-800 border-t-transparent p-16 bg-gradient-to-b from-transparent to-neutral-900/50">
                     <div class="w-full space-y-2 relative bottom-0">
-                        <h3 class="text-white text-xl md:text-2xl font-bold">Développé pour les débutants</h3>
-                        <p class="text-gray-300 text-sm font-semibold">Découvrez les avantages de l'overclocking pour
-                            améliorer
-                            les performances de votre matériel de minage.</p>
+                        <h3 class="text-white text-xl md:text-2xl font-bold">{{ 'homepage.sections.2.subsections.1.title'|trans }}</h3>
+                        <p class="text-gray-300 text-sm font-semibold">{{ 'homepage.sections.2.subsections.1.content'|trans }}</p>
                     </div>
                 </div>
                 <div class="rounded-3xl border border-neutral-800 border-t-transparent p-16 bg-gradient-to-b from-transparent to-neutral-900/50">
                     <div class="w-full space-y-2 relative bottom-0">
-                        <h3 class="text-white text-xl md:text-2xl font-bold">Développé pour les débutants</h3>
-                        <p class="text-gray-300 text-sm font-semibold">Découvrez les avantages de l'overclocking pour
-                            améliorer
-                            les performances de votre matériel de minage.</p>
+                        <h3 class="text-white text-xl md:text-2xl font-bold">{{ 'homepage.sections.2.subsections.2.title'|trans }}</h3>
+                        <p class="text-gray-300 text-sm font-semibold">{{ 'homepage.sections.2.subsections.2.content'|trans }}</p>
                     </div>
                 </div>
                 <div class="lg:col-span-2 rounded-3xl border border-neutral-800 border-t-transparent p-16 bg-gradient-to-b from-transparent to-neutral-900/50">
                     <div class="flex items-center">
                         <div class="w-full md:w-2/3 mx-auto space-y-2">
-                            <h3 class="text-white text-xl md:text-2xl font-bold">Développé pour les débutants</h3>
-                            <p class="text-gray-300 text-sm font-semibold">Découvrez les avantages de l'overclocking
-                                pour améliorer
-                                les performances de votre matériel de minage.</p>
+                            <h3 class="text-white text-xl md:text-2xl font-bold">{{ 'homepage.sections.2.subsections.3.title'|trans }}</h3>
+                            <p class="text-gray-300 text-sm font-semibold">{{ 'homepage.sections.2.subsections.3.content'|trans }}</p>
                         </div>
                     </div>
                 </div>
@@ -234,39 +216,32 @@
         <section class="px-4 md:px-8 py-16 md:p-32 bg-slate-950 space-y-12">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-screen-2xl mx-auto">
                 <div class="space-y-10 self-center">
-                    <h2 class="text-white font-grandis-bold w-full text-3xl md:text-5xl font-bold relative">
-                        Fonctionne partout
-                    </h2>
-                    <p class="text-lg md:text-2xl text-gray-300">
-                        Le logiciel de benchmark Minerband est disponible sur toutes les plateformes. Que vous soyez sur
-                        PC, Mac ou Linux, vous pouvez télécharger l'application et commencer à calculer votre taux de
-                        rendement en quelques minutes.
-                    </p>
+                    <h2 class="text-white font-grandis-bold w-full text-3xl md:text-5xl font-bold relative">{{ 'homepage.sections.3.title'|trans }}</h2>
+                    <p class="text-lg md:text-2xl text-gray-300">{{ 'homepage.sections.3.content'|trans }}</p>
                     <div class="text-lg pt-4 flex flex-row justify-start">
                         <button
                                 {{ stimulus_controller('tippy', {
-                                    text: 'Bientôt disponible',
+                                    text: 'homepage.default.soon'|trans,
                                 }) }}
                                 class="w-full md:w-auto self-center items-baseline block rounded-md bg-gradient-to-br from-minerband-blue-400 to-minerband-blue-600 hover:from-minerband-blue-500 hover:to-minerband-blue-700 focus:from-minerband-blue-600 focus:to-minerband-blue-800 text-white font-bold py-4 px-8"
                         >
-                            Télécharger l'application
+                            {{ 'homepage.default.download'|trans }}
                         </button>
                     </div>
                 </div>
                 <div class="max-w-screen-lg mx-auto text-lg pt-4 justify-center order-last md:order-first">
                     <img src="{{ asset('assets/static/mockups.webp') }}"
-                         alt="Un ordinateur et un smartphone avec l'application Minerband lancée">
+                         alt="{{ 'homepage.sections.3.image_alt'|trans }}">
                 </div>
             </div>
         </section>
         <section class="py-16 lg:py-32 space-y-10">
             <div class="px-4 md:px-8 max-w-screen-2xl mx-auto space-y-10">
                 <h2 class="w-full lg:w-1/2 text-white font-grandis-bold text-3xl md:text-5xl font-bold relative">
-                    Nos articles de blog pour les cryptomans
+                    {{ 'homepage.sections.4.title'|trans }}
                 </h2>
                 <p class="w-full lg:w-2/3 text-lg md:text-2xl text-gray-300">
-                    Découvrez nos articles de blog pour vous tenir informé des dernières actualités sur la crypto et le
-                    minage. Écrits par des passionnés, pour des passionnés.
+                    {{ 'homepage.sections.4.content'|trans }}
                 </p>
             </div>
             <div class="text-lg pt-4 overflow-x-hidden">
@@ -284,7 +259,7 @@
                                    target="_blank"
                                    class="block relative group">
                                     <img src="{{ vich_uploader_asset(post, 'imageFile')|imagine_filter('360_square') }}"
-                                         alt="Thumbnail de l'article de blog {{ post.title }}"
+                                         alt="{{ "homepage.default.post_alt"|trans }} {{ post.title }}"
                                          class="px-0 rounded-lg w-full aspect-square object-center object-cover mx-auto"/>
                                     <div class="px-4 py-3 text-center w-full">
                                         <h3 class="truncate font-semibold text-minerband-blue-500 group-hover:text-minerband-blue-600 duration-100">
