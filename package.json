@@ -53,6 +53,7 @@
         "notyf": "^3.10.0",
         "portal-vue": "^3.0.0",
         "swiper": "^10.2.0",
+        "tippy.js": "^6.3.7",
         "typewriter-effect": "^2.20.1",
         "vue": "^3.3.4",
         "vue-easy-slider": "^5.3.4",
