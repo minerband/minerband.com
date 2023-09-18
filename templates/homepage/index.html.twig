@@ -5,7 +5,7 @@
 {% block body %}
     <main
             {{ stimulus_controller('aos') }}
-            class="mx-auto py-16"
+            class="mx-auto pt-20 pb-8"
     >
         <section class="px-4 md:px-8 pb-64 text-center space-y-10 max-w-screen-lg mx-auto">
             <h1 data-aos="fade-down"
@@ -63,11 +63,53 @@
                  data-aos-duration="2000"
                  data-aos-easing="ease-in-out-back"
                  data-aos-once="true"
-                 class="pt-8">
-                <div class="w-full rounded-3xl shadow-lg p-1 bg-gradient-to-br from-minerband-blue-500 to-minerband-blue-700 shadow-minerband-blue-600/50">
-                    <img src="{{ asset('assets/static/minerband_benchmark_app.webp') }}"
-                         alt="L'application Minerband Benchmark"
-                         class="rounded-3xl">
+            >
+                <div class="pt-8">
+                    <div class="w-full rounded-3xl shadow-lg p-1 bg-gradient-to-br from-minerband-blue-500 to-minerband-blue-700 shadow-minerband-blue-600/50">
+                        <img src="{{ asset('assets/static/minerband_benchmark_app.webp') }}"
+                             alt="L'application Minerband Benchmark"
+                             class="rounded-3xl">
+                    </div>
+                </div>
+
+                <div class="space-y-6 pt-12">
+                    <div class="flex flex-wrap items-center justify-evenly gap-y-6 max-w-md md:max-w-screen-lg mt-20 mx-auto">
+                        <div class="basis-[10%] sm:basis-1/4 md:basis-[15%]">
+                            <img class="object-contain grayscale invert max-h-[max(50px,min(5vw,100px))] w-[max(150px,min(10vw,250px))] max-w-[calc(100vw-32px)] opacity-100 p-4"
+                                 src="{{ asset('assets/static/partners/bitcoin.svg') }}"
+                                 alt="Bictoin">
+                        </div>
+                        <div class="basis-[10%] sm:basis-1/4 md:basis-[15%]">
+                            <img class="object-contain grayscale invert max-h-[max(50px,min(5vw,100px))] w-[max(150px,min(10vw,250px))] max-w-[calc(100vw-32px)] opacity-100 p-4"
+                                 src="{{ asset('assets/static/partners/ethereum.svg') }}"
+                                 alt="Ethereum">
+                        </div>
+                        <div class="basis-[10%] sm:basis-1/4 md:basis-[15%]">
+                            <img class="object-contain grayscale invert max-h-[max(50px,min(5vw,100px))] w-[max(150px,min(10vw,250px))] max-w-[calc(100vw-32px)] opacity-100 p-4"
+                                 src="{{ asset('assets/static/partners/bancor.svg') }}"
+                                 alt="Bancor">
+                        </div>
+                        <div class="basis-[10%] sm:basis-1/4 md:basis-[15%]">
+                            <img class="object-contain grayscale max-h-[max(50px,min(5vw,100px))] w-[max(150px,min(10vw,250px))] max-w-[calc(100vw-32px)] opacity-100 p-4"
+                                 src="{{ asset('assets/static/partners/solana.svg') }}"
+                                 alt="Solana Fundation">
+                        </div>
+                        <div class="basis-[10%] sm:basis-1/4 md:basis-[15%]">
+                            <img class="object-contain grayscale invert max-h-[max(50px,min(5vw,100px))] w-[max(150px,min(10vw,250px))] max-w-[calc(100vw-32px)] opacity-100 p-4"
+                                 src="{{ asset('assets/static/partners/gigabyte.svg') }}"
+                                 alt="Gigabyte">
+                        </div>
+                        <div class="basis-[10%] sm:basis-1/4 md:basis-[15%]">
+                            <img class="object-contain grayscale invert max-h-[max(50px,min(5vw,100px))] w-[max(150px,min(10vw,250px))] max-w-[calc(100vw-32px)] opacity-100 p-4"
+                                 src="{{ asset('assets/static/partners/msi.svg') }}"
+                                 alt="MSI">
+                        </div>
+                        <div class="basis-[10%] sm:basis-1/4 md:basis-[15%]">
+                            <img class="object-contain grayscale invert h-[max(50px,min(5vw,100px))] w-[max(150px,min(10vw,250px))] max-w-[calc(100vw-32px)] opacity-100 p-4"
+                                 src="{{ asset('assets/static/partners/nanopool.png') }}"
+                                 alt="">
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
