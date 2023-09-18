@@ -259,9 +259,12 @@
                     minage. Écrits par des passionnés, pour des passionnés.
                 </p>
             </div>
-            <div class="text-lg pt-4">
+            <div class="text-lg pt-4 overflow-x-hidden">
                 <div
                         {{ stimulus_controller('swiper') }}
+                        data-aos="fade-left"
+                        data-aos-easing="ease-in-out"
+                        data-aos-once="true"
                         class="swiper"
                 >
                     <div class="swiper-wrapper">
