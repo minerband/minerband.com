@@ -16,9 +16,6 @@ class NewsletterType extends AbstractType
             ->add('email', EmailType::class, [
                 'label' => null,
                 'required' => true,
-                'attr' => [
-                    'placeholder' => 'Votre adresse mail'
-                ]
             ]);
     }
 

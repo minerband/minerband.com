@@ -38,4 +38,9 @@ homepage:
     - title: Nos articles de blog pour les cryptomans
       content: Découvrez nos articles de blog pour vous tenir informé des dernières actualités sur la crypto et le minage. Écrits par des passionnés, pour des passionnés.
 
-
+newsletter:
+  title: Rejoignez l'aventure Minerband gratuitement et commencez à miner dès maintenant !
+  input_placeholder: Votre adresse mail
+  button: Suivant
+  success_message: Merci pour votre inscription à la newsletter !
+  error_message: Votre adresse mail est déjà inscrite à la newsletter.

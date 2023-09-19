@@ -12,6 +12,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class HomepageController extends AbstractController
 {
@@ -29,6 +30,7 @@ class HomepageController extends AbstractController
     public function newsletterFragment(
         Request                $request,
         EntityManagerInterface $entityManager,
+        TranslatorInterface   $translator,
     ): Response
     {
         $newsletterEmail = new NewsletterEmail();
@@ -46,20 +48,20 @@ class HomepageController extends AbstractController
                             "class" => "inline-block w-5 h-5",
                             "stroke" => "currentColor",
                             "fill" => "transparent",
-                        ]).'Votre adresse mail est déjà inscrite à la newsletter.</span>', Response::HTTP_CONFLICT);
+                        ]).$translator->trans('newsletter.error_message').'</span>', Response::HTTP_CONFLICT);
                 }
 
                 return new Response('<span class="text-green-500">'.Heroicons::get("check-circle", Heroicons::STYLE_OUTLINE, [
                         "class" => "inline-block w-5 h-5",
                         "stroke" => "currentColor",
                         "fill" => "transparent",
-                    ]).'Merci pour votre inscription à la newsletter !</span>', Response::HTTP_CREATED);
+                    ]).$translator->trans('newsletter.success_message').'</span>', Response::HTTP_CREATED);
             } else {
                 return new Response('<span class="text-red-600">'.Heroicons::get("x-circle", Heroicons::STYLE_OUTLINE, [
                         "class" => "inline-block w-5 h-5",
                         "stroke" => "currentColor",
                         "fill" => "transparent",
-                    ]).'Une erreur est survenue.</span>', Response::HTTP_BAD_REQUEST);
+                    ]).$translator->trans('newsletter.error_message').'</span>', Response::HTTP_BAD_REQUEST);
             }
         }
 

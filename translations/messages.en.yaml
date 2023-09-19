@@ -37,3 +37,10 @@ homepage:
       image_alt: A computer and a smartphone with the Minerband app running
     - title: Our blog articles for cryptomans
       content: Discover our blog articles to keep you informed of the latest news on crypto and mining. Written by enthusiasts, for enthusiasts.
+
+newsletter:
+  title: Join the Minerband adventure for free and start mining now!
+  input_placeholder: Your email address
+  button: Confirm
+  success_message: Thanks for subscribing to the newsletter!
+  error_message: Your email address is already subscribed to the newsletter.
