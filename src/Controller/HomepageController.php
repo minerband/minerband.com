@@ -7,6 +7,7 @@ use App\Form\NewsletterType;
 use App\Repository\PostRepository;
 use App\Service\Status;
 use Doctrine\ORM\EntityManagerInterface;
+use MarcW\Heroicons\Heroicons;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -21,6 +22,49 @@ class HomepageController extends AbstractController
     {
         return $this->render('homepage/index.html.twig', [
             'posts' => $postRepository->findBy(['status' => Status::STATUS_PUBLISHED], ['createdAt' => 'DESC'], 12)
+        ]);
+    }
+
+    #[Route('/newsletter', name: 'app_newsletter', methods: ['POST'])]
+    public function newsletterFragment(
+        Request                $request,
+        EntityManagerInterface $entityManager,
+    ): Response
+    {
+        $newsletterEmail = new NewsletterEmail();
+        $form = $this->createForm(NewsletterType::class, $newsletterEmail);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted()) {
+            if ($form->isValid()) {
+                $entityManager->persist($newsletterEmail);
+                try {
+                    $entityManager->flush();
+                } catch (\Exception $e) {
+                    return new Response('<span class="text-red-600">'.Heroicons::get("x-circle", Heroicons::STYLE_OUTLINE, [
+                            "class" => "inline-block w-5 h-5",
+                            "stroke" => "currentColor",
+                            "fill" => "transparent",
+                        ]).'Votre adresse mail est déjà inscrite à la newsletter.</span>', Response::HTTP_CONFLICT);
+                }
+
+                return new Response('<span class="text-green-500">'.Heroicons::get("check-circle", Heroicons::STYLE_OUTLINE, [
+                        "class" => "inline-block w-5 h-5",
+                        "stroke" => "currentColor",
+                        "fill" => "transparent",
+                    ]).'Merci pour votre inscription à la newsletter !</span>', Response::HTTP_CREATED);
+            } else {
+                return new Response('<span class="text-red-600">'.Heroicons::get("x-circle", Heroicons::STYLE_OUTLINE, [
+                        "class" => "inline-block w-5 h-5",
+                        "stroke" => "currentColor",
+                        "fill" => "transparent",
+                    ]).'Une erreur est survenue.</span>', Response::HTTP_BAD_REQUEST);
+            }
+        }
+
+        return $this->render('_includes/_newsletter.html.twig', [
+            'newsletter' => $form->createView(),
         ]);
     }
 }

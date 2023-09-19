@@ -13,14 +13,13 @@ class NewsletterType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('email', EmailType::class, array(
+            ->add('email', EmailType::class, [
                 'label' => null,
                 'required' => true,
-                'attr' => array(
-                    'class' => 'focus:outline-none bg-transparent text-minerband-dark rounded-r-lg p-3 w-full md:w-3/5',
+                'attr' => [
                     'placeholder' => 'Votre adresse mail'
-                )
-            ));
+                ]
+            ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void
