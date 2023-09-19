@@ -5,8 +5,10 @@ namespace App\Entity;
 use App\Repository\NewsletterEmailRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[ORM\Entity(repositoryClass: NewsletterEmailRepository::class)]
+#[UniqueEntity(fields: ['email'], message: 'Cette adresse email est déjà inscrite à la newsletter')]
 class NewsletterEmail
 {
     #[ORM\Id]
@@ -14,7 +16,7 @@ class NewsletterEmail
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, unique: true)]
     private ?string $email = null;
 
     #[ORM\Column(length: 255, nullable: true)]
