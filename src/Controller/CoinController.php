@@ -17,4 +17,12 @@ class CoinController extends AbstractController
             'coins' => $coinRepository->findAll(),
         ]);
     }
+
+    #[Route('/coin/{slug}', name: 'app_coin')]
+    public function coin(Coin $coin): Response
+    {
+        return $this->render('coin/single.html.twig', [
+            'coin' => $coin,
+        ]);
+    }
 }

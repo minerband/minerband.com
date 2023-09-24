@@ -61,6 +61,7 @@ calculator:
 crypto:
   coin: Coin
   pool: Pool
+  algorithm: Algorithm(s)
   hashrate: Hashrate
   per_hour: Per hour (in $)
   per_day: Per day (in $)
@@ -86,6 +87,7 @@ pool:
   before_title: ""
   word_in_title: Mining pools
   after_title: ""
+  coin_pools: Mining pools of %name%
   keyword: pools
   noFound: No mining pool found
 
