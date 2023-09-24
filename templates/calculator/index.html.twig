@@ -12,6 +12,8 @@
             <div
                     {{ vue_component('Calculator', {
                         'coins': coins,
+                        'coinPath': path('app_coin', {'slug': '0'})[:-1],
+                        'algorithmPath': path('app_algorithm', {'slug': '0'})[:-1],
                     }) }}
                     class="w-full space-y-4 rounded-xl"
             >

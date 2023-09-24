@@ -54,22 +54,20 @@
           :key="c_index"
       >
         <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
-          <router-link
-              :to="{name: 'singleCoin', params: {slug: coin.slug}}"
-              class="hover:underline"
+          <a :href="coinPath + coin.slug"
+             class="hover:underline"
           >
             <h3>{{ coin.name }}</h3>
-          </router-link>
+          </a>
         </th>
         <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
-          <router-link
-              v-for="(algorithm, index) in coin.algorithm"
-              :key="index"
-              :to="{name: 'singleAlgorithm', params: {slug: algorithm.slug}}"
-              class="hover:underline"
+          <a v-for="(algorithm, a_index) in coin.algorithms"
+             :key="a_index"
+             :href="algorithmPath + algorithm.slug"
+             class="hover:underline"
           >
-          </router-link>
             {{ algorithm.name }}<span v-if="a_index !== Object.keys(coin.algorithms).length - 1">, </span>
+          </a>
         </th>
         <td class="px-6 py-4">
           {{ coin.usdPerHash * obj.hash * obj.key }}
@@ -91,7 +89,7 @@
       </tbody>
     </table>
   </div>
-</template>obj.
+</template>
 
 <script setup>
 import {reactive} from "vue";
@@ -108,6 +106,8 @@ import {
 
 defineProps({
   coins: Array,
+  coinPath: String,
+  algorithmPath: String,
 });
 
 const obj = reactive({
