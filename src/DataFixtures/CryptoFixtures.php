@@ -2,27 +2,44 @@
 
 namespace App\DataFixtures;
 
+use App\Entity\Algorithm;
 use App\Entity\Coin;
+use App\Entity\Pool;
 use Cocur\Slugify\Slugify;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Persistence\ObjectManager;
 use Faker\Factory;
 
-class CoinsFixtures extends Fixture implements FixtureGroupInterface
+class CryptoFixtures extends Fixture implements FixtureGroupInterface
 {
     public function load(ObjectManager $manager): void
     {
         $faker = Factory::create('fr_FR');
         $slugify = new Slugify();
 
+        # Pool
+        $pools = [];
+        for ($i = 0; $i < 20; $i++) {
+            $pool = new Pool();
+            $pool->setName($faker->unique()->word());
+            $pool->setSlug($slugify->slugify($pool->getName()));
+            $pool->setFoundedAt(\DateTimeImmutable::createFromMutable($faker->dateTimeBetween('-2 years')));
+
+            $pools[] = $pool;
+            $manager->persist($pool);
+        }
+        # Pool
+        # Coin
         for ($i = 0; $i < 20; $i++) {
             $coin = new Coin();
             $coin->setName($faker->unique()->word());
             $coin->setSlug($slugify->slugify($coin->getName()));
             $coin->setUsdPerHash($faker->randomFloat(2, 0.01, 0.1));
+            for($j = 0; $j < $faker->numberBetween(0, 3); $j++) $coin->addPool($faker->randomElement($pools));
             $manager->persist($coin);
         }
+        # Coin
 
         $manager->flush();
     }
