@@ -9,14 +9,8 @@ import singleConstructor from "../vue/pages/constructors/singleConstructor";
 import puce from "../vue/pages/puces/puce";
 import component from "../vue/pages/components/component";
 import singleBenchmark from "../vue/pages/benchmarks/singleBenchmark";
-import pool from "../vue/pages/pools/pool";
-import singlePool from "../vue/pages/pools/singlePool";
-import singleCoin from "../vue/pages/coins/singleCoin";
-import coin from "../vue/pages/coins/coin";
 import profile from "../vue/pages/profile";
 import compare from "../vue/pages/softwares/compare";
-import algorithm from "../vue/pages/algorithms/algorithm";
-import singleAlgorithm from "../vue/pages/algorithms/singleAlgorithm";
 import collaborators from "@/vue/pages/collaborators";
 
 const routes = [
@@ -32,12 +26,6 @@ const routes = [
     {name: 'singleComponent', path: '/components/:slug', component: singleComponent},
     {path: '/benchmarks', redirect: {name: 'downloadPage'}},
     {name: 'singleBenchmark', path: '/benchmarks/:id', component: singleBenchmark},
-    {name: 'poolPage', path: '/pools', component: pool},
-    {name: 'singlePool', path: '/pools/:slug', component: singlePool},
-    {name: 'coinPage', path: '/coins', component: coin},
-    {name: 'singleCoin', path: '/coins/:slug', component: singleCoin},
-    {name: 'algorithmPage', path: '/algorithms', component: algorithm},
-    {name: 'singleAlgorithm', path: '/algorithms/:slug', component: singleAlgorithm},
     {name: 'downloadPage', path: '/download', component: download},
     {name: 'collaboratorsPage', path: '/collaborators', component: collaborators},
     {name: 'singlePage', path: '/:slug', component: page},
