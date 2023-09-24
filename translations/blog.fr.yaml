@@ -1,3 +1,7 @@
 seo:
   title: "Blog"
+before_title: "Le"
+word_in_title: "blog"
+after_title: "de minerband"
+keyword: "blog"
 noFound: "Aucun article trouvé"
