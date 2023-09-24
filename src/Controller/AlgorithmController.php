@@ -10,6 +10,14 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class AlgorithmController extends AbstractController
 {
+    #[Route('/algorithms', name: 'app_algorithms')]
+    public function algorithms(AlgorithmRepository $algorithmRepository): Response
+    {
+        return $this->render('algorithm/index.html.twig', [
+            'algorithms' => $algorithmRepository->findAll(),
+        ]);
+    }
+
     #[Route('/algorithm/{slug}', name: 'app_algorithm')]
     public function algorithm(Algorithm $algorithm): Response
     {

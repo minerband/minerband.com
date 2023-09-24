@@ -67,6 +67,7 @@ crypto:
   per_week: Par semaine (en $)
   pool_count: Nombre de pools
   benchmark_count: Nombre de benchmarks
+  coin_count: Nombre de coins
   createdAt: Date de création
 
 coin:
@@ -90,6 +91,13 @@ pool:
   keyword: pools
   noFound: Aucune pool de minage trouvée
 
+
 algorithm:
+  seo:
+    title: Algorithmes de minage
+    description: Découvrez tous les algorithmes disponibles sur Minerband. Comparez les caractéristiques de chaque algorithme et trouvez celui qui vous convient.
+  before_title: Les
+  word_in_title: Algorithmes
+  after_title: de minage
   keyword: algorithmes
   noFound: Aucun algorithme trouvé
