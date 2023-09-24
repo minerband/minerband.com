@@ -89,3 +89,6 @@ pool:
   keyword: pools
   noFound: Aucune pool de minage trouvée
 
+algorithm:
+  keyword: algorithmes
+  noFound: Aucun algorithme trouvé
