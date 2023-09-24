@@ -65,5 +65,15 @@ crypto:
   per_hour: Par heure (en $)
   per_day: Par jour (en $)
   per_week: Par semaine (en $)
+  pool_count: Nombre de pools
+  benchmark_count: Nombre de benchmarks
 
+coin:
+  seo:
+    title: Coins Crypto
+    description: Découvrez toutes les cryptomonnaies disponibles sur Minerband. Comparez les caractéristiques de chaque coin et trouvez la crypto qui vous convient.
+  before_title: Les
+  word_in_title: coins
+  after_title: Exploitables
+  noCoin: Aucune cryptomonnaie trouvée
 

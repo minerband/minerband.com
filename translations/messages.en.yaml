@@ -65,7 +65,17 @@ crypto:
   per_hour: Per hour (in $)
   per_day: Per day (in $)
   per_week: Per week (in $)
+  pool_count: Pool count
+  benchmark_count: Benchmark count
 
+coin:
+  seo:
+    title: Crypto Coins
+    description: Discover all the crypto coins available on Minerband. Find out which coins are the most profitable to mine.
+  before_title: Minable
+  word_in_title: coins
+  after_title: ""
+  noCoin: No coin found
 
 
 

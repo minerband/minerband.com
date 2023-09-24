@@ -105,6 +105,11 @@ class Coin
         return $this->benchmarks;
     }
 
+    public function getBenchmarksCount(): int
+    {
+        return $this->benchmarks->count();
+    }
+
     public function addBenchmark(Benchmark $benchmark): static
     {
         if (!$this->benchmarks->contains($benchmark)) {
@@ -135,6 +140,11 @@ class Coin
         return $this->algorithms;
     }
 
+    public function getAlgorithmsCount(): int
+    {
+        return $this->algorithms->count();
+    }
+
     public function addAlgorithm(Algorithm $algorithm): static
     {
         if (!$this->algorithms->contains($algorithm)) {
@@ -157,6 +167,11 @@ class Coin
     public function getPools(): Collection
     {
         return $this->pools;
+    }
+
+    public function getPoolsCount(): int
+    {
+        return $this->pools->count();
     }
 
     public function addPool(Pool $pool): static
