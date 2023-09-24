@@ -1,103 +1,17 @@
-homepage:
-  default:
-    download: Download now
-    convert: Convert your hashrate
-    minerband_benchmark_alt: The Minerband Benchmark app
-    soon: Coming soon
-    post_alt: Thumbnail of the blog post
-  sections:
-    - titles:
-        - Calculate
-        - Compare
-        - Optimize
-      yield: the profitability
-      computer: of your PC
-      content: Come discover the software that allows you to know and calculate the profitability of your machine. Available on all platforms!
-    - content: Minerband is a complete software that allows you to focus all the information you need on crypto. With Minerband you can
-      subsections:
-        - title: Efficiency calculator
-          content: Our crypto yield calculator allows you to know precisely how much you can earn based on the hashrate of your equipment and the cryptocurrencies you mine.
-        - title: Hardware Comparator
-          content: Find the perfect graphics card for your mining rig by comparing key features such as power, price, hashrate, and more.
-        - title: Monitoring Software
-          content: Download our monitoring software to track your machine's performance in real time, identify bottlenecks, and optimize your mining.
-    - title: A different tool from the others
-      content: Developed by miners, for miners, Minerband is a complete tool that allows you to focus on the essentials.
-      subsections:
-        - title: An optimized application
-          content: Discover the benefits of overclocking to improve the performance of your mining hardware.
-          alt: A computer with the Minerband app running
-        - title: Advanced Hashrate Analytics
-          content: Maximize your profits by closely monitoring your equipment's performance.
-          alt: An image depicting constantly evolving hashrate graphs and data for clear and informative visualization.
-        - title: Efficient Power Management
-          content: Save on energy and reduce operational costs while maintaining optimal performance.
-          alt: An image illustrating power management options and energy efficiency settings.
-        - title: Community-Driven Insights
-          content: Join our community of miners to share valuable insights and optimization tips.
-          alt: An image representing miners interacting and exchanging ideas within the Minerband community.
-    - title: Works everywhere
-      content: The Minerband benchmark software is available on all platforms. Whether you're on PC, Mac or Linux, you can download the app and start calculating your yield rate in minutes.
-      image_alt: A computer and a smartphone with the Minerband app running
-    - title: Our blog articles for cryptomans
-      content: Discover our blog articles to keep you informed of the latest news on crypto and mining. Written by enthusiasts, for enthusiasts.
+# SEO
+title: "minerband — Convert your hashrate, compare your hardware and learn about crypto!"
+# SEO
 
-newsletter:
-  title: Join the Minerband adventure for free and start mining now!
-  input_placeholder: Your email address
-  button: Confirm
-  success_message: Thanks for subscribing to the newsletter!
-  error_message: Your email address is already subscribed to the newsletter.
-
-calculator:
-  seo:
-    title: Crypto Mining Calculator
-    description: Calculate the profitability of your mining rig with our crypto mining calculator. Find out how much you can earn with your equipment.
-  title: Crypto Mining
-  word_in_title: Calculator
-  hashrate_placeholder: Enter your hashrate here
-
-crypto:
-  coin: Coin
-  pool: Pool
-  algorithm: Algorithm
-  hashrate: Hashrate
-  per_hour: Per hour (in $)
-  per_day: Per day (in $)
-  per_week: Per week (in $)
-  pool_count: Pool count
-  benchmark_count: Benchmark count
-  coin_count: Coins count
-  createdAt: Created at
-
-coin:
-  seo:
-    title: Crypto Coins
-    description: Discover all the crypto coins available on Minerband. Find out which coins are the most profitable to mine.
-  before_title: Minable
-  word_in_title: coins
-  after_title: ""
-  minable_coins: Coins to mine with %name%
-  noFound: No coin found
-
-pool:
-  seo:
-    title: Crypto Mining Pools
-    description: Discover all the crypto mining pools available on Minerband. Find out which pools are the most profitable to mine.
-  before_title: Mining
-  word_in_title: pools
-  after_title: ""
-  coin_pools: Mining pools of %name%
-  keyword: pools
-  noFound: No mining pool found
-
-algorithm:
-  seo:
-    title: Crypto Mining Algorithms
-    description: Discover all the crypto algorithms available on Minerband. Find out which algorithms are the most profitable to mine.
-  before_title: Mining
-  word_in_title: Algorithms
-  after_title: ""
-  keyword: algorithms
-  noFound: No algorithm found
-
+# Global
+coin: "Coin"
+pool: "Pool"
+algorithm: "Algorithm"
+hashrate: "Hashrate"
+per_hour: "Per hour (in $)"
+per_day: "Per day (in $)"
+per_week: "Per week (in $)"
+pool_count: "Pool count"
+benchmark_count: "Benchmark count"
+coin_count: "Coins count"
+createdAt: "Created at"
+# Global

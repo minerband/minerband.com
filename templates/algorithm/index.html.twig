@@ -1,14 +1,16 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ 'algorithm.seo.title'|trans }}{% endblock %}
+{% trans_default_domain "algorithm" %}
+
+{% block title %}{{ 'seo.title'|trans }}{% endblock %}
 
 {% block body %}
     <div class="space-y-24 py-24">
         <div class="container px-4 mx-auto space-y-16 pt-12">
             {{ include('_components/title.html.twig', {
-                before_title: 'algorithm.before_title'|trans,
-                word_in_title: 'algorithm.word_in_title'|trans,
-                after_title: 'algorithm.after_title'|trans,
+                before_title: 'before_title'|trans,
+                word_in_title: 'word_in_title'|trans,
+                after_title: 'after_title'|trans,
             }) }}
 
             <div class="w-full relative space-y-4">
@@ -17,10 +19,10 @@
                         <thead class="text-xs uppercase bg-gray-700 text-gray-400">
                         <tr>
                             <th scope="col" class="px-6 py-3">
-                                Algorithme
+                                {{ 'algorithm'|trans({}, 'messages') }}
                             </th>
                             <th scope="col" class="px-6 py-3">
-                                Nombre de coins
+                                {{ 'coin_count'|trans({}, 'messages') }}
                             </th>
                         </tr>
                         </thead>
@@ -42,7 +44,7 @@
                             <tr class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
                                 <td colspan="2"
                                     class="px-6 py-4 font-medium text-white whitespace-nowrap text-center">
-                                    {{ 'algorithm.noFound'|trans }}
+                                    {{ 'noFound'|trans }}
                                 </td>
                             </tr>
                         {% endfor %}

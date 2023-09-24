@@ -1,0 +1,8 @@
+seo:
+  title: "Crypto Coins"
+  description: "Discover all the crypto coins available on Minerband. Find out which coins are the most profitable to mine."
+before_title: "Minable"
+word_in_title: "coins"
+after_title: ""
+minable_coins: "Coins to mine with %name%"
+noFound: "No coin found"

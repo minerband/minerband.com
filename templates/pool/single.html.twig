@@ -1,11 +1,13 @@
 {% extends 'base.html.twig' %}
 
+{% trans_default_domain "pool" %}
+
 {% block body %}
     <div class="space-y-24 py-24">
         <div class="container px-4 mx-auto space-y-16 pt-12">
             {{ include('_components/title.html.twig', {
                 word_in_title: pool.name,
-                keyword: 'pool.keyword'|trans,
+                keyword: 'keyword'|trans,
             }) }}
 
             <div class="w-full grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-4">
@@ -19,11 +21,11 @@
                         </div>
                         <div>
                             <p>
-                                <span class="font-bold">{{ 'crypto.createdAt'|trans }} : </span>
+                                <span class="font-bold">{{ 'createdAt'|trans({}, 'messages') }} : </span>
                                 {{ pool.foundedAt|date('Y') }}
                             </p>
                             <p>
-                                <span class="font-bold">{{ 'crypto.benchmark_count'|trans }} : </span>
+                                <span class="font-bold">{{ 'benchmark_count'|trans({}, 'messages') }} : </span>
                                 {{ pool.benchmarks.count }}
                             </p>
                         </div>
@@ -32,7 +34,7 @@
                 <div class="md:col-span-3 space-y-4">
                     <div class="rounded-xl p-4 md:p-8 space-y-4 bg-slate-900">
                         <h2 class="text-white capitalize w-full text-xl md:text-2xl font-bold leading-tight">
-                            {{ 'coin.minable_coins'|trans({'%name%': pool.name}) }}
+                            {{ 'minable_coins'|trans({'%name%': pool.name}, 'coin') }}
                         </h2>
                         <div class="h-0.5 mx-auto w-full bg-slate-700"></div>
 
@@ -42,7 +44,7 @@
                                     <thead class="text-xs uppercase bg-gray-700 text-gray-400">
                                     <tr>
                                         <th scope="col" class="px-6 py-3">
-                                            {{ 'crypto.coin'|trans }}
+                                            {{ 'coin'|trans({}, 'messages') }}
                                         </th>
                                     </tr>
                                     </thead>
@@ -61,7 +63,7 @@
                                         <tr class="bg-gray-800 border-gray-700 hover:bg-gray-600 text-center">
                                             <th scope="row" colspan="1"
                                                 class="px-6 py-4 font-medium text-white whitespace-nowrap">
-                                                <h3>{{ 'coin.noFound'|trans }}</h3>
+                                                <h3>{{ 'noFound'|trans({}, 'coin') }}</h3>
                                             </th>
                                         </tr>
                                     {% endfor %}

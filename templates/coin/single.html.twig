@@ -1,11 +1,13 @@
 {% extends 'base.html.twig' %}
 
+{% trans_default_domain "coin" %}
+
 {% block body %}
     <div class="space-y-24 py-24">
         <div class="container px-4 mx-auto space-y-16 pt-12">
             {{ include('_components/title.html.twig', {
                 word_in_title: coin.name,
-                keyword: 'coin.word_in_title'|trans,
+                keyword: 'word_in_title'|trans,
             }) }}
 
             <div class="w-full grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-4">
@@ -21,7 +23,7 @@
                         <div>
                             {% if coin.algorithms.count > 0 %}
                                 <p>
-                                    <span class="font-bold">{{ 'crypto.algorithm'|trans }} : </span>
+                                    <span class="font-bold">{{ 'algorithm'|trans({}, 'messages') }} : </span>
                                     {% for algorithm in coin.algorithms %}
                                         <a href="{{ path('app_algorithm', {slug: algorithm.slug}) }}"
                                            class="hover:underline">
@@ -32,7 +34,7 @@
                                 </p>
                             {% endif %}
                             <p>
-                                <span class="font-bold">{{ 'crypto.benchmark_count'|trans }} : </span>{{ coin.getBenchmarksCount }}
+                                <span class="font-bold">{{ 'benchmark_count'|trans({}, 'messages') }} : </span>{{ coin.benchmarks.count }}
                             </p>
                         </div>
                     </div>
@@ -40,7 +42,7 @@
                 <div class="md:col-span-3 space-y-4">
                     <div class="rounded-xl p-4 md:p-8 space-y-4 bg-slate-900">
                         <h2 class="text-white capitalize w-full text-xl md:text-2xl font-bold leading-tight">
-                            {{ 'pool.coin_pools'|trans({'%name%': coin.name}) }}
+                            {{ 'coin_pools'|trans({'%name%': coin.name}, 'pool') }}
                         </h2>
                         <div class="h-0.5 mx-auto w-full bg-slate-700"></div>
 

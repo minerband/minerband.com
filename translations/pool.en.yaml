@@ -1,0 +1,9 @@
+seo:
+  title: "Crypto Mining Pools"
+  description: "Discover all the crypto mining pools available on Minerband. Find out which pools are the most profitable to mine."
+before_title: "Mining"
+word_in_title: "pools"
+after_title: ""
+coin_pools: "Mining pools of %name%"
+keyword: "pools"
+noFound: "No mining pool found"

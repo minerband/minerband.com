@@ -1,18 +1,20 @@
 {% extends 'base.html.twig' %}
 
+{% trans_default_domain "algorithm" %}
+
 {% block body %}
     <div class="space-y-24 py-24">
         <div class="container px-4 mx-auto space-y-16 pt-12">
             {{ include('_components/title.html.twig', {
                 word_in_title: algorithm.name,
-                keyword: 'algorithm.keyword'|trans,
+                keyword: 'keyword'|trans,
             }) }}
 
             <div class="w-full">
                 <div class="space-y-4">
                     <div class="rounded-xl p-4 md:p-8 space-y-4 bg-slate-900">
                         <h2 class="text-white capitalize w-full text-xl md:text-2xl font-bold leading-tight">
-                            {{ 'coin.minable_coins'|trans({'%name%': algorithm.name}) }}
+                            {{ 'minable_coins'|trans({'%name%': algorithm.name}, 'coin') }}
                         </h2>
                         <div class="h-0.5 mx-auto w-full bg-slate-700"></div>
 
@@ -22,13 +24,13 @@
                                     <thead class="text-xs uppercase bg-gray-700 text-gray-400">
                                     <tr>
                                         <th scope="col" class="px-6 py-3">
-                                            {{ 'crypto.coin'|trans }}
+                                            {{ 'coin'|trans({}, 'messages') }}
                                         </th>
                                         <th scope="col" class="px-6 py-3">
-                                            {{ 'crypto.pool_count'|trans }}
+                                            {{ 'pool_count'|trans({}, 'messages') }}
                                         </th>
                                         <th scope="col" class="px-6 py-3">
-                                            {{ 'crypto.benchmark_count'|trans }}
+                                            {{ 'benchmark_count'|trans({}, 'messages') }}
                                         </th>
                                     </tr>
                                     </thead>
@@ -53,7 +55,7 @@
                                         <tr class="bg-gray-800 border-gray-700 hover:bg-gray-600 text-center">
                                             <th scope="row" colspan="3"
                                                 class="px-6 py-4 font-medium text-white whitespace-nowrap">
-                                                <h3>{{ 'coin.noFound'|trans }}</h3>
+                                                <h3>{{ 'noFound'|trans({}, 'coin') }}</h3>
                                             </th>
                                         </tr>
                                     {% endfor %}

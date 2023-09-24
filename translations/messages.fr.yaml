@@ -1,103 +1,17 @@
-homepage:
-  default:
-    download: Télécharger l'application
-    convert: Convertir votre hash
-    minerband_benchmark_alt: L'application Minerband Benchmark
-    soon: Bientôt disponible
-    post_alt: Thumbnail de l'article de blog
-  sections:
-    - titles:
-        - Calculez
-        - Comparez
-        - Optimisez
-      yield: la rentabilité
-      computer: de votre PC
-      content: Venez découvrir le logiciel vous permettant de connaître et calculer la rentabilité de votre machine. Disponible sur toutes les plateformes !
-    - content: Minerband est un logiciel complet qui vous permet de concentrer toutes les informations dont vous avez besoin sur la crypto. Avec Minerband vous pouvez
-      subsections:
-        - title: Calculatrice de Rendement
-          content: Notre calculatrice de rendement crypto vous permet de connaître précisément combien vous pouvez gagner en fonction du hashrate de votre équipement et des cryptomonnaies que vous minez.
-        - title: Comparateur de Matériel
-          content: Trouvez la carte graphique parfaite pour votre rig de minage en comparant les caractéristiques essentielles telles que la puissance énergétique, le prix, le hashrate, et bien plus encore.
-        - title: Logiciel de Surveillance
-          content: Téléchargez notre logiciel de surveillance pour suivre en temps réel le rendement de votre machine, identifiez les goulots d'étranglement et optimisez votre minage.
-    - title: Un outil différent des autres
-      content: Développé par des mineurs, pour des mineurs, Minerband est un outil complet qui vous permet de vous concentrer sur l'essentiel.
-      subsections:
-        - title: Application Optimisée
-          content: Découvrez les bénéfices de notre application optimisée pour un minage plus efficace.
-          alt: Une image représentant une application de minage optimisée pour une meilleure performance.
-        - title: Analyse Hashrate Avancée
-          content: Maximisez vos profits en suivant de près les performances de votre équipement.
-          alt: Une image représentant des graphiques et des données de hashrate en constante évolution pour une visualisation claire et informative.
-        - title: Gestion Efficace de l'Énergie
-          content: Économisez de l'énergie et réduisez vos coûts opérationnels tout en maintenant des performances optimales.
-          alt: Une image illustrant des options de gestion de l'alimentation et des paramètres d'efficacité énergétique.
-        - title: Avis Issus de la Communauté
-          content: Rejoignez notre communauté de mineurs pour partager des informations précieuses et des astuces d'optimisation.
-          alt: Une image représentant des mineurs interagissant et échangeant des idées au sein de la communauté Minerband.
-    - title: Fonctionne partout
-      content: Le logiciel de benchmark Minerband est disponible sur toutes les plateformes. Que vous soyez sur PC, Mac ou Linux, vous pouvez télécharger l'application et commencer à calculer votre taux de rendement en quelques minutes.
-      image_alt: Un ordinateur et un smartphone avec l'application Minerband lancée
-    - title: Nos articles de blog pour les cryptomans
-      content: Découvrez nos articles de blog pour vous tenir informé des dernières actualités sur la crypto et le minage. Écrits par des passionnés, pour des passionnés.
+# SEO
+title: "minerband — Convertissez votre hashrate et informez vous sur la crypto !"
+# SEO
 
-newsletter:
-  title: Rejoignez l'aventure Minerband gratuitement et commencez à miner dès maintenant !
-  input_placeholder: Votre adresse mail
-  button: Suivant
-  success_message: Merci pour votre inscription à la newsletter !
-  error_message: Votre adresse mail est déjà inscrite à la newsletter.
-
-calculator:
-  seo:
-    title: Calculatrice de minage de crypto
-    description: Calculez la rentabilité de votre rig de minage avec notre calculatrice de minage de crypto. Découvrez combien vous pouvez gagner avec votre équipement.
-  title: Convertisseur de
-  word_in_title: hashrate
-  hashrate_placeholder: Entrez votre hashrate obtenu ici
-
-crypto:
-  coin: Coin
-  pool: Pool
-  algorithm: Algorithme
-  hashrate: Hashrate
-  per_hour: Par heure (en $)
-  per_day: Par jour (en $)
-  per_week: Par semaine (en $)
-  pool_count: Nombre de pools
-  benchmark_count: Nombre de benchmarks
-  coin_count: Nombre de coins
-  createdAt: Date de création
-
-coin:
-  seo:
-    title: Coins Crypto
-    description: Découvrez toutes les cryptomonnaies disponibles sur Minerband. Comparez les caractéristiques de chaque coin et trouvez la crypto qui vous convient.
-  before_title: Les
-  word_in_title: coins
-  after_title: Exploitables
-  minable_coins: Coins à miner avec %name%
-  noFound: Aucune cryptomonnaie trouvée
-
-pool:
-  seo:
-    title: Pools de Minage de Crypto
-    description: Découvrez toutes les pools de minage de crypto disponibles sur Minerband. Comparez les caractéristiques de chaque pool et trouvez celle qui vous convient.
-  before_title: Les
-  word_in_title: pools
-  after_title: de minage
-  coin_pools: Pools de minage de %name%
-  keyword: pools
-  noFound: Aucune pool de minage trouvée
-
-
-algorithm:
-  seo:
-    title: Algorithmes de minage
-    description: Découvrez tous les algorithmes disponibles sur Minerband. Comparez les caractéristiques de chaque algorithme et trouvez celui qui vous convient.
-  before_title: Les
-  word_in_title: Algorithmes
-  after_title: de minage
-  keyword: algorithmes
-  noFound: Aucun algorithme trouvé
+# Global
+coin: "Coin"
+pool: "Pool"
+algorithm: "Algorithme"
+hashrate: "Hashrate"
+per_hour: "Par heure (en $)"
+per_day: "Par jour (en $)"
+per_week: "Par semaine (en $)"
+pool_count: "Nombre de pools"
+benchmark_count: "Nombre de benchmarks"
+coin_count: "Nombre de coins"
+createdAt: "Date de création"
+# Global

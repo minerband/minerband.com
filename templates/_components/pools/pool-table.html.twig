@@ -4,10 +4,10 @@
             <thead class="text-xs uppercase bg-gray-700 text-gray-400">
             <tr>
                 <th scope="col" class="px-6 py-3">
-                    {{ 'crypto.pool'|trans }}
+                    {{ 'pool'|trans({}, 'messages') }}
                 </th>
                 <th scope="col" class="px-6 py-3">
-                    {{ 'crypto.createdAt'|trans }}
+                    {{ 'createdAt'|trans({}, 'messages') }}
                 </th>
             </tr>
             </thead>
@@ -29,7 +29,7 @@
                 <tr class="bg-gray-800 border-gray-700 hover:bg-gray-600 text-center">
                     <th scope="row" colspan="2"
                         class="px-6 py-4 font-medium text-white whitespace-nowrap">
-                        <h3>{{ 'pool.noFound'|trans }}</h3>
+                        <h3>{{ 'noFound'|trans({}, 'pool') }}</h3>
                     </th>
                 </tr>
             {% endfor %}

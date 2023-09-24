@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Minerband - Convertissez votre hash et informez vous sur la crypto !{% endblock %}
+{% trans_default_domain "homepage" %}
 
 {% block body %}
     <main
@@ -18,9 +18,9 @@
                         <span
                             {{ stimulus_controller('symfony/ux-typed', {
                                 strings: [
-                                    '<span class="text-transparent bg-clip-text bg-gradient-to-br from-minerband-blue-400 to-minerband-blue-600">'~'homepage.sections.0.titles.0'|trans~'</span>',
-                                    '<span class="text-transparent bg-clip-text bg-gradient-to-br from-amber-400 to-amber-600">'~'homepage.sections.0.titles.1'|trans~'</span>',
-                                    '<span class="text-transparent bg-clip-text bg-gradient-to-br from-minerband-purple-500 to-minerband-purple-700">'~'homepage.sections.0.titles.2'|trans~'</span>'
+                                    '<span class="text-transparent bg-clip-text bg-gradient-to-br from-minerband-blue-400 to-minerband-blue-600">'~'sections.0.titles.0'|trans~'</span>',
+                                    '<span class="text-transparent bg-clip-text bg-gradient-to-br from-amber-400 to-amber-600">'~'sections.0.titles.1'|trans~'</span>',
+                                    '<span class="text-transparent bg-clip-text bg-gradient-to-br from-minerband-purple-500 to-minerband-purple-700">'~'sections.0.titles.2'|trans~'</span>'
                                 ],
                                 typeSpeed: 70,
                                 loop: true,
@@ -29,9 +29,9 @@
                             }) }}
                         ></span>
                     </span>
-                    <span>{{ 'homepage.sections.0.yield'|trans }}</span>
+                    <span>{{ 'sections.0.yield'|trans }}</span>
                 </span>
-                <span>{{ 'homepage.sections.0.computer'|trans }} !</span>
+                <span>{{ 'sections.0.computer'|trans }} !</span>
             </h1>
             <p data-aos="fade-down"
                data-aos-delay="200"
@@ -39,7 +39,7 @@
                data-aos-easing="ease-in-out-back"
                data-aos-once="true"
                class="text-lg md:text-2xl text-gray-300 max-w-screen-md mx-auto">
-                {{ 'homepage.sections.0.content'|trans }}
+                {{ 'sections.0.content'|trans }}
             </p>
             <div data-aos="fade-down"
                  data-aos-delay="600"
@@ -49,15 +49,15 @@
                  class="text-lg pt-4 flex flex-col md:flex-row gap-4 justify-center">
                 <button
                         {{ stimulus_controller('tippy', {
-                            text: 'homepage.default.soon'|trans,
+                            text: 'default.soon'|trans,
                         }) }}
                         class="w-full md:w-auto self-center items-baseline block rounded-md bg-gradient-to-br from-minerband-blue-400 to-minerband-blue-600 hover:from-minerband-blue-500 hover:to-minerband-blue-700 focus:from-minerband-blue-600 focus:to-minerband-blue-800 text-white font-bold py-4 px-8"
                 >
-                    {{ 'homepage.default.download'|trans }}
+                    {{ 'default.download'|trans }}
                 </button>
                 <a href="#"
                    class="w-full md:w-auto self-center items-baseline block rounded-md border-2 border-minerband-blue-700 hover:bg-minerband-blue-700/20 focus:bg-minerband-blue-700/40 text-white font-bold py-4 px-8">
-                    {{ 'homepage.default.convert'|trans }}
+                    {{ 'default.convert'|trans }}
                 </a>
             </div>
 
@@ -70,7 +70,7 @@
                 <div class="pt-8">
                     <div class="w-full rounded-3xl shadow-lg p-1 bg-gradient-to-br from-minerband-blue-500 to-minerband-blue-700 shadow-minerband-blue-600/50">
                         <img src="{{ asset('assets/static/minerband_benchmark_app.webp') }}"
-                             alt="{{ 'homepage.default.minerband_benchmark_alt'|trans }}"
+                             alt="{{ 'default.minerband_benchmark_alt'|trans }}"
                              class="rounded-3xl">
                     </div>
                 </div>
@@ -124,7 +124,7 @@
                 <div class="px-8 py-16 lg:p-32 space-y-16 max-w-screen-xl mx-auto -translate-y-64 relative -mb-48 bg-gradient-to-br from-minerband-blue-400 to-minerband-blue-600 md:rounded-3xl shadow-lg">
                     <div class="flex flex-row lg:flex-col">
                         <h2 class="text-2xl lg:text-3xl text-center lg:text-left font-bold w-full lg:w-1/2">
-                            {{ 'homepage.sections.1.content'|trans }} :
+                            {{ 'sections.1.content'|trans }} :
                         </h2>
                     </div>
 
@@ -137,9 +137,9 @@
                             {{ heroicon('arrow-trending-up', 'outline', {
                                 'class': 'h-8 w-8 stroke-white fill-transparent',
                             }) }}
-                            <h3 class="mt-2 text-xl font-bold text-white">{{ 'homepage.sections.1.subsections.0.title'|trans }}</h3>
+                            <h3 class="mt-2 text-xl font-bold text-white">{{ 'sections.1.subsections.0.title'|trans }}</h3>
                             <p class="mt-4 text-lg text-gray-200 leading-tight">
-                                {{ 'homepage.sections.1.subsections.0.content'|trans }}
+                                {{ 'sections.1.subsections.0.content'|trans }}
                             </p>
                         </div>
                         <div data-aos="fade"
@@ -150,9 +150,9 @@
                             {{ heroicon('bars-arrow-up', 'outline', {
                                 'class': 'h-8 w-8 stroke-white fill-transparent',
                             }) }}
-                            <h3 class="mt-2 text-xl font-bold text-white">{{ 'homepage.sections.1.subsections.1.title'|trans }}</h3>
+                            <h3 class="mt-2 text-xl font-bold text-white">{{ 'sections.1.subsections.1.title'|trans }}</h3>
                             <p class="mt-4 text-lg text-gray-200 leading-tight">
-                                {{ 'homepage.sections.1.subsections.1.content'|trans }}
+                                {{ 'sections.1.subsections.1.content'|trans }}
                             </p>
                         </div>
                         <div data-aos="fade"
@@ -163,9 +163,9 @@
                             {{ heroicon('bolt', 'outline', {
                                 'class': 'h-8 w-8 stroke-white fill-transparent',
                             }) }}
-                            <h3 class="mt-2 text-xl font-bold text-white">{{ 'homepage.sections.1.subsections.2.title'|trans }}</h3>
+                            <h3 class="mt-2 text-xl font-bold text-white">{{ 'sections.1.subsections.2.title'|trans }}</h3>
                             <p class="mt-4 text-lg text-gray-200 leading-tight">
-                                {{ 'homepage.sections.1.subsections.2.content'|trans }}
+                                {{ 'sections.1.subsections.2.content'|trans }}
                             </p>
                         </div>
                     </div>
@@ -176,43 +176,43 @@
                 class="px-4 md:px-8 py-16 bg-gradient-to-b from-minerband-blue-600 to-50% to-minerband-blue-950 text-center space-y-12">
             <div class="max-w-screen-md mx-auto space-y-10">
                 <h2 class="text-white font-grandis-bold w-full text-3xl md:text-5xl font-bold relative">
-                    {{ 'homepage.sections.2.title'|trans }}
+                    {{ 'sections.2.title'|trans }}
                 </h2>
                 <p class="text-lg md:text-2xl text-gray-300">
-                    {{ 'homepage.sections.2.content'|trans }}
+                    {{ 'sections.2.content'|trans }}
                 </p>
             </div>
             <div class="max-w-screen-lg mx-auto text-lg pt-4 grid grid-cols-1 lg:grid-cols-3 gap-4 justify-center">
                 <div class="h-full lg:col-span-2 flex flex-col content-between rounded-3xl border border-neutral-800 border-t-transparent bg-gradient-to-b from-transparent to-neutral-900/50">
                     <div class="p-4 md:p-8 w-full md:w-2/3 mx-auto space-y-2 grow flex flex-col justify-start">
-                        <h3 class="text-white text-xl md:text-2xl font-bold">{{ 'homepage.sections.2.subsections.0.title'|trans }}</h3>
-                        <p class="text-gray-300 text-sm font-semibold">{{ 'homepage.sections.2.subsections.0.content'|trans }}</p>
+                        <h3 class="text-white text-xl md:text-2xl font-bold">{{ 'sections.2.subsections.0.title'|trans }}</h3>
+                        <p class="text-gray-300 text-sm font-semibold">{{ 'sections.2.subsections.0.content'|trans }}</p>
                     </div>
-                    <img src="{{ asset('assets/static/optimized_app.webp') }}" alt="{{ 'homepage.sections.2.subsections.0.alt'|trans }}"
+                    <img src="{{ asset('assets/static/optimized_app.webp') }}" alt="{{ 'sections.2.subsections.0.alt'|trans }}"
                          class="pl-4 md:pl-8 w-full rounded-br-3xl">
                 </div>
                 <div class="h-full flex flex-col content-between rounded-3xl border border-neutral-800 border-t-transparent bg-gradient-to-b from-transparent to-neutral-900/50">
-                    <img src="{{ asset('assets/static/chart.svg') }}" alt="{{ 'homepage.sections.2.subsections.1.alt'|trans }}"
+                    <img src="{{ asset('assets/static/chart.svg') }}" alt="{{ 'sections.2.subsections.1.alt'|trans }}"
                          class="w-full">
                     <div class="p-4 md:p-8 w-full space-y-2 grow flex flex-col justify-end">
-                        <h3 class="text-white text-xl md:text-2xl font-bold">{{ 'homepage.sections.2.subsections.1.title'|trans }}</h3>
-                        <p class="text-gray-300 text-sm font-semibold">{{ 'homepage.sections.2.subsections.1.content'|trans }}</p>
+                        <h3 class="text-white text-xl md:text-2xl font-bold">{{ 'sections.2.subsections.1.title'|trans }}</h3>
+                        <p class="text-gray-300 text-sm font-semibold">{{ 'sections.2.subsections.1.content'|trans }}</p>
                     </div>
                 </div>
                 <div class="md:order-last h-full lg:col-span-2 flex flex-col content-between rounded-3xl border border-neutral-800 border-t-transparent bg-gradient-to-b from-transparent to-neutral-900/50">
-                    <img src="{{ asset('assets/static/undraw_bitcoin_re_urgq.svg') }}" alt="{{ 'homepage.sections.2.subsections.2.alt'|trans }}"
+                    <img src="{{ asset('assets/static/undraw_bitcoin_re_urgq.svg') }}" alt="{{ 'sections.2.subsections.2.alt'|trans }}"
                          class="w-full p-16 pb-0">
                     <div class="p-4 md:p-8 w-full md:w-2/3 mx-auto space-y-2 grow flex flex-col justify-end">
-                        <h3 class="text-white text-xl md:text-2xl font-bold">{{ 'homepage.sections.2.subsections.3.title'|trans }}</h3>
-                        <p class="text-gray-300 text-sm font-semibold">{{ 'homepage.sections.2.subsections.3.content'|trans }}</p>
+                        <h3 class="text-white text-xl md:text-2xl font-bold">{{ 'sections.2.subsections.3.title'|trans }}</h3>
+                        <p class="text-gray-300 text-sm font-semibold">{{ 'sections.2.subsections.3.content'|trans }}</p>
                     </div>
                 </div>
                 <div class="h-full flex flex-col content-between rounded-3xl border border-neutral-800 border-t-transparent bg-gradient-to-b from-transparent to-neutral-900/50">
-                    <img src="{{ asset('assets/static/storm.webp') }}" alt="{{ 'homepage.sections.2.subsections.3.alt'|trans }}"
+                    <img src="{{ asset('assets/static/storm.webp') }}" alt="{{ 'sections.2.subsections.3.alt'|trans }}"
                          class="w-full">
                     <div class="p-4 md:p-8 w-full space-y-2 grow flex flex-col justify-end">
-                        <h3 class="text-white text-xl md:text-2xl font-bold">{{ 'homepage.sections.2.subsections.2.title'|trans }}</h3>
-                        <p class="text-gray-300 text-sm font-semibold">{{ 'homepage.sections.2.subsections.2.content'|trans }}</p>
+                        <h3 class="text-white text-xl md:text-2xl font-bold">{{ 'sections.2.subsections.2.title'|trans }}</h3>
+                        <p class="text-gray-300 text-sm font-semibold">{{ 'sections.2.subsections.2.content'|trans }}</p>
                     </div>
                 </div>
             </div>
@@ -220,32 +220,32 @@
         <section class="px-4 md:px-8 py-16 md:p-32 bg-slate-950 space-y-12">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-screen-2xl mx-auto">
                 <div class="space-y-10 self-center">
-                    <h2 class="text-white font-grandis-bold w-full text-3xl md:text-5xl font-bold relative">{{ 'homepage.sections.3.title'|trans }}</h2>
-                    <p class="text-lg md:text-2xl text-gray-300">{{ 'homepage.sections.3.content'|trans }}</p>
+                    <h2 class="text-white font-grandis-bold w-full text-3xl md:text-5xl font-bold relative">{{ 'sections.3.title'|trans }}</h2>
+                    <p class="text-lg md:text-2xl text-gray-300">{{ 'sections.3.content'|trans }}</p>
                     <div class="text-lg pt-4 flex flex-row justify-start">
                         <button
                                 {{ stimulus_controller('tippy', {
-                                    text: 'homepage.default.soon'|trans,
+                                    text: 'default.soon'|trans,
                                 }) }}
                                 class="w-full md:w-auto self-center items-baseline block rounded-md bg-gradient-to-br from-minerband-blue-400 to-minerband-blue-600 hover:from-minerband-blue-500 hover:to-minerband-blue-700 focus:from-minerband-blue-600 focus:to-minerband-blue-800 text-white font-bold py-4 px-8"
                         >
-                            {{ 'homepage.default.download'|trans }}
+                            {{ 'default.download'|trans }}
                         </button>
                     </div>
                 </div>
                 <div class="max-w-screen-lg mx-auto text-lg pt-4 justify-center order-last md:order-first">
                     <img src="{{ asset('assets/static/mockups.webp') }}"
-                         alt="{{ 'homepage.sections.3.image_alt'|trans }}">
+                         alt="{{ 'sections.3.image_alt'|trans }}">
                 </div>
             </div>
         </section>
         <section class="py-16 lg:py-32 space-y-10">
             <div class="px-4 md:px-8 max-w-screen-2xl mx-auto space-y-10">
                 <h2 class="w-full lg:w-1/2 text-white font-grandis-bold text-3xl md:text-5xl font-bold relative">
-                    {{ 'homepage.sections.4.title'|trans }}
+                    {{ 'sections.4.title'|trans }}
                 </h2>
                 <p class="w-full lg:w-2/3 text-lg md:text-2xl text-gray-300">
-                    {{ 'homepage.sections.4.content'|trans }}
+                    {{ 'sections.4.content'|trans }}
                 </p>
             </div>
             <div class="text-lg pt-4 overflow-x-hidden">
@@ -263,7 +263,7 @@
                                    target="_blank"
                                    class="block relative group">
                                     <img src="{{ vich_uploader_asset(post, 'imageFile')|imagine_filter('360_square') }}"
-                                         alt="{{ "homepage.default.post_alt"|trans }} {{ post.title }}"
+                                         alt="{{ "default.post_alt"|trans }} {{ post.title }}"
                                          class="px-0 rounded-lg w-full aspect-square object-center object-cover mx-auto"/>
                                     <div class="px-4 py-3 text-center w-full">
                                         <h3 class="truncate font-semibold text-minerband-blue-500 group-hover:text-minerband-blue-600 duration-100">

@@ -1,0 +1,8 @@
+seo:
+  title: "Coins Crypto"
+  description: "Découvrez toutes les cryptomonnaies disponibles sur Minerband. Comparez les caractéristiques de chaque coin et trouvez la crypto qui vous convient."
+before_title: "Les"
+word_in_title: "coins"
+after_title: "Exploitables"
+minable_coins: "Coins à miner avec %name%"
+noFound: "Aucune cryptomonnaie trouvée"

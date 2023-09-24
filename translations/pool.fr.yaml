@@ -1,0 +1,9 @@
+seo:
+  title: "Pools de Minage de Crypto"
+  description: "Découvrez toutes les pools de minage de crypto disponibles sur Minerband. Comparez les caractéristiques de chaque pool et trouvez celle qui vous convient."
+before_title: "Les"
+word_in_title: "pools"
+after_title: "de minage"
+coin_pools: "Pools de minage de %name%"
+keyword: "pools"
+noFound: "Aucune pool de minage trouvée"
