@@ -1,4 +1,5 @@
-<nav class="bg-minerband-blue-950/75 backdrop-blur-[10px] sticky top-0 z-30 w-full transition duration-200 border-b border-neutral-800" id="nav">
+<nav class="bg-minerband-blue-950/75 backdrop-blur-[10px] sticky top-0 z-30 w-full transition duration-200 border-b border-neutral-800"
+     id="nav">
     <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
         <div class="relative flex items-center justify-between h-24">
             <div class="absolute inset-y-0 left-0 flex items-center md:hidden">
@@ -25,19 +26,19 @@
                     <div class="flex space-x-4 text-sm">
                         <a href="/calculator"
                            class="text-gray-300 transition duration-200 hover:border-b-2 hover:text-white px-3 py-2 font-medium">
-                            Convertisseur de hash
+                            {{ 'calculator'|trans }}
                         </a>
                         <a href="/compare"
                            class="text-gray-300 transition duration-200 hover:border-b-2 hover:text-white px-3 py-2 font-medium">
-                            Comparateur de matériel
+                            {{ 'compare'|trans }}
                         </a>
                         <a href="/blog"
                            class="text-gray-300 transition duration-200 hover:border-b-2 hover:text-white px-3 py-2 font-medium">
-                            Blog
+                            {{ 'blog'|trans }}
                         </a>
                         <a href="{{ path('app_contact') }}"
                            class="text-gray-300 transition duration-200 hover:border-b-2 hover:text-white px-3 py-2 font-medium">
-                            Contactez-nous
+                            {{ 'contact'|trans }}
                         </a>
                     </div>
                 </div>
@@ -47,20 +48,20 @@
             >
                 {% if is_granted('IS_AUTHENTICATED') %}
                     <a href="{{ path('app_logout') }}" class="rounded-md py-2 px-4 text-white">
-                        Déconnexion
+                        {{ 'logout'|trans }}
                     </a>
                     <a href="/profile/{{ app.user }}"
                        class="rounded-md bg-gradient-to-br from-blue-500 to-indigo-700 py-2 px-4 text-white"
                     >
-                        Mon profil
+                        {{ 'profile'|trans }}
                     </a>
                 {% else %}
                     <a href="{{ path('app_login') }}" class="rounded-md py-2 px-4 text-white">
-                        Connexion
+                        {{ 'login'|trans }}
                     </a>
                     <a href="{{ path('app_register') }}"
                        class="rounded-md bg-gradient-to-br from-blue-500 to-indigo-700 py-2 px-4 text-white">
-                        Démarrer avec nous
+                        {{ 'register'|trans }}
                     </a>
                 {% endif %}
             </div>
@@ -72,19 +73,19 @@
             <div class="space-y-1">
                 <a href="/calculator"
                    class="text-gray-300 transition duration-200 hover:text-white w-auto block px-3 py-2 font-medium">
-                    Convertisseur de hash
+                    {{ 'calculator'|trans }}
                 </a>
                 <a href="/compare"
                    class="text-gray-300 transition duration-200 hover:text-white w-auto block px-3 py-2 font-medium">
-                    Comparateur de matériel
+                    {{ 'compare'|trans }}
                 </a>
                 <a href="/blog"
                    class="text-gray-300 transition duration-200 hover:text-white w-auto block px-3 py-2 font-medium">
-                    Blog
+                    {{ 'blog'|trans }}
                 </a>
                 <a href="{{ path('app_contact') }}"
                    class="text-gray-300 transition duration-200 hover:text-white w-auto block px-3 py-2 font-medium">
-                    Contactez-nous
+                    {{ 'contact'|trans }}
                 </a>
             </div>
             <div class="w-full py-2">
@@ -93,20 +94,20 @@
             <div class="flex items-center relative space-x-4 justify-center">
                 {% if is_granted('IS_AUTHENTICATED') %}
                     <a href="{{ path('app_logout') }}" class="rounded-md py-2 px-4 text-white">
-                        Déconnexion
+                        {{ 'logout'|trans }}
                     </a>
                     <a href="/profile/{{ app.user }}"
                        class="rounded-md bg-gradient-to-br from-blue-500 to-indigo-700 py-2 px-4 text-white"
                     >
-                        Mon profil
+                        {{ 'profile'|trans }}
                     </a>
                 {% else %}
                     <a href="{{ path('app_login') }}" class="rounded-md py-2 px-4 text-white">
-                        Connexion
+                        {{ 'login'|trans }}
                     </a>
                     <a href="{{ path('app_register') }}"
                        class="rounded-md bg-gradient-to-br from-blue-500 to-indigo-700 py-2 px-4 text-white">
-                        Démarrer avec nous
+                        {{ 'register'|trans }}
                     </a>
                 {% endif %}
             </div>
