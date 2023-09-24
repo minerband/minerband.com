@@ -1,6 +1,8 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Le blog des fous de crypto{% endblock %}
+{% trans_default_domain "blog" %}
+
+{% block title %}{{ 'seo.title'|trans }}{{ parent() }}{% endblock %}
 
 {% block body %}
     <div class="space-y-24 py-24">
