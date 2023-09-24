@@ -1,6 +1,5 @@
 import {createRouter, createWebHistory} from "vue-router";
 import error from "../vue/layouts/error";
-import contact from "../vue/pages/contact";
 import download from "../vue/pages/softwares/download";
 import page from "../vue/pages/page";
 import singlePuce from "../vue/pages/puces/singlePuce";
@@ -25,7 +24,6 @@ const routes = [
     {name: 'comparePageVSwithout2', path: '/compare/:gpu1-vs-', component: compare},
     {name: 'comparePageVS', path: '/compare/:gpu1-vs-:gpu2', component: compare},
     {name: 'profilePage', path: '/profile/:username', component: profile},
-    {name: 'contactPage', path: '/contact', component: contact},
     {name: 'constructorPage', path: '/constructors', component: constructors},
     {name: 'singleConstructor', path: '/constructors/:slug', component: singleConstructor},
     {name: 'chipPage', path: '/chips', component: puce},
