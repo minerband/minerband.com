@@ -30,6 +30,19 @@ class CryptoFixtures extends Fixture implements FixtureGroupInterface
             $manager->persist($pool);
         }
         # Pool
+
+        # Algorithm
+        $algorithms = [];
+        for ($i = 0; $i < 20; $i++) {
+            $algorithm = new Algorithm();
+            $algorithm->setName($faker->unique()->word());
+            $algorithm->setSlug($slugify->slugify($algorithm->getName()));
+
+            $algorithms[] = $algorithm;
+            $manager->persist($algorithm);
+        }
+        # Algorithm
+
         # Coin
         for ($i = 0; $i < 20; $i++) {
             $coin = new Coin();
@@ -37,6 +50,7 @@ class CryptoFixtures extends Fixture implements FixtureGroupInterface
             $coin->setSlug($slugify->slugify($coin->getName()));
             $coin->setUsdPerHash($faker->randomFloat(2, 0.01, 0.1));
             for($j = 0; $j < $faker->numberBetween(0, 3); $j++) $coin->addPool($faker->randomElement($pools));
+            for($j = 0; $j < $faker->numberBetween(0, 2); $j++) $coin->addAlgorithm($faker->randomElement($algorithms));
             $manager->persist($coin);
         }
         # Coin
