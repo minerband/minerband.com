@@ -48,3 +48,22 @@ newsletter:
   button: Suivant
   success_message: Merci pour votre inscription à la newsletter !
   error_message: Votre adresse mail est déjà inscrite à la newsletter.
+
+calculator:
+  seo:
+    title: Calculatrice de minage de crypto
+    description: Calculez la rentabilité de votre rig de minage avec notre calculatrice de minage de crypto. Découvrez combien vous pouvez gagner avec votre équipement.
+  title: Convertisseur de
+  word_in_title: hashrate
+  noCoin: Aucune cryptomonnaie trouvée
+  hashrate_placeholder: Entrez votre hashrate obtenu ici
+
+crypto:
+  coin: Coin
+  algorithm: Algorithme
+  hashrate: Hashrate
+  per_hour: Par heure (en $)
+  per_day: Par jour (en $)
+  per_week: Par semaine (en $)
+
+

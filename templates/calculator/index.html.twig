@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'calculator.seo.title'|trans }}{% endblock %}
+
+{% block body %}
+    <div class="space-y-24 py-24">
+        <div class="container px-4 mx-auto space-y-16 pt-12">
+            {{ include('_components/title.html.twig', {
+                'before_title': 'calculator.title'|trans,
+                'word_in_title': 'calculator.word_in_title'|trans,
+            }) }}
+            <div
+                    {{ vue_component('Calculator', { 'coins': coins }) }}
+                    class="w-full space-y-4 rounded-xl"
+            >
+
+            </div>
+        </div>
+    </div>
+{% endblock %}

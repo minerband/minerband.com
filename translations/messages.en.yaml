@@ -48,3 +48,24 @@ newsletter:
   button: Confirm
   success_message: Thanks for subscribing to the newsletter!
   error_message: Your email address is already subscribed to the newsletter.
+
+calculator:
+  seo:
+    title: Crypto Mining Calculator
+    description: Calculate the profitability of your mining rig with our crypto mining calculator. Find out how much you can earn with your equipment.
+  title: Crypto Mining
+  word_in_title: Calculator
+  noCoin: No coin found
+  hashrate_placeholder: Enter your hashrate here
+
+crypto:
+  coin: Coin
+  algorithm: Algorithm
+  hashrate: Hashrate
+  per_hour: Per hour (in $)
+  per_day: Per day (in $)
+  per_week: Per week (in $)
+
+
+
+

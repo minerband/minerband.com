@@ -1,0 +1,17 @@
+{% set word_in_title = word_in_title ?? '' %}
+{% set keyword = keyword ?? word_in_title %}
+
+<div class="space-y-8">
+    <div class="relative w-full">
+                    <span class="top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-gray-900 opacity-30 font-grandis-bold lowercase text-center w-full hidden md:block lg:text-9xl text-8xl font-bold leading-tight absolute">
+                        {{ keyword }}
+                    </span>
+        <h1 class="text-white font-grandis capitalize text-center w-full text-3xl md:text-5xl font-bold leading-tight relative z-10">
+            {{ before_title ?? '' }}
+            <span class="text-transparent bg-clip-text bg-gradient-to-br from-minerband-blue-400 to-minerband-blue-600 font-grandis-bold">
+                {{ word_in_title }}
+            </span>
+            {{ after_title ?? '' }}
+        </h1>
+    </div>
+</div>
