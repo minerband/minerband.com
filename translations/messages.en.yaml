@@ -76,7 +76,7 @@ coin:
   before_title: Minable
   word_in_title: coins
   after_title: ""
-  noCoin: No coin found
+  noFound: No coin found
 
 pool:
   seo:

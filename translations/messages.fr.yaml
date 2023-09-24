@@ -76,7 +76,7 @@ coin:
   before_title: Les
   word_in_title: coins
   after_title: Exploitables
-  noCoin: Aucune cryptomonnaie trouvée
+  noFound: Aucune cryptomonnaie trouvée
 
 pool:
   seo:
