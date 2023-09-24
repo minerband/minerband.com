@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'pool.seo.title'|trans }}{% endblock %}
+
+{% block body %}
+    <div class="space-y-24 py-24">
+        <div class="container px-4 mx-auto space-y-16 pt-12">
+            {{ include('_components/title.html.twig', {
+                before_title: 'pool.before_title'|trans,
+                word_in_title: 'pool.word_in_title'|trans,
+                after_title: 'pool.after_title'|trans,
+                keyword: 'pool.keyword'|trans,
+            }) }}
+
+            {{ include('_components/pools/pool-table.html.twig') }}
+        </div>
+    </div>
+{% endblock %}

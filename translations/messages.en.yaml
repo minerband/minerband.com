@@ -60,7 +60,7 @@ calculator:
 
 crypto:
   coin: Coin
-  algorithm: Algorithm
+  pool: Pool
   hashrate: Hashrate
   per_hour: Per hour (in $)
   per_day: Per day (in $)
@@ -78,7 +78,13 @@ coin:
   after_title: ""
   noCoin: No coin found
 
-
 pool:
+  seo:
+    title: Crypto Mining Pools
+    description: Discover all the crypto mining pools available on Minerband. Find out which pools are the most profitable to mine.
+  before_title: ""
+  word_in_title: Mining pools
+  after_title: ""
   keyword: pools
+  noFound: No mining pool found
 

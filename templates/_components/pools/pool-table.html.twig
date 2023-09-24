@@ -1,0 +1,39 @@
+<div class="relative space-y-4">
+    <div class="overflow-x-auto relative rounded-lg">
+        <table class="table-auto w-full text-sm text-left text-gray-400">
+            <thead class="text-xs uppercase bg-gray-700 text-gray-400">
+            <tr>
+                <th scope="col" class="px-6 py-3">
+                    {{ 'crypto.pool'|trans }}
+                </th>
+                <th scope="col" class="px-6 py-3">
+                    {{ 'crypto.createdAt'|trans }}
+                </th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for pool in pools %}
+                <tr class="{{ not loop.last ? 'border-b' }} bg-gray-800 border-gray-700 hover:bg-gray-600">
+                    <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
+                        <a href="{{ path('app_pool', {'slug': pool.slug}) }}"
+                           class="hover:underline"
+                        >
+                            <h3>{{ pool.name }}</h3>
+                        </a>
+                    </th>
+                    <td class="px-6 py-4">
+                        {{ pool.foundedAt|date('Y') }}
+                    </td>
+                </tr>
+            {% else %}
+                <tr class="bg-gray-800 border-gray-700 hover:bg-gray-600 text-center">
+                    <th scope="row" colspan="2"
+                        class="px-6 py-4 font-medium text-white whitespace-nowrap">
+                        <h3>{{ 'pool.noFound'|trans }}</h3>
+                    </th>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>

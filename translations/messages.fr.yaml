@@ -60,7 +60,7 @@ calculator:
 
 crypto:
   coin: Coin
-  algorithm: Algorithme
+  pool: Pool
   hashrate: Hashrate
   per_hour: Par heure (en $)
   per_day: Par jour (en $)
@@ -79,4 +79,12 @@ coin:
   noCoin: Aucune cryptomonnaie trouvée
 
 pool:
+  seo:
+    title: Pools de Minage de Crypto
+    description: Découvrez toutes les pools de minage de crypto disponibles sur Minerband. Comparez les caractéristiques de chaque pool et trouvez celle qui vous convient.
+  before_title: Les
+  word_in_title: pools de minage
+  after_title: ""
   keyword: pools
+  noFound: Aucune pool de minage trouvée
+

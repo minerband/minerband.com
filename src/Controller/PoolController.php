@@ -10,6 +10,14 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class PoolController extends AbstractController
 {
+    #[Route('/pools', name: 'app_pools')]
+    public function pools(PoolRepository $poolRepository): Response
+    {
+        return $this->render('pool/index.html.twig', [
+            'pools' => $poolRepository->findAll(),
+        ]);
+    }
+
     #[Route('/pool/{slug}', name: 'app_pool')]
     public function pool(Pool $pool): Response
     {
