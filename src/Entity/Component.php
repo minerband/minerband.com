@@ -54,7 +54,7 @@ class Component
     #[ORM\JoinColumn(nullable: false)]
     private ?Chip $chip = null;
 
-    #[ORM\ManyToMany(targetEntity: benchmark::class, inversedBy: 'components')]
+    #[ORM\ManyToMany(targetEntity: Benchmark::class, inversedBy: 'components')]
     private Collection $benchmarks;
 
     #[ORM\Column(type: 'string', length: 255, nullable: true)]
@@ -212,14 +212,14 @@ class Component
     }
 
     /**
-     * @return Collection<int, benchmark>
+     * @return Collection<int, Benchmark>
      */
     public function getBenchmarks(): Collection
     {
         return $this->benchmarks;
     }
 
-    public function addBenchmark(benchmark $benchmark): static
+    public function addBenchmark(Benchmark $benchmark): static
     {
         if (!$this->benchmarks->contains($benchmark)) {
             $this->benchmarks->add($benchmark);
@@ -228,7 +228,7 @@ class Component
         return $this;
     }
 
-    public function removeBenchmark(benchmark $benchmark): static
+    public function removeBenchmark(Benchmark $benchmark): static
     {
         $this->benchmarks->removeElement($benchmark);
 
