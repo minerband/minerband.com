@@ -1,7 +1,7 @@
 {% set flashes = app.flashes(['success', 'warning', 'error']) %}
 
 <!DOCTYPE html>
-<html>
+<html lang="{{ app.request.preferredLanguage }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
