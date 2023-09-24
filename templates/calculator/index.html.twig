@@ -10,7 +10,9 @@
                 'word_in_title': 'calculator.word_in_title'|trans,
             }) }}
             <div
-                    {{ vue_component('Calculator', { 'coins': coins }) }}
+                    {{ vue_component('Calculator', {
+                        'coins': coins,
+                    }) }}
                     class="w-full space-y-4 rounded-xl"
             >
 

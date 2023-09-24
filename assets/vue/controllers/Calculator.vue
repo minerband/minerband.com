@@ -3,7 +3,7 @@
     <div class="w-full">
       <div class="relative w-full flex space-x-2">
         <div class="w-full">
-          <label for="table-search-carte" class="sr-only">Search hash</label>
+          <label for="table-search-carte" class="sr-only">Hashrate</label>
           <input type="number"
                  id="table-search-carte"
                  class="border text-sm focus:outline-none rounded-lg block w-full p-3 bg-gray-700 border-gray-600 placeholder-gray-400 text-white"
@@ -50,8 +50,8 @@
       <tbody>
       <tr
           class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600"
-          v-for="(coin, index) in obj.coins"
-          :key="index"
+          v-for="(coin, c_index) in coins"
+          :key="c_index"
       >
         <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
           <router-link
@@ -68,17 +68,17 @@
               :to="{name: 'singleAlgorithm', params: {slug: algorithm.slug}}"
               class="hover:underline"
           >
-            {{ algorithm.name }}
           </router-link>
+            {{ algorithm.name }}<span v-if="a_index !== Object.keys(coin.algorithms).length - 1">, </span>
         </th>
         <td class="px-6 py-4">
-          {{ coin.usdByHash * hash * key }}
+          {{ coin.usdPerHash * obj.hash * obj.key }}
         </td>
         <td class="px-6 py-4">
-          {{ coin.usdByHash * 24 * hash * key }}
+          {{ coin.usdPerHash * 24 * obj.hash * obj.key }}
         </td>
         <td class="px-6 py-4">
-          {{ coin.usdByHash * 168 * hash * key }}
+          {{ coin.usdPerHash * 168 * obj.hash * obj.key }}
         </td>
       </tr>
       <tr class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600"
@@ -91,7 +91,7 @@
       </tbody>
     </table>
   </div>
-</template>
+</template>obj.
 
 <script setup>
 import {reactive} from "vue";
@@ -107,7 +107,7 @@ import {
 } from "../../translator";
 
 defineProps({
-  coins: []
+  coins: Array,
 });
 
 const obj = reactive({

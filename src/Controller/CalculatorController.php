@@ -25,7 +25,7 @@ class CalculatorController extends AbstractController
                 'name' => $coin->getName(),
                 'slug' => $coin->getSlug(),
                 'usdPerHash' => $coin->getUsdPerHash(),
-                'algorithms' => $algos(),
+                'algorithms' => $algos,
             ];
         }
 
