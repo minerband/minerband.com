@@ -23,3 +23,47 @@ register: "Inscription"
 logout: "Déconnexion"
 profile: "Mon profil"
 # Global
+
+# Footer
+# minerband
+branding: "Branding"
+server_status: "Statut du serveur"
+EULA: "CGU"
+# minerband
+
+# Fonctionnalités
+fonctionnalities: "Fonctionnalités"
+news: "Actualités"
+# Fonctionnalités
+
+# Développeurs
+developer: "Développeurs"
+api: "API"
+# Développeurs
+
+# Collections
+collections: "Collections"
+brands: "Marques"
+constructors: "Constructeurs"
+chips: "Puces graphiques"
+components: "Composants"
+pools: "Pools"
+coins: "Coins"
+algorithms: "Algorithmes"
+# Collections
+
+# Contenu
+content: "Contenu"
+help: "Aide"
+who_are_we: "Qui sommes-nous ?"
+# Contenu
+
+# Autres liens
+other_links: "Autres liens"
+what_is_minerband: "Qu'est-ce que minerband ?"
+begin_mining: "Débuter dans le mining"
+begin_trading: "Débuter dans le trading"
+# Autres liens
+
+all_rights_reserved: "Tous droits réservés"
+# Footer

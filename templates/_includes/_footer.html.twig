@@ -10,53 +10,46 @@
                 <div class="px-4 sm:w-1/2 md:w-1/4 xl:w-1/6">
                     <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">minerband</h4>
                     <ul class="list-none footer-links border-b border-solid border-transparent font-light text-gray-300">
-                        <!--              <li class="mb-2">-->
-                        <!--                <a to="/">A propos</a>-->
-                        <!--              </li>-->
                         <li class="mb-2">
                             <a href="{{ asset('files/minerband-branding-2022.pdf') }}" target="_blank"
-                               download>Branding</a>
+                               download>{{ 'branding'|trans }}</a>
                         </li>
-                        <!--              <li class="mb-2">-->
-                        <!--                <a to="/">Pricing</a>-->
-                        <!--              </li>-->
-                        <!--              <li class="mb-2">-->
-                        <!--                <a to="/">Fonctionnalités</a>-->
-                        <!--              </li>-->
                         <li class="mb-2">
                             {% if is_granted('IS_AUTHENTICATED') %}
-                                <a href="/profile/{{ app.user }}">Mon profil</a>/<a href="{{ path('app_logout') }}">Déconnexion</a>
+                                <a href="/profile/{{ app.user }}">{{ 'profile'|trans }}</a>/<a
+                                    href="{{ path('app_logout') }}">{{ 'logout'|trans }}</a>
                             {% else %}
-                                <a href="{{ path('app_login') }}">Connexion</a>/<a href="{{ path('app_register') }}">Inscription</a>
+                                <a href="{{ path('app_login') }}">{{ 'login'|trans }}</a>/<a
+                                    href="{{ path('app_register') }}">{{ 'register'|trans }}</a>
                             {% endif %}
                         </li>
                         <li class="mb-2">
-                            <a href="https://status.minerband.com/" target="_blank">Status des serveurs</a>
+                            <a href="https://status.minerband.com/" target="_blank">{{ 'server_status'|trans }}</a>
                         </li>
                         <li class="mb-2">
-                            <a href="/cgu">CGU</a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="px-4 sm:w-1/2 md:w-1/4 xl:w-1/6">
-                    <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">Fonctionnalités</h4>
-                    <ul class="list-none footer-links border-b border-solid border-transparent font-light text-gray-300">
-                        <li class="mb-2">
-                            <a href="/calculator">Convertisseur de hash</a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="/compare">Comparaison de matériel</a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="/blog">Actualités</a>
+                            <a href="/cgu">{{ 'EULA'|trans }}</a>
                         </li>
                     </ul>
                 </div>
                 <div class="px-4 sm:w-1/2 md:w-1/4 xl:w-1/6">
-                    <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">Développeurs</h4>
+                    <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">{{ 'fonctionnalities'|trans }}</h4>
                     <ul class="list-none footer-links border-b border-solid border-transparent font-light text-gray-300">
                         <li class="mb-2">
-                            <a href="/api">APIs</a>
+                            <a href="/calculator">{{ 'calculator'|trans }}</a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="/compare">{{ 'compare'|trans }}</a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="/blog">{{ 'news'|trans }}</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="px-4 sm:w-1/2 md:w-1/4 xl:w-1/6">
+                    <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">{{ 'developer'|trans }}</h4>
+                    <ul class="list-none footer-links border-b border-solid border-transparent font-light text-gray-300">
+                        <li class="mb-2">
+                            <a href="/api">{{ 'api'|trans }}</a>
                         </li>
                         <!--              <li class="mb-2">-->
                         <!--                <a to="/">Programme bug hunter</a>-->
@@ -67,62 +60,59 @@
                     </ul>
                 </div>
                 <div class="px-4 sm:w-1/2 md:w-1/4 xl:w-1/6">
-                    <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">Collections</h4>
+                    <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">{{ 'collections'|trans }}</h4>
                     <ul class="list-none footer-links border-b border-solid border-transparent font-light text-gray-300">
                         <li class="mb-2">
-                            <a href="/brands">Marques</a>
+                            <a href="/brands">{{ 'brands'|trans }}</a>
                         </li>
                         <li class="mb-2">
-                            <a href="/constructors">Constructeurs</a>
+                            <a href="/constructors">{{ 'constructors'|trans }}</a>
                         </li>
                         <li class="mb-2">
-                            <a href="/chips">Puces</a>
+                            <a href="/chips">{{ 'chips'|trans }}</a>
                         </li>
                         <li class="mb-2">
-                            <a href="/components">Composants</a>
+                            <a href="/components">{{ 'components'|trans }}</a>
                         </li>
                         <li class="mb-2">
-                            <a href="/pools">Pools</a>
+                            <a href="/pools">{{ 'pools'|trans }}</a>
                         </li>
                         <li class="mb-2">
-                            <a href="/coins">Coins</a>
+                            <a href="/coins">{{ 'coins'|trans }}</a>
                         </li>
                         <li class="mb-2">
-                            <a href="/algorithms">Algorithmes</a>
+                            <a href="/algorithms">{{ 'algorithms'|trans }}</a>
                         </li>
                     </ul>
                 </div>
                 <div class="px-4 sm:w-1/2 md:w-1/4 xl:w-1/6">
-                    <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">Contenu</h4>
+                    <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">{{ 'content'|trans }}</h4>
                     <ul class="list-none footer-links border-b border-solid border-transparent font-light text-gray-300">
                         <li class="mb-2">
-                            <a href="/blog">Blog</a>
+                            <a href="/blog">{{ 'blog'|trans }}</a>
                         </li>
                         <li class="mb-2">
-                            <a href="{{ path('app_contact') }}">Aide</a>
-                        </li>
-                        <!--              <li class="mb-2">-->
-                        <!--                <a to="/">Changelog</a>-->
-                        <!--              </li>-->
-                        <li class="mb-2">
-                            <a href="/about">Qui sommes-nous ?</a>
+                            <a href="{{ path('app_contact') }}">{{ 'help'|trans }}</a>
                         </li>
                         <li class="mb-2">
-                            <a href="{{ path('app_contact') }}">Contactez-nous</a>
+                            <a href="/about">{{ 'who_are_we'|trans }}</a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="{{ path('app_contact') }}">{{ 'contact'|trans }}</a>
                         </li>
                     </ul>
                 </div>
                 <div class="px-4 sm:w-1/2 md:w-1/4 xl:w-1/6">
-                    <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">Autres liens</h4>
+                    <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">{{ 'other_links'|trans }}</h4>
                     <ul class="list-none footer-links border-b border-solid border-transparent font-light text-gray-300">
                         <li class="mb-2">
-                            <a href="/whats-minerband">A quoi sert minerband ?</a>
+                            <a href="/whats-minerband">{{ 'what_is_minerband'|trans }}</a>
                         </li>
                         <li class="mb-2">
-                            <a href="/blog">Débuter dans le trading</a>
+                            <a href="/blog">{{ 'begin_mining'|trans }}</a>
                         </li>
                         <li class="mb-2">
-                            <a href="/blog">Débuter dans le mining</a>
+                            <a href="/blog">{{ 'begin_trading'|trans }}</a>
                         </li>
                     </ul>
                 </div>
@@ -130,7 +120,7 @@
             <hr class="mb-5 opacity-25"/>
             <div class="flex flex-col">
                 <p class="font-light text-center text-gray-500">
-                    © {{ 'now' | date('Y') }} minerband. Tous les droits sont réservés.
+                    © {{ 'now' | date('Y') }} minerband. {{ 'all_rights_reserved'|trans }}
                 </p>
                 <div class="flex flex-row  align-middle space-x-8 text-2xl text-gray-500 justify-center mt-4">
                     <a href="{{ path('app_contact') }}">

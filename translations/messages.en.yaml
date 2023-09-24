@@ -14,6 +14,9 @@ pool_count: "Pool count"
 benchmark_count: "Benchmark count"
 coin_count: "Coins count"
 createdAt: "Created at"
+# Global
+
+# Navbar
 calculator: "Hashrate calculator"
 compare: "Hardware comparator"
 blog: "Blog"
@@ -22,4 +25,48 @@ login: "Log in"
 register: "Sign up"
 logout: "Log out"
 profile: "My profile"
-# Global
+# Navbar
+
+# Footer
+# minerband
+branding: "Branding"
+server_status: "Server status"
+EULA: "EULA"
+# minerband
+
+# Fonctionnalités
+fonctionnalities: "Fonctionnalities"
+news: "News"
+# Fonctionnalités
+
+# Développeurs
+developer: "Developers"
+api: "API"
+# Développeurs
+
+# Collections
+collections: "Collections"
+brands: "Brands"
+constructors: "Constructors"
+chips: "Chips"
+components: "Components"
+pools: "Pools"
+coins: "Coins"
+algorithms: "Algorithms"
+# Collections
+
+# Contenu
+content: "Content"
+help: "Help"
+who_are_we: "Who are we ?"
+# Contenu
+
+# Autres liens
+other_links: "Other links"
+what_is_minerband: "What is minerband used for?"
+begin_mining: "How to start mining?"
+begin_trading: "How to start trading?"
+# Autres liens
+
+all_rights_reserved: "All rights reserved"
+# Footer
