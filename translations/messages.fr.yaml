@@ -24,14 +24,18 @@ homepage:
     - title: Un outil différent des autres
       content: Développé par des mineurs, pour des mineurs, Minerband est un outil complet qui vous permet de vous concentrer sur l'essentiel.
       subsections:
-        - title: Une application optimisée
-          content: Découvrez les avantages de l'overclocking pour améliorer les performances de votre matériel de minage.
-        - title: Une application optimisée
-          content: Découvrez les avantages de l'overclocking pour améliorer les performances de votre matériel de minage.
-        - title: Une application optimisée
-          content: Découvrez les avantages de l'overclocking pour améliorer les performances de votre matériel de minage.
-        - title: Une application optimisée
-          content: Découvrez les avantages de l'overclocking pour améliorer les performances de votre matériel de minage.
+        - title: Application Optimisée
+          content: Découvrez les bénéfices de notre application optimisée pour un minage plus efficace.
+          alt: Une image représentant une application de minage optimisée pour une meilleure performance.
+        - title: Analyse Hashrate Avancée
+          content: Maximisez vos profits en suivant de près les performances de votre équipement.
+          alt: Une image représentant des graphiques et des données de hashrate en constante évolution pour une visualisation claire et informative.
+        - title: Gestion Efficace de l'Énergie
+          content: Économisez de l'énergie et réduisez vos coûts opérationnels tout en maintenant des performances optimales.
+          alt: Une image illustrant des options de gestion de l'alimentation et des paramètres d'efficacité énergétique.
+        - title: Avis Issus de la Communauté
+          content: Rejoignez notre communauté de mineurs pour partager des informations précieuses et des astuces d'optimisation.
+          alt: Une image représentant des mineurs interagissant et échangeant des idées au sein de la communauté Minerband.
     - title: Fonctionne partout
       content: Le logiciel de benchmark Minerband est disponible sur toutes les plateformes. Que vous soyez sur PC, Mac ou Linux, vous pouvez télécharger l'application et commencer à calculer votre taux de rendement en quelques minutes.
       image_alt: Un ordinateur et un smartphone avec l'application Minerband lancée

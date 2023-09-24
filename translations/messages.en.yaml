@@ -26,12 +26,16 @@ homepage:
       subsections:
         - title: An optimized application
           content: Discover the benefits of overclocking to improve the performance of your mining hardware.
-        - title: An optimized application
-          content: Discover the benefits of overclocking to improve the performance of your mining hardware.
-        - title: An optimized application
-          content: Discover the benefits of overclocking to improve the performance of your mining hardware.
-        - title: An optimized application
-          content: Discover the benefits of overclocking to improve the performance of your mining hardware.
+          alt: A computer with the Minerband app running
+        - title: Advanced Hashrate Analytics
+          content: Maximize your profits by closely monitoring your equipment's performance.
+          alt: An image depicting constantly evolving hashrate graphs and data for clear and informative visualization.
+        - title: Efficient Power Management
+          content: Save on energy and reduce operational costs while maintaining optimal performance.
+          alt: An image illustrating power management options and energy efficiency settings.
+        - title: Community-Driven Insights
+          content: Join our community of miners to share valuable insights and optimization tips.
+          alt: An image representing miners interacting and exchanging ideas within the Minerband community.
     - title: Works everywhere
       content: The Minerband benchmark software is available on all platforms. Whether you're on PC, Mac or Linux, you can download the app and start calculating your yield rate in minutes.
       image_alt: A computer and a smartphone with the Minerband app running
