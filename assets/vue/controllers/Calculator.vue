@@ -9,7 +9,7 @@
                  class="border text-sm focus:outline-none rounded-lg block w-full p-3 bg-gray-700 border-gray-600 placeholder-gray-400 text-white"
                  min="0"
                  v-model="obj.hash"
-                 :placeholder="trans(CALCULATOR_HASHRATE_PLACEHOLDER)"
+                 :placeholder="trans(HASHRATE_PLACEHOLDER)"
           >
         </div>
         <select name="hashType"
@@ -31,19 +31,19 @@
       <thead class="text-xs uppercase bg-gray-700 text-gray-400">
       <tr>
         <th scope="col" class="px-6 py-3">
-          {{ trans(CRYPTO_COIN) }}
+          {{ trans(COIN) }}
         </th>
         <th scope="col" class="px-6 py-3">
-          {{ trans(CRYPTO_ALGORITHM) }}
+          {{ trans(ALGORITHM) }}
         </th>
         <th scope="col" class="px-6 py-3">
-          {{ trans(CRYPTO_PER_HOUR) }}
+          {{ trans(PER_HOUR) }}
         </th>
         <th scope="col" class="px-6 py-3">
-          {{ trans(CRYPTO_PER_DAY) }}
+          {{ trans(PER_DAY) }}
         </th>
         <th scope="col" class="px-6 py-3">
-          {{ trans(CRYPTO_PER_WEEK) }}
+          {{ trans(PER_WEEK) }}
         </th>
       </tr>
       </thead>
@@ -83,7 +83,7 @@
           v-if="coins.length === 0">
         <td colspan="5"
             class="px-6 py-4 font-medium text-white whitespace-nowrap text-center">
-          {{ trans(CALCULATOR_NO_COIN) }}
+          {{ trans(NO_FOUND, 'calculator') }}
         </td>
       </tr>
       </tbody>
@@ -95,13 +95,13 @@
 import {reactive} from "vue";
 import {
   trans,
-  CALCULATOR_NO_COIN,
-  CALCULATOR_HASHRATE_PLACEHOLDER,
-  CRYPTO_COIN,
-  CRYPTO_ALGORITHM,
-  CRYPTO_PER_HOUR,
-  CRYPTO_PER_WEEK,
-  CRYPTO_PER_DAY,
+  NO_FOUND,
+  HASHRATE_PLACEHOLDER,
+  COIN,
+  ALGORITHM,
+  PER_HOUR,
+  PER_WEEK,
+  PER_DAY,
 } from "../../translator";
 
 defineProps({
