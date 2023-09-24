@@ -55,13 +55,12 @@ calculator:
     description: Calculate the profitability of your mining rig with our crypto mining calculator. Find out how much you can earn with your equipment.
   title: Crypto Mining
   word_in_title: Calculator
-  noCoin: No coin found
   hashrate_placeholder: Enter your hashrate here
 
 crypto:
   coin: Coin
   pool: Pool
-  algorithm: Algorithm(s)
+  algorithm: Algorithm
   hashrate: Hashrate
   per_hour: Per hour (in $)
   per_day: Per day (in $)
@@ -84,8 +83,8 @@ pool:
   seo:
     title: Crypto Mining Pools
     description: Discover all the crypto mining pools available on Minerband. Find out which pools are the most profitable to mine.
-  before_title: ""
-  word_in_title: Mining pools
+  before_title: Mining
+  word_in_title: pools
   after_title: ""
   coin_pools: Mining pools of %name%
   keyword: pools

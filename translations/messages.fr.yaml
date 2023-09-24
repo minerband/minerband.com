@@ -55,13 +55,12 @@ calculator:
     description: Calculez la rentabilité de votre rig de minage avec notre calculatrice de minage de crypto. Découvrez combien vous pouvez gagner avec votre équipement.
   title: Convertisseur de
   word_in_title: hashrate
-  noCoin: Aucune cryptomonnaie trouvée
   hashrate_placeholder: Entrez votre hashrate obtenu ici
 
 crypto:
   coin: Coin
   pool: Pool
-  algorithm: Algorithme(s)
+  algorithm: Algorithme
   hashrate: Hashrate
   per_hour: Par heure (en $)
   per_day: Par jour (en $)
@@ -85,8 +84,8 @@ pool:
     title: Pools de Minage de Crypto
     description: Découvrez toutes les pools de minage de crypto disponibles sur Minerband. Comparez les caractéristiques de chaque pool et trouvez celle qui vous convient.
   before_title: Les
-  word_in_title: pools de minage
-  after_title: ""
+  word_in_title: pools
+  after_title: de minage
   coin_pools: Pools de minage de %name%
   keyword: pools
   noFound: Aucune pool de minage trouvée
