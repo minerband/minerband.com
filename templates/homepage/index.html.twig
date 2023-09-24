@@ -2,6 +2,8 @@
 
 {% trans_default_domain "homepage" %}
 
+{% block title %}{{ 'title'|trans({}, 'messages') }}{% endblock %}
+
 {% block body %}
     <main
             {{ stimulus_controller('aos') }}
@@ -188,7 +190,8 @@
                         <h3 class="text-white text-xl md:text-2xl font-bold">{{ 'sections.2.subsections.0.title'|trans }}</h3>
                         <p class="text-gray-300 text-sm font-semibold">{{ 'sections.2.subsections.0.content'|trans }}</p>
                     </div>
-                    <img src="{{ asset('assets/static/optimized_app.webp') }}" alt="{{ 'sections.2.subsections.0.alt'|trans }}"
+                    <img src="{{ asset('assets/static/optimized_app.webp') }}"
+                         alt="{{ 'sections.2.subsections.0.alt'|trans }}"
                          class="pl-4 md:pl-8 w-full rounded-br-3xl">
                 </div>
                 <div class="h-full flex flex-col content-between rounded-3xl border border-neutral-800 border-t-transparent bg-gradient-to-b from-transparent to-neutral-900/50">
@@ -200,7 +203,8 @@
                     </div>
                 </div>
                 <div class="md:order-last h-full lg:col-span-2 flex flex-col content-between rounded-3xl border border-neutral-800 border-t-transparent bg-gradient-to-b from-transparent to-neutral-900/50">
-                    <img src="{{ asset('assets/static/undraw_bitcoin_re_urgq.svg') }}" alt="{{ 'sections.2.subsections.2.alt'|trans }}"
+                    <img src="{{ asset('assets/static/undraw_bitcoin_re_urgq.svg') }}"
+                         alt="{{ 'sections.2.subsections.2.alt'|trans }}"
                          class="w-full p-16 pb-0">
                     <div class="p-4 md:p-8 w-full md:w-2/3 mx-auto space-y-2 grow flex flex-col justify-end">
                         <h3 class="text-white text-xl md:text-2xl font-bold">{{ 'sections.2.subsections.3.title'|trans }}</h3>

@@ -2,7 +2,7 @@
 
 {% trans_default_domain "coin" %}
 
-{% block title %}{{ 'seo.title'|trans }}{% endblock %}
+{% block title %}{{ 'seo.title'|trans }}{{ parent() }}{% endblock %}
 
 {% block body %}
     <div class="space-y-24 py-24">

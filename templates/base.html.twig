@@ -28,7 +28,7 @@
           content="https://www.minerband.com{{ asset('assets/images/minerband_email_background.png') }}">
 
     <link rel="icon" href="{{ asset('assets/images/minerbandlogo.svg') }}">
-    <title>{% block title %}{{ 'title'|trans }}{% endblock %}</title>
+    <title>{% block title %} {{ site.separator }} {{ site.site_name }}{% endblock %}</title>
     {% block stylesheets %}
         {{ encore_entry_link_tags('app') }}
         {{ encore_entry_link_tags('font') }}
