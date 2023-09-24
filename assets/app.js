@@ -1,3 +1,4 @@
+import { registerVueControllerComponents } from '@symfony/ux-vue';
 import './bootstrap.js';
 /*
  * Welcome to your app's main JavaScript file!
@@ -12,3 +13,5 @@ import './css/app.css';
 import "./services/ga";
 
 import './js/main';
+
+registerVueControllerComponents(require.context('./vue/controllers', true, /\.vue$/));

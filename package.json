@@ -8,6 +8,7 @@
         "@symfony/stimulus-bundle": "file:vendor/symfony/stimulus-bundle/assets",
         "@symfony/ux-chartjs": "file:vendor/symfony/ux-chartjs/assets",
         "@symfony/ux-typed": "file:vendor/symfony/ux-typed/assets",
+        "@symfony/ux-vue": "file:vendor/symfony/ux-vue/assets",
         "@symfony/webpack-encore": "^4.4.0",
         "@vue/compiler-sfc": "^3.3.4",
         "autoprefixer": "^10.4.15",
