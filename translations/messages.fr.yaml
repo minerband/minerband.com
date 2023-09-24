@@ -76,6 +76,7 @@ coin:
   before_title: Les
   word_in_title: coins
   after_title: Exploitables
+  minable_coins: Coins à miner avec %name%
   noFound: Aucune cryptomonnaie trouvée
 
 pool:

@@ -76,6 +76,7 @@ coin:
   before_title: Minable
   word_in_title: coins
   after_title: ""
+  minable_coins: Coins to mine with %name%
   noFound: No coin found
 
 pool:
