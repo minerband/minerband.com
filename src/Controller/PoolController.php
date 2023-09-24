@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\Pool;
+use App\Repository\PoolRepository;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
+
+class PoolController extends AbstractController
+{
+    #[Route('/pool/{slug}', name: 'app_pool')]
+    public function pool(Pool $pool): Response
+    {
+        return $this->render('pool/single.html.twig', [
+            'pool' => $pool,
+        ]);
+    }
+}

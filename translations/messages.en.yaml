@@ -67,6 +67,7 @@ crypto:
   per_week: Per week (in $)
   pool_count: Pool count
   benchmark_count: Benchmark count
+  createdAt: Created at
 
 coin:
   seo:
@@ -78,4 +79,6 @@ coin:
   noCoin: No coin found
 
 
+pool:
+  keyword: pools
 

@@ -67,6 +67,7 @@ crypto:
   per_week: Par semaine (en $)
   pool_count: Nombre de pools
   benchmark_count: Nombre de benchmarks
+  createdAt: Date de création
 
 coin:
   seo:
@@ -77,3 +78,5 @@ coin:
   after_title: Exploitables
   noCoin: Aucune cryptomonnaie trouvée
 
+pool:
+  keyword: pools
