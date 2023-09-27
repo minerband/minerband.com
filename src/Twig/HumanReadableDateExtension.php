@@ -3,6 +3,7 @@
 namespace App\Twig;
 
 use Carbon\Carbon;
+use DateTimeInterface;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;
 
@@ -15,7 +16,7 @@ class HumanReadableDateExtension extends AbstractExtension
         ];
     }
 
-    public function dateHR(string $date): string
+    public function dateHR(DateTimeInterface $date): string
     {
         $carbonDate = Carbon::parse($date);
 
