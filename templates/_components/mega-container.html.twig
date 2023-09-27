@@ -1,8 +1,8 @@
 {% extends 'base.html.twig' %}
 
-{% trans_default_domain "brand" %}
+{% trans_default_domain type.name %}
 
-{% block title %}{{ 'seo.title'|trans({}, 'brand') ~ parent() }}{% endblock %}
+{% block title %}{{ 'seo.title'|trans ~ parent() }}{% endblock %}
 
 {% block body %}
     <div class="space-y-24 py-24">
@@ -13,7 +13,7 @@
                 'word_in_title': 'word_in_title'|trans,
             }) }}
 
-            {{ include('_components/brands/brand-container.html.twig', {
+            {{ include('_components/mega/mega-container.html.twig', {
                 noFound: 'noFound'|trans,
             }) }}
         </div>

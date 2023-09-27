@@ -13,8 +13,12 @@ class BrandController extends AbstractController
     #[Route('/brands', name: 'app_brands')]
     public function brands(BrandRepository $brandRepository): Response
     {
-        return $this->render('brand/index.html.twig', [
-            'brands' => $brandRepository->findAll(),
+        return $this->render('_components/mega-container.html.twig', [
+            'type' => [
+                "name" => "brand",
+                "slug" => "app_brand",
+            ],
+            'contents' => $brandRepository->findAll(),
         ]);
     }
 
