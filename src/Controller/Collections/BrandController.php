@@ -14,7 +14,6 @@ class BrandController extends AbstractController
     public function brands(BrandRepository $brandRepository): Response
     {
         return $this->render('brand/index.html.twig', [
-            'title' => "Marques",
             'brands' => $brandRepository->findAll(),
         ]);
     }

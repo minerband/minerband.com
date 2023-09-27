@@ -2,7 +2,7 @@
 
 {% trans_default_domain "brand" %}
 
-{% block title %}{{ title }}{% endblock %}
+{% block title %}{{ 'seo.title'|trans({}, 'brand') ~ parent() }}{% endblock %}
 
 {% block body %}
     <div class="space-y-24 py-24">
