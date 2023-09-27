@@ -1,0 +1,31 @@
+login:
+  seo:
+    title: "Log in"
+    description: "Log in to your minerband account."
+  short_title: "Log in"
+  title: "Glad to see you again !"
+  subtitle: "No account ?"
+  next: "Log in"
+  forget_password: "Forgot password ?"
+
+register:
+  seo:
+    title: "Sign up"
+    description: "Create a minerband account."
+  short_title: "Sign up"
+  title: "Start the minerband adventure !"
+  subtitle: "Already have an account ?"
+  next: "Next"
+
+form:
+  username: "Username"
+  username_placeholder: "Your username"
+  email: "E-mail"
+  email_placeholder: "Your e-mail address"
+  password: "Password"
+  password_placeholder: "Your password"
+  password_confirm: "Confirm password"
+  password_confirm_placeholder: "Retype your password"
+  cgu_checkbox: "Accept terms and conditions"
+
+go_back: "Back to minerband"
