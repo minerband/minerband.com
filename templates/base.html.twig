@@ -40,15 +40,18 @@
         }) }}
         class="leading-normal tracking-normal text-white bg-minerband-blue-950"
 >
-{% include '_includes/_navbar.html.twig' %}
 
-{% block body %}
-    <div id="app">
-        <router-view></router-view>
-    </div>
+{% block base_body %}
+    {% include '_includes/_navbar.html.twig' %}
+
+    {% block body %}
+        <div id="app">
+            <router-view></router-view>
+        </div>
+    {% endblock %}
+
+    {% include '_includes/_footer.html.twig' %}
 {% endblock %}
-
-{% include '_includes/_footer.html.twig' %}
 
 {% block javascripts %}
     {{ encore_entry_script_tags('app') }}
