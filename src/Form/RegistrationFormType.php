@@ -22,13 +22,9 @@ class RegistrationFormType extends AbstractType
     {
         $builder
             ->add('username', TextType::class, [
-                // instead of being set onto the object directly,
-                // this is read and encoded in the controller
                 'required' => true,
-                'label' => false,
                 'attr' => [
-                    'autocomplete' => 'username',
-                    'class' => "form-control block w-full px-4 py-2 text-gray-700 bg-white border rounded-md dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring-opacity-40 dark:focus:border-blue-300 focus:outline-none focus:ring focus:ring-blue-300"
+                    'autocomplete' => 'pseudo',
                 ],
                 'constraints' => [
                     new NotBlank([
@@ -37,13 +33,9 @@ class RegistrationFormType extends AbstractType
                 ],
             ])
             ->add('email', EmailType::class, [
-                // instead of being set onto the object directly,
-                // this is read and encoded in the controller
                 'required' => true,
-                'label' => false,
                 'attr' => [
-                    'autocomplete' => 'Email',
-                    'class' => "form-control block w-full px-4 py-2 text-gray-700 bg-white border rounded-md dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring-opacity-40 dark:focus:border-blue-300 focus:outline-none focus:ring focus:ring-blue-300"
+                    'autocomplete' => 'username',
                 ],
                 'constraints' => [
                     new NotBlank([
@@ -57,10 +49,8 @@ class RegistrationFormType extends AbstractType
                 'mapped' => false,
                 'required' => true,
                 'first_options' => [
-                    'label' => false,
                     'attr' => [
-                        'autocomplete' => 'new-password',
-                        'class' => "form-control block w-full px-4 py-2 text-gray-700 bg-white border rounded-md dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring-opacity-40 dark:focus:border-blue-300 focus:outline-none focus:ring focus:ring-blue-300",
+                        'autocomplete' => 'password',
                     ],
                     'constraints' => [
                         new NotBlank([
@@ -75,16 +65,12 @@ class RegistrationFormType extends AbstractType
                     ],
                 ],
                 'second_options' => [
-                    'label' => false,
                     'attr' => [
-                        'autocomplete' => 'new-password',
-                        'class' => "form-control block w-full px-4 py-2 text-gray-700 bg-white border rounded-md dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring-opacity-40 dark:focus:border-blue-300 focus:outline-none focus:ring focus:ring-blue-300"
+                        'autocomplete' => 'password',
                     ],
                 ],
             ])
             ->add('agreeTerms', CheckboxType::class, [
-                // instead of being set onto the object directly,
-                // this is read and encoded in the controller
                 'mapped' => false,
                 'constraints' => [
                     new IsTrue([
