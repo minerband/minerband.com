@@ -19,6 +19,7 @@ pool_count: "Nombre de pools"
 benchmark_count: "Nombre de benchmarks"
 coin_count: "Nombre de coins"
 gpu_count: "Nombre de matériels"
+chip_count: "Nombre de puces"
 createdAt: "Date de création"
 # Global
 
