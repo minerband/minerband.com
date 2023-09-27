@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controller;
+namespace App\Controller\Collections;
 
 use App\Form\ContactType;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;

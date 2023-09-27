@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controller;
+namespace App\Controller\Collections;
 
 use App\Entity\Pool;
 use App\Repository\PoolRepository;
