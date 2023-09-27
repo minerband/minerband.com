@@ -14,6 +14,7 @@ export default class extends Controller {
 
     async submitForm(currentTarget) {
         currentTarget.innerHTML = loading;
+        currentTarget.disabled = true;
 
         const response = await fetch(this.element.action, {
             method: this.element.method,
@@ -21,6 +22,7 @@ export default class extends Controller {
         });
 
         currentTarget.innerHTML = this.oldButtonValue;
+        currentTarget.disabled = false;
 
         if (response.status === 201) {
             this.messageTarget.innerHTML = await response.text();
