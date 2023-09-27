@@ -7,13 +7,22 @@ coin: "Coin"
 pool: "Pool"
 algorithm: "Algorithme"
 hashrate: "Hashrate"
+hardware: "Matériel"
+average_hashrate: "Hashrate moyen"
+chip: "Puce"
+release_at: "Date de sortie"
+price: "Prix"
 per_hour: "Par heure (en $)"
 per_day: "Par jour (en $)"
 per_week: "Par semaine (en $)"
 pool_count: "Nombre de pools"
 benchmark_count: "Nombre de benchmarks"
 coin_count: "Nombre de coins"
+gpu_count: "Nombre de matériels"
 createdAt: "Date de création"
+# Global
+
+# Navbar
 calculator: "Convertisseur de hashrate"
 compare: "Comparateur de matériel"
 blog: "Blog"
@@ -22,7 +31,7 @@ login: "Connexion"
 register: "Inscription"
 logout: "Déconnexion"
 profile: "Mon profil"
-# Global
+# Navbar
 
 # Footer
 # minerband
