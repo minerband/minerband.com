@@ -20,20 +20,15 @@ use SymfonyCasts\Bundle\VerifyEmail\Exception\VerifyEmailExceptionInterface;
 
 class SecurityController extends AbstractController
 {
-    private EmailVerifier $emailVerifier;
-
-    public function __construct(EmailVerifier $emailVerifier)
+    public function __construct(private readonly EmailVerifier $emailVerifier)
     {
-        $this->emailVerifier = $emailVerifier;
     }
 
-    /**
-     * @Route("/register", name="app_register")
-     */
+    #[Route('/register', name: 'app_register')]
     public function register(EntityManagerInterface $manager, Request $request, UserPasswordHasherInterface $userPasswordHasher, EntityManagerInterface $entityManager): Response
     {
         if ($this->getUser()) {
-            $this->addFlash('notice', 'Vous êtes déjà connecté en tant que '.$this->getUser()->getUsername());
+            $this->addFlash('notice', 'Vous êtes déjà connecté en tant que ' . $this->getUser()->getUsername());
             return $this->redirectToRoute('app_homepage');
         }
 
@@ -51,7 +46,7 @@ class SecurityController extends AbstractController
                 )
             );
 
-            $user->setAvatarUrl('https://robohash.org/'.$user->getEmail());
+            $user->setAvatarUrl('https://robohash.org/' . $user->getEmail());
 
             $entityManager->persist($user);
             $entityManager->flush();
@@ -75,9 +70,7 @@ class SecurityController extends AbstractController
         ]);
     }
 
-    /**
-     * @Route("/verify/email", name="app_verify_email")
-     */
+    #[Route('/verify/email', name: 'app_verify_email')]
     public function verifyUserEmail(Request $request, TranslatorInterface $translator): Response
     {
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
@@ -97,13 +90,11 @@ class SecurityController extends AbstractController
         return $this->redirectToRoute('app_register');
     }
 
-    /**
-     * @Route("/login", name="app_login")
-     */
+    #[Route('/login', name: 'app_login')]
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
         if ($this->getUser()) {
-            $this->addFlash('notice', 'Vous êtes déjà connecté en tant que '.$this->getUser()->getUsername());
+            $this->addFlash('notice', 'Vous êtes déjà connecté en tant que ' . $this->getUser()->getUsername());
             return $this->redirectToRoute('app_homepage');
         }
 
@@ -115,9 +106,7 @@ class SecurityController extends AbstractController
         return $this->render('security/login.html.twig', ['last_username' => $lastUsername, 'error' => $error]);
     }
 
-    /**
-     * @Route("/logout", name="app_logout")
-     */
+    #[Route('/logout', name: 'app_logout')]
     public function logout(): void
     {
         throw new \LogicException('This method can be blank - it will be intercepted by the logout key on your firewall.');
