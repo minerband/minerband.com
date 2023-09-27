@@ -8,11 +8,10 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
-#[Route('/brands', name: 'app_brand')]
 class BrandController extends AbstractController
 {
-    #[Route('', name: '_index')]
-    public function index(BrandRepository $brandRepository): Response
+    #[Route('/brands', name: 'app_brands')]
+    public function brands(BrandRepository $brandRepository): Response
     {
         return $this->render('brand/index.html.twig', [
             'title' => "Marques",
@@ -20,7 +19,7 @@ class BrandController extends AbstractController
         ]);
     }
 
-    #[Route('/{slug}', name: '_brand')]
+    #[Route('/brand/{slug}', name: 'app_brand')]
     public function brand(Brand $brand): Response
     {
         return $this->render('brand/brand.html.twig', [
