@@ -1,2 +1,9 @@
-constructor_chips: "Chips of %name%"
-noFound: "No chip found"
+seo:
+  title: "Crypto Mining Chipsets"
+  description: "Discover all the crypto mining chipsets available on Minerband. Find out which chipsets are the most profitable for mining."
+before_title: "Crypto Mining"
+word_in_title: "Chipsets"
+after_title: ""
+keyword: "chipsets"
+constructor_chips: "Chipsets of %name%"
+noFound: "No chipset found"

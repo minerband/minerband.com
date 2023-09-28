@@ -1,2 +1,9 @@
+seo:
+  title: "Puces graphiques de minage"
+  description: "Découvrez toutes les puces graphiques de minage disponibles sur Minerband. Découvrez quelles puces sont les plus rentables pour le minage."
+before_title: ""
+word_in_title: "Puces"
+after_title: "graphiques"
+keyword: "puces"
 constructor_chips: "Puces graphiques de %name%"
-noFound: "Aucune puce trouvée"
+noFound: "Aucune puce graphique trouvée"
