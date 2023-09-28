@@ -63,7 +63,7 @@
                                                 </a>
                                             </th>
                                             <td class="px-6 py-4">
-                                                {{ chipset.productedAt|dateHR }}
+                                                {{ chipset.productedAt|dateHR(getLocale(app.request.locale)) }}
                                             </td>
                                         </tr>
                                     {% else %}

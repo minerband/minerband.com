@@ -16,8 +16,9 @@ class HumanReadableDateExtension extends AbstractExtension
         ];
     }
 
-    public function dateHR(DateTimeInterface $date): string
+    public function dateHR(DateTimeInterface $date, string $locale = 'en'): string
     {
+        Carbon::setLocale($locale);
         $carbonDate = Carbon::parse($date);
 
         return $carbonDate->diffForHumans();

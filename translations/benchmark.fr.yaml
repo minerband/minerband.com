@@ -1,2 +1,13 @@
+keyword: "benchmarks"
 hardware_benchmarks: "Derniers benchmarks avec %name%"
 noFound: "Aucun benchmark trouvé"
+
+results: "Résultats"
+minned_coin: "Coin minée"
+used_algorithm: "Algorithme utilisé"
+used_pool: "Pool utilisée"
+share: "Partager ce benchmark via"
+copy_link: "ou copier le lien"
+copy: "Copier"
+copied: "Copié !"
+social_network_message: "Découvrez la puissance du PC de %name% sur minerband !"

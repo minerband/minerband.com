@@ -57,7 +57,7 @@
                                     {{ hardware.chipset.name }}
                                 </td>
                                 <td class="px-6 py-4">
-                                    {{ hardware.productedAt|dateHR }}
+                                    {{ hardware.productedAt|dateHR(getLocale(app.request.locale)) }}
                                 </td>
                                 <td class="px-6 py-4">
                                     {{ hardware.priceUSD }}$
