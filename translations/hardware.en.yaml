@@ -1,0 +1,10 @@
+seo:
+  title: "Crypto Mining Hardware"
+  description: "Discover all the crypto mining hardware available on Minerband. Find out which hardware are the most profitable for mining."
+before_title: "Crypto Mining"
+word_in_title: "Hardware"
+after_title: ""
+keyword: "hardware"
+chipset_hardwares: "Hardware with a %name% chipset"
+brand_hardwares: "Hardware of %name%"
+noFound: "No hardware found"
