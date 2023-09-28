@@ -17,4 +17,12 @@ class ChipController extends AbstractController
             'chips' => $chipRepository->findAll(),
         ]);
     }
+
+    #[Route('/chip/{slug}', name: 'app_chip')]
+    public function chip(Chip $chip): Response
+    {
+        return $this->render('chip/single.html.twig', [
+            'chip' => $chip,
+        ]);
+    }
 }
