@@ -12,6 +12,4 @@ import './css/app.css';
 
 import "./services/ga";
 
-import './js/main';
-
 registerVueControllerComponents(require.context('./vue/controllers', true, /\.vue$/));
