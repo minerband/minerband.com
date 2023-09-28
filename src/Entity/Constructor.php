@@ -29,8 +29,8 @@ class Constructor
     #[ORM\Column(type: Types::TEXT)]
     private ?string $description = null;
 
-    #[ORM\OneToMany(mappedBy: 'constructor', targetEntity: Chip::class)]
-    private Collection $chips;
+    #[ORM\OneToMany(mappedBy: 'constructor', targetEntity: Chipset::class)]
+    private Collection $chipsets;
 
     #[ORM\Column(type: 'string', length: 255, nullable: true)]
     private $logoName;
@@ -46,7 +46,7 @@ class Constructor
 
     public function __construct()
     {
-        $this->chips = new ArrayCollection();
+        $this->chipsets = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -91,29 +91,29 @@ class Constructor
     }
 
     /**
-     * @return Collection<int, Chip>
+     * @return Collection<int, Chipset>
      */
-    public function getChips(): Collection
+    public function getChipsets(): Collection
     {
-        return $this->chips;
+        return $this->chipsets;
     }
 
-    public function addChip(Chip $chip): static
+    public function addChipset(Chipset $chipset): static
     {
-        if (!$this->chips->contains($chip)) {
-            $this->chips->add($chip);
-            $chip->setConstructor($this);
+        if (!$this->chipsets->contains($chipset)) {
+            $this->chipsets->add($chipset);
+            $chipset->setConstructor($this);
         }
 
         return $this;
     }
 
-    public function removeChip(Chip $chip): static
+    public function removeChipset(Chipset $chipset): static
     {
-        if ($this->chips->removeElement($chip)) {
+        if ($this->chipsets->removeElement($chipset)) {
             // set the owning side to null (unless already changed)
-            if ($chip->getConstructor() === $this) {
-                $chip->setConstructor(null);
+            if ($chipset->getConstructor() === $this) {
+                $chipset->setConstructor(null);
             }
         }
 

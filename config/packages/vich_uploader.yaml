@@ -9,9 +9,9 @@ vich_uploader:
                 service: Vich\UploaderBundle\Naming\HashNamer
                 options: { algorithm: 'sha256', length: 50 }
             delete_on_remove: true
-        chips:
-            uri_prefix: /images/chips
-            upload_destination: '%kernel.project_dir%/public/images/chips'
+        chipsets:
+            uri_prefix: /images/chipsets
+            upload_destination: '%kernel.project_dir%/public/images/chipsets'
             namer:
                 service: Vich\UploaderBundle\Naming\HashNamer
                 options: { algorithm: 'sha256', length: 50 }

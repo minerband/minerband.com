@@ -2,7 +2,7 @@
 
 namespace App\Entity;
 
-use App\Repository\ChipRepository;
+use App\Repository\ChipsetRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -11,8 +11,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 #[Vich\Uploadable]
-#[ORM\Entity(repositoryClass: ChipRepository::class)]
-class Chip
+#[ORM\Entity(repositoryClass: ChipsetRepository::class)]
+class Chipset
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -28,18 +28,18 @@ class Chip
     #[ORM\Column(length: 255)]
     private ?string $slug = null;
 
-    #[ORM\ManyToOne(inversedBy: 'chips')]
+    #[ORM\ManyToOne(inversedBy: 'chipsets')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Constructor $constructor = null;
 
-    #[ORM\OneToMany(mappedBy: 'chip', targetEntity: Component::class)]
+    #[ORM\OneToMany(mappedBy: 'chipset', targetEntity: Component::class)]
     private Collection $components;
 
     #[ORM\Column(type: 'string', length: 255, nullable: true)]
     private $imageName;
 
     #[Assert\File(maxSize: '1024k', mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'])]
-    #[Vich\UploadableField(mapping: "chips", fileNameProperty: "imageName")]
+    #[Vich\UploadableField(mapping: "chipsets", fileNameProperty: "imageName")]
     private $imageFile;
 
     public function __toString()
@@ -117,7 +117,7 @@ class Chip
     {
         if (!$this->components->contains($component)) {
             $this->components->add($component);
-            $component->setChip($this);
+            $component->setChipset($this);
         }
 
         return $this;
@@ -127,8 +127,8 @@ class Chip
     {
         if ($this->components->removeElement($component)) {
             // set the owning side to null (unless already changed)
-            if ($component->getChip() === $this) {
-                $component->setChip(null);
+            if ($component->getChipset() === $this) {
+                $component->setChipset(null);
             }
         }
 

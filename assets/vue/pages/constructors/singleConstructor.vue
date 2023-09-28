@@ -27,7 +27,7 @@
             <p>{{ constructeur.description }}</p>
             <div>
               <!--              <p><span class="font-bold">Hash moyen: </span>50MH/s</p>-->
-              <p><span class="font-bold">Nombre de puces: </span>{{ constructeur.chipsNumber }}</p>
+              <p><span class="font-bold">Nombre de puces: </span>{{ constructeur.chipsetsNumber }}</p>
             </div>
           </div>
         </div>
@@ -69,19 +69,19 @@
                   </tr>
                   </thead>
                   <tbody>
-                  <tr v-for="(chip, index) in chips"
+                  <tr v-for="(chipset, index) in chipsets"
                       :key="index"
                       class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singleChip', params: {slug: chip.slug}}"
+                          :to="{name: 'singleChipset', params: {slug: chipset.slug}}"
                           class="hover:underline"
                       >
-                        <h3>{{ chip.name }}</h3>
+                        <h3>{{ chipset.name }}</h3>
                       </router-link>
                     </th>
                     <td class="px-6 py-4">
-                      {{ new Date(chip.productedAt).toISOString().split('T')[0] }}
+                      {{ new Date(chipset.productedAt).toISOString().split('T')[0] }}
                     </td>
                   </tr>
                   </tbody>
@@ -145,7 +145,7 @@
 
 <script>
 import {fetchSingleConstructor} from "@/vue/services/constructors";
-import {fetchChips} from "@/vue/services/chips";
+import {fetchChipsets} from "@/vue/services/chipsets";
 
 export default {
   name: "singleConstructor",
@@ -154,7 +154,7 @@ export default {
       constructeur: {},
       loading: true,
 
-      chips: [],
+      chipsets: [],
       searchTerm: null,
       searchTimeout: null,
     }
@@ -168,7 +168,7 @@ export default {
       let response;
       try {
         response = await fetchSingleConstructor(this.$route.params.slug);
-        await this.loadChips();
+        await this.loadChipsets();
         this.loading = false;
       } catch (e) {
         this.loading = false;
@@ -177,17 +177,17 @@ export default {
       this.constructeur = response.data["hydra:member"][0];
     },
 
-    async loadChips() {
+    async loadChipsets() {
       this.loading = true;
       let response;
       try {
-        response = await fetchChips(this.searchTerm, this.$route.params.slug);
+        response = await fetchChipsets(this.searchTerm, this.$route.params.slug);
         this.loading = false;
       } catch (e) {
         this.loading = false;
         return;
       }
-      this.chips = response.data["hydra:member"];
+      this.chipsets = response.data["hydra:member"];
     },
 
     onInput() {
@@ -195,7 +195,7 @@ export default {
         clearTimeout(this.searchTimeout);
       }
       this.searchTimeout = setTimeout(() => {
-        this.loadChips();
+        this.loadChipsets();
         this.searchTimeout = null;
       }, 500);
     }

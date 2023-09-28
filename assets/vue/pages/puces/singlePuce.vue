@@ -8,7 +8,7 @@
           puces</span>
 
           <h1 class="text-white font-grandis capitalize text-center w-full text-3xl md:text-5xl font-bold leading-tight relative z-10">
-            <span class="text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-indigo-600 font-grandis-bold">{{ chip.name }}</span>
+            <span class="text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-indigo-600 font-grandis-bold">{{ chipset.name }}</span>
           </h1>
         </div>
       </div>
@@ -16,8 +16,8 @@
       <div class="w-full grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-4">
         <div class="md:space-y-4">
           <div class="rounded-xl p-8 space-y-4 bg-slate-900">
-            <img :src="`/images/default/${chip.imageName ? chip.imageName : 'unknown.svg'}`"
-                 :alt="`L'image de ${chip.name}`"
+            <img :src="`/images/default/${chipset.imageName ? chipset.imageName : 'unknown.svg'}`"
+                 :alt="`L'image de ${chipset.name}`"
                  class="rounded-xl">
             <div class="w-full py-2">
               <div class="h-0.5 mx-auto w-full bg-lime-600"></div>
@@ -25,21 +25,21 @@
             <div>
               <p><span class="font-bold">Constructeur: </span>
                 <router-link
-                    :to="{name: 'singleConstructor', params: {slug: chip.constructeur.slug}}"
+                    :to="{name: 'singleConstructor', params: {slug: chipset.constructeur.slug}}"
                     class="hover:underline"
-                >{{ chip.constructeur.name }}
+                >{{ chipset.constructeur.name }}
                 </router-link>
               </p>
-              <p><span class="font-bold">Date de production: </span>{{ new Date(chip.productedAt).toISOString().split('T')[0] }}</p>
+              <p><span class="font-bold">Date de production: </span>{{ new Date(chipset.productedAt).toISOString().split('T')[0] }}</p>
 <!--              <p><span class="font-bold">Hash moyen: </span>50MH/s</p>-->
-              <p><span class="font-bold">Nombre de cartes graphiques: </span>{{ chip.componentsNumber }}</p>
+              <p><span class="font-bold">Nombre de cartes graphiques: </span>{{ chipset.componentsNumber }}</p>
             </div>
           </div>
         </div>
         <div class="space-y-4 md:col-span-3">
           <div class="rounded-xl p-4 md:p-8 space-y-4 bg-slate-900">
             <h2 class="text-white capitalize w-full text-xl md:text-2xl font-bold leading-tight">
-              Cartes graphiques avec une puce {{ chip.name }}
+              Cartes graphiques avec une puce {{ chipset.name }}
             </h2>
             <div class="h-0.5 mx-auto w-full bg-slate-700"></div>
 
@@ -59,7 +59,7 @@
                        v-model="searchTerm"
                        @input="onInput"
                        class="border text-sm focus:outline-none rounded-lg block w-full pl-10 p-2.5 bg-gray-700 border-gray-600 placeholder-gray-400 text-white"
-                       :placeholder="`Rechercher parmi les cartes graphiques avec une puce ${chip.name}`">
+                       :placeholder="`Rechercher parmi les cartes graphiques avec une puce ${chipset.name}`">
               </div>
               <div class="overflow-x-auto relative rounded-lg">
                 <table class="table-auto w-full text-sm text-left text-gray-400">
@@ -170,14 +170,14 @@
 </template>
 
 <script>
-import {fetchSingleChip} from "@/vue/services/chips";
+import {fetchSingleChipset} from "@/vue/services/chipsets";
 import {fetchComponents} from "@/vue/services/components";
 
 export default {
   name: "singlePuce",
   data() {
     return {
-      chip: {},
+      chipset: {},
       loading: true,
       components: [],
 
@@ -186,21 +186,21 @@ export default {
     }
   },
   created() {
-    this.loadSingleChip();
+    this.loadSingleChipset();
   },
   methods: {
-    async loadSingleChip() {
+    async loadSingleChipset() {
       this.loading = true;
       let response;
       try {
-        response = await fetchSingleChip(this.$route.params.slug);
+        response = await fetchSingleChipset(this.$route.params.slug);
         await this.loadComponents();
         this.loading = false;
       } catch (e) {
         this.loading = false;
         return;
       }
-      this.chip = response.data["hydra:member"][0];
+      this.chipset = response.data["hydra:member"][0];
     },
     async loadComponents() {
       this.loading = true;

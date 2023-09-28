@@ -243,10 +243,10 @@ INSERT INTO `brand` (`id`, `name`, `description`, `slug`, `image_name`) VALUES
 -- --------------------------------------------------------
 
 --
--- Structure de la table `chip`
+-- Structure de la table `chipset`
 --
 
-CREATE TABLE `chip` (
+CREATE TABLE `chipset` (
   `id` int(11) NOT NULL,
   `constructor_id` int(11) NOT NULL,
   `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
@@ -256,10 +256,10 @@ CREATE TABLE `chip` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Déchargement des données de la table `chip`
+-- Déchargement des données de la table `chipset`
 --
 
-INSERT INTO `chip` (`id`, `constructor_id`, `name`, `producted_at`, `slug`, `image_name`) VALUES
+INSERT INTO `chipset` (`id`, `constructor_id`, `name`, `producted_at`, `slug`, `image_name`) VALUES
 (1, 1, '3080', '2022-07-04 10:30:00', '3080', NULL),
 (2, 1, '2060', '2022-07-04 10:30:00', '2060', NULL),
 (3, 1, '3090ti', '2022-07-04 10:31:00', '3090ti', NULL),
@@ -323,7 +323,7 @@ INSERT INTO `coin_algorithm` (`coin_id`, `algorithm_id`) VALUES
 CREATE TABLE `component` (
   `id` int(11) NOT NULL,
   `brand_id` int(11) NOT NULL,
-  `chip_id` int(11) NOT NULL,
+  `chipset_id` int(11) NOT NULL,
   `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `producted_at` datetime NOT NULL,
   `freq_oc` int(11) DEFAULT NULL,
@@ -340,7 +340,7 @@ CREATE TABLE `component` (
 -- Déchargement des données de la table `component`
 --
 
-INSERT INTO `component` (`id`, `brand_id`, `chip_id`, `name`, `producted_at`, `freq_oc`, `freq_base`, `bandwidth`, `memory_interface`, `power`, `price`, `slug`, `image_name`) VALUES
+INSERT INTO `component` (`id`, `brand_id`, `chipset_id`, `name`, `producted_at`, `freq_oc`, `freq_base`, `bandwidth`, `memory_interface`, `power`, `price`, `slug`, `image_name`) VALUES
 (1, 4, 3, 'Gigabyte GeForce RTX 3090 Ti GAMING OC', '2022-07-04 10:34:00', 1905, 1560, 21, 384, 850, 2250, 'gigabyte-geforce-rtx-3090-ti-gaming-oc', '03.jpg'),
 (2, 1, 1, 'RTX 3080 GAMING X TRIO', '2022-07-04 10:40:00', 1770, 1365, 19, 384, 350, 1599, 'rtx-3080-gaming-x-trio', '03 (1).jpg'),
 (3, 3, 2, 'RTX 2060 DUAL', '2022-07-04 10:59:00', 1755, 1365, 14000, 192, 500, 299, 'rtx-2060-dual', '04b.jpg'),
@@ -567,9 +567,9 @@ ALTER TABLE `brand`
   ADD PRIMARY KEY (`id`);
 
 --
--- Index pour la table `chip`
+-- Index pour la table `chipset`
 --
-ALTER TABLE `chip`
+ALTER TABLE `chipset`
   ADD PRIMARY KEY (`id`),
   ADD KEY `IDX_AA29BCBB2D98BF9` (`constructor_id`);
 
@@ -593,7 +593,7 @@ ALTER TABLE `coin_algorithm`
 ALTER TABLE `component`
   ADD PRIMARY KEY (`id`),
   ADD KEY `IDX_49FEA15744F5D008` (`brand_id`),
-  ADD KEY `IDX_49FEA157A588ADB3` (`chip_id`);
+  ADD KEY `IDX_49FEA157A588ADB3` (`chipset_id`);
 
 --
 -- Index pour la table `constructor`
@@ -690,9 +690,9 @@ ALTER TABLE `brand`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
--- AUTO_INCREMENT pour la table `chip`
+-- AUTO_INCREMENT pour la table `chipset`
 --
-ALTER TABLE `chip`
+ALTER TABLE `chipset`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
@@ -784,9 +784,9 @@ ALTER TABLE `blog_article_user`
   ADD CONSTRAINT `FK_670DBECFA76ED395` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE CASCADE;
 
 --
--- Contraintes pour la table `chip`
+-- Contraintes pour la table `chipset`
 --
-ALTER TABLE `chip`
+ALTER TABLE `chipset`
   ADD CONSTRAINT `FK_AA29BCBB2D98BF9` FOREIGN KEY (`constructor_id`) REFERENCES `constructor` (`id`);
 
 --
@@ -801,7 +801,7 @@ ALTER TABLE `coin_algorithm`
 --
 ALTER TABLE `component`
   ADD CONSTRAINT `FK_49FEA15744F5D008` FOREIGN KEY (`brand_id`) REFERENCES `brand` (`id`),
-  ADD CONSTRAINT `FK_49FEA157A588ADB3` FOREIGN KEY (`chip_id`) REFERENCES `chip` (`id`);
+  ADD CONSTRAINT `FK_49FEA157A588ADB3` FOREIGN KEY (`chipset_id`) REFERENCES `chipset` (`id`);
 
 --
 -- Contraintes pour la table `pool_coin`

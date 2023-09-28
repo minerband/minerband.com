@@ -67,8 +67,8 @@
                     </router-link>
                   </p>
                   <p><span class="font-bold">Puce: </span>
-                    <router-link class="hover:underline" :to="{name: 'singleChip', params: {slug: gpu1Thing.chip.slug}}">
-                      {{ gpu1Thing.chip.name }}
+                    <router-link class="hover:underline" :to="{name: 'singleChipset', params: {slug: gpu1Thing.chipset.slug}}">
+                      {{ gpu1Thing.chipset.name }}
                     </router-link>
                   </p>
                 </div>
@@ -130,8 +130,8 @@
                     </router-link>
                   </p>
                   <p><span class="font-bold">Puce: </span>
-                    <router-link class="hover:underline" :to="{name: 'singleChip', params: {slug: gpu2Thing.chip.slug}}">
-                      {{ gpu2Thing.chip.name }}
+                    <router-link class="hover:underline" :to="{name: 'singleChipset', params: {slug: gpu2Thing.chipset.slug}}">
+                      {{ gpu2Thing.chipset.name }}
                     </router-link>
                   </p>
                 </div>

@@ -24,8 +24,8 @@
                         {{ constructor.description|raw }}
                         <div>
                             <p>
-                                <span class="font-bold">{{ 'chip_count'|trans({}, 'messages') }} :</span>
-                                {{ constructor.chips.count }}
+                                <span class="font-bold">{{ 'chipset_count'|trans({}, 'messages') }} :</span>
+                                {{ constructor.chipsets.count }}
                             </p>
                         </div>
                     </div>
@@ -33,7 +33,7 @@
                 <div class="md:col-span-3 space-y-4">
                     <div class="rounded-xl p-4 md:p-8 space-y-4 bg-slate-900">
                         <h2 class="text-white capitalize w-full text-xl md:text-2xl font-bold leading-tight">
-                            {{ 'constructor_chips'|trans({"%name%": constructor.name}, 'chip') }}
+                            {{ 'constructor_chipsets'|trans({"%name%": constructor.name}, 'chipset') }}
                         </h2>
 
                         <div class="h-0.5 mx-auto w-full bg-slate-700"></div>
@@ -44,7 +44,7 @@
                                     <thead class="text-xs uppercase bg-gray-700 text-gray-400">
                                     <tr>
                                         <th scope="col" class="px-6 py-3">
-                                            {{ 'chip'|trans({}, 'messages') }}
+                                            {{ 'chipset'|trans({}, 'messages') }}
                                         </th>
                                         <th scope="col" class="px-6 py-3">
                                             {{ 'released_at'|trans({}, 'messages') }}
@@ -52,25 +52,25 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    {% for chip in constructor.chips %}
+                                    {% for chipset in constructor.chipsets %}
                                         <tr class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
                                             <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                                                 <a
                                                         href="#"
                                                         class="hover:underline"
                                                 >
-                                                    <h3>{{ chip.name }}</h3>
+                                                    <h3>{{ chipset.name }}</h3>
                                                 </a>
                                             </th>
                                             <td class="px-6 py-4">
-                                                {{ chip.productedAt|dateHR }}
+                                                {{ chipset.productedAt|dateHR }}
                                             </td>
                                         </tr>
                                     {% else %}
                                         <tr class="bg-gray-800 border-gray-700 hover:bg-gray-600 text-center">
                                             <th scope="row" colspan="6"
                                                 class="px-6 py-4 font-medium text-white whitespace-nowrap">
-                                                <h3>{{ 'noFound'|trans({}, 'chip') }}</h3>
+                                                <h3>{{ 'noFound'|trans({}, 'chipset') }}</h3>
                                             </th>
                                         </tr>
                                     {% endfor %}

@@ -77,10 +77,10 @@
             <!--                    </td>-->
             <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
               <router-link
-                  :to="{name: 'singleChip', params: {slug: component.chip.slug }}"
+                  :to="{name: 'singleChipset', params: {slug: component.chipset.slug }}"
                   class="hover:underline"
               >
-                {{ component.chip.name }}
+                {{ component.chipset.name }}
               </router-link>
             </th>
             <td class="px-6 py-4">

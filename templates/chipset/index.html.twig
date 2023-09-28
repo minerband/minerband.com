@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% trans_default_domain "chip" %}
+{% trans_default_domain "chipset" %}
 
 {% block title %}{{ 'seo.title'|trans }}{{ parent() }}{% endblock %}
 
@@ -19,7 +19,7 @@
                         <thead class="text-xs uppercase bg-gray-700 text-gray-400">
                         <tr>
                             <th scope="col" class="px-6 py-3">
-                                {{ 'chip'|trans({}, 'messages') }}
+                                {{ 'chipset'|trans({}, 'messages') }}
                             </th>
                             <th scope="col" class="px-6 py-3">
                                 {{ 'constructor'|trans({}, 'messages') }}
@@ -30,22 +30,22 @@
                         </tr>
                         </thead>
                         <tbody>
-                        {% for chip in chips %}
+                        {% for chipset in chipsets %}
                             <tr class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
                                 <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
-                                    <a href="{{ path('app_chip', { 'slug': chip.slug }) }}"
+                                    <a href="{{ path('app_chipset', { 'slug': chipset.slug }) }}"
                                        class="hover:underline">
-                                        <h2>{{ chip.name }}</h2>
+                                        <h2>{{ chipset.name }}</h2>
                                     </a>
                                 </th>
                                 <td class="px-6 py-4 font-medium text-white whitespace-nowrap">
-                                    <a href="{{ path('app_constructor', { 'slug': chip.constructor.slug }) }}"
+                                    <a href="{{ path('app_constructor', { 'slug': chipset.constructor.slug }) }}"
                                        class="hover:underline">
-                                        {{ chip.constructor.name }}
+                                        {{ chipset.constructor.name }}
                                     </a>
                                 </td>
                                 <td class="px-6 py-4">
-                                    {{ chip.productedAt|date('d/m/Y') }}
+                                    {{ chipset.productedAt|date('d/m/Y') }}
                                 </td>
                             </tr>
                         {% else %}

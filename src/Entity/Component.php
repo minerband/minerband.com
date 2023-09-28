@@ -52,7 +52,7 @@ class Component
 
     #[ORM\ManyToOne(inversedBy: 'components')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Chip $chip = null;
+    private ?Chipset $chipset = null;
 
     #[ORM\ManyToMany(targetEntity: Benchmark::class, inversedBy: 'components')]
     private Collection $benchmarks;
@@ -199,14 +199,14 @@ class Component
         return $this;
     }
 
-    public function getChip(): ?Chip
+    public function getChipset(): ?Chipset
     {
-        return $this->chip;
+        return $this->chipset;
     }
 
-    public function setChip(?Chip $chip): static
+    public function setChipset(?Chipset $chipset): static
     {
-        $this->chip = $chip;
+        $this->chipset = $chipset;
 
         return $this;
     }

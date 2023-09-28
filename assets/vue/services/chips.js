@@ -6,10 +6,10 @@ import axios from 'axios';
  * @param constructorSlug
  * @return {Promise}
  */
-export function fetchChips(name = null, constructorSlug = null) {
+export function fetchChipsets(name = null, constructorSlug = null) {
     return axios({
         method: 'get',
-        url: '/api/chips',
+        url: '/api/chipsets',
         params: {
             name,
             "constructor.slug": constructorSlug,
@@ -22,10 +22,10 @@ export function fetchChips(name = null, constructorSlug = null) {
  * @param slug
  * @returns {Promise}
  */
-export function fetchSingleChip(slug) {
+export function fetchSingleChipset(slug) {
     return axios({
         method: 'get',
-        url: '/api/chips',
+        url: '/api/chipsets',
         params: {
             slug,
         }

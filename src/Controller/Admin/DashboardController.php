@@ -4,7 +4,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\Algorithm;
 use App\Entity\Benchmark;
-use App\Entity\Chip;
+use App\Entity\Chipset;
 use App\Entity\Page;
 use App\Entity\User;
 use App\Entity\Brand;
@@ -77,10 +77,10 @@ class DashboardController extends AbstractDashboardController
             MenuItem::linkToCrud('Benchmarks', 'fa fa-fire', Benchmark::class),
 
             MenuItem::section('Hardware'),
-            MenuItem::linkToCrud('Composants', 'fa fa-microchip', Component::class),
-            MenuItem::linkToCrud('Puces', 'fa fa-microchip', Chip::class),
-            MenuItem::linkToCrud('Constructeurs', 'fa fa-microchip', Constructor::class),
-            MenuItem::linkToCrud('Marques', 'fa fa-microchip', Brand::class),
+            MenuItem::linkToCrud('Composants', 'fa fa-microchipset', Component::class),
+            MenuItem::linkToCrud('Puces', 'fa fa-microchipset', Chipset::class),
+            MenuItem::linkToCrud('Constructeurs', 'fa fa-microchipset', Constructor::class),
+            MenuItem::linkToCrud('Marques', 'fa fa-microchipset', Brand::class),
 
             MenuItem::section('Mining'),
             MenuItem::linkToCrud('Algorithmes', 'fa fa-coins', Algorithm::class),

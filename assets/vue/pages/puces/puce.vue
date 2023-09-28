@@ -59,30 +59,30 @@
                   </tr>
                   </thead>
                   <tbody>
-                  <tr v-for="(chip, index) in chips"
+                  <tr v-for="(chipset, index) in chipsets"
                       :key="index"
                       class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singleChip', params: {slug: chip.slug}}"
+                          :to="{name: 'singleChipset', params: {slug: chipset.slug}}"
                           class="hover:underline"
                       >
-                        <h3>{{ chip.name }}</h3>
+                        <h3>{{ chipset.name }}</h3>
                       </router-link>
                     </th>
                     <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                       <router-link
-                          :to="{name: 'singleConstructor', params: {slug: chip.constructor.slug}}"
+                          :to="{name: 'singleConstructor', params: {slug: chipset.constructor.slug}}"
                           class="hover:underline"
                       >
-                        {{ chip.constructor.name }}
+                        {{ chipset.constructor.name }}
                       </router-link>
                     </th>
                     <!--                    <td class="px-6 py-4">-->
                     <!--                      17MH/s-->
                     <!--                    </td>-->
                     <td class="px-6 py-4">
-                      {{ new Date(chip.productedAt).toISOString().split('T')[0] }}
+                      {{ new Date(chipset.productedAt).toISOString().split('T')[0] }}
                     </td>
                   </tr>
                   </tbody>
@@ -144,33 +144,33 @@
 </template>
 
 <script>
-import {fetchChips} from "@/vue/services/chips";
+import {fetchChipsets} from "@/vue/services/chipsets";
 
 export default {
   name: "pucePage",
   data() {
     return {
       loading: true,
-      chips: {},
+      chipsets: {},
       searchTerm: null,
       searchTimeout: null,
     }
   },
   created() {
-    this.loadChips();
+    this.loadChipsets();
   },
   methods: {
-    async loadChips() {
+    async loadChipsets() {
       this.loading = true;
       let response;
       try {
-        response = await fetchChips(this.searchTerm);
+        response = await fetchChipsets(this.searchTerm);
         this.loading = false;
       } catch (e) {
         this.loading = false;
         return;
       }
-      this.chips = response.data["hydra:member"];
+      this.chipsets = response.data["hydra:member"];
     },
 
     onInput() {
@@ -178,7 +178,7 @@ export default {
         clearTimeout(this.searchTimeout);
       }
       this.searchTimeout = setTimeout(() => {
-        this.loadChips();
+        this.loadChipsets();
         this.searchTimeout = null;
       }, 500);
     }

@@ -2,27 +2,27 @@
 
 namespace App\Controller\Collections;
 
-use App\Entity\Chip;
-use App\Repository\ChipRepository;
+use App\Entity\Chipset;
+use App\Repository\ChipsetRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
-class ChipController extends AbstractController
+class ChipsetController extends AbstractController
 {
-    #[Route('/chips', name: 'app_chips')]
-    public function chips(ChipRepository $chipRepository): Response
+    #[Route('/chipsets', name: 'app_chipsets')]
+    public function chipsets(ChipsetRepository $chipsetRepository): Response
     {
-        return $this->render('chip/index.html.twig', [
-            'chips' => $chipRepository->findAll(),
+        return $this->render('chipset/index.html.twig', [
+            'chipsets' => $chipsetRepository->findAll(),
         ]);
     }
 
-    #[Route('/chip/{slug}', name: 'app_chip')]
-    public function chip(Chip $chip): Response
+    #[Route('/chipset/{slug}', name: 'app_chipset')]
+    public function chipset(Chipset $chipset): Response
     {
-        return $this->render('chip/single.html.twig', [
-            'chip' => $chip,
+        return $this->render('chipset/single.html.twig', [
+            'chipset' => $chipset,
         ]);
     }
 }

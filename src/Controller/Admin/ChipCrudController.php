@@ -2,7 +2,7 @@
 
 namespace App\Controller\Admin;
 
-use App\Entity\Chip;
+use App\Entity\Chipset;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\SlugField;
@@ -16,11 +16,11 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\ImageField;
 use Vich\UploaderBundle\Form\Type\VichImageType;
 
 
-class ChipCrudController extends AbstractCrudController
+class ChipsetCrudController extends AbstractCrudController
 {
     public static function getEntityFqcn(): string
     {
-        return Chip::class;
+        return Chipset::class;
     }
 
     public function configureFields(string $pageName): iterable

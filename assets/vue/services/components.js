@@ -4,10 +4,10 @@ import axios from 'axios';
  * @param name
  * @param brandSlug
  * @param slug
- * @param chipSlug
+ * @param chipsetSlug
  * @return {Promise}
  */
-export function fetchComponents(name = null, brandSlug = null, slug = null, chipSlug = null) {
+export function fetchComponents(name = null, brandSlug = null, slug = null, chipsetSlug = null) {
     return axios({
         method: 'get',
         url: '/api/components',
@@ -15,7 +15,7 @@ export function fetchComponents(name = null, brandSlug = null, slug = null, chip
             name,
             "brand.slug": brandSlug,
             slug,
-            "chip.slug": chipSlug
+            "chipset.slug": chipsetSlug
         }
     });
 }

@@ -3,7 +3,7 @@
 namespace App\DataFixtures;
 
 use App\Entity\Brand;
-use App\Entity\Chip;
+use App\Entity\Chipset;
 use App\Entity\Component;
 use App\Entity\Constructor;
 use Cocur\Slugify\Slugify;
@@ -46,19 +46,19 @@ class ComponentFixtures extends Fixture implements FixtureGroupInterface
         }
         # Constructor
 
-        # Chip
-        $chips = [];
+        # Chipset
+        $chipsets = [];
         for ($i = 0; $i < 100; $i++) {
-            $chip = new Chip();
-            $chip->setName($faker->unique()->word());
-            $chip->setSlug($slugify->slugify($chip->getName()));
-            $chip->setProductedAt(DateTimeImmutable::createFromMutable($faker->dateTimeBetween('-20 years')));
-            $chip->setConstructor($faker->randomElement($constructors));
+            $chipset = new Chipset();
+            $chipset->setName($faker->unique()->word());
+            $chipset->setSlug($slugify->slugify($chipset->getName()));
+            $chipset->setProductedAt(DateTimeImmutable::createFromMutable($faker->dateTimeBetween('-20 years')));
+            $chipset->setConstructor($faker->randomElement($constructors));
 
-            $chips[] = $chip;
-            $manager->persist($chip);
+            $chipsets[] = $chipset;
+            $manager->persist($chipset);
         }
-        # Chip
+        # Chipset
 
         # Component
         $components = [];
@@ -67,7 +67,7 @@ class ComponentFixtures extends Fixture implements FixtureGroupInterface
             $component->setName($faker->words(3, true));
             $component->setSlug($slugify->slugify($component->getName()));
             $component->setProductedAt(DateTimeImmutable::createFromMutable($faker->dateTimeBetween('-20 years')));
-            $component->setChip($faker->randomElement($chips));
+            $component->setChipset($faker->randomElement($chipsets));
             $component->setBrand($faker->randomElement($brands));
             $component->setBandwidth($faker->randomNumber(3));
             $component->setFreqBase($faker->randomNumber($faker->randomElement([3, 4])));

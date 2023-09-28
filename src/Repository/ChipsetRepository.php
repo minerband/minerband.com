@@ -2,27 +2,27 @@
 
 namespace App\Repository;
 
-use App\Entity\Chip;
+use App\Entity\Chipset;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<Chip>
+ * @extends ServiceEntityRepository<Chipset>
  *
- * @method Chip|null find($id, $lockMode = null, $lockVersion = null)
- * @method Chip|null findOneBy(array $criteria, array $orderBy = null)
- * @method Chip[]    findAll()
- * @method Chip[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ * @method Chipset|null find($id, $lockMode = null, $lockVersion = null)
+ * @method Chipset|null findOneBy(array $criteria, array $orderBy = null)
+ * @method Chipset[]    findAll()
+ * @method Chipset[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
-class ChipRepository extends ServiceEntityRepository
+class ChipsetRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
-        parent::__construct($registry, Chip::class);
+        parent::__construct($registry, Chipset::class);
     }
 
 //    /**
-//     * @return Chip[] Returns an array of Chip objects
+//     * @return Chipset[] Returns an array of Chipset objects
 //     */
 //    public function findByExampleField($value): array
 //    {
@@ -36,7 +36,7 @@ class ChipRepository extends ServiceEntityRepository
 //        ;
 //    }
 
-//    public function findOneBySomeField($value): ?Chip
+//    public function findOneBySomeField($value): ?Chipset
 //    {
 //        return $this->createQueryBuilder('c')
 //            ->andWhere('c.exampleField = :val')

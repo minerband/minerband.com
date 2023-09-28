@@ -31,8 +31,8 @@
                 </router-link>
               </p>
               <p><span class="font-bold">Puce: </span>
-                <router-link class="hover:underline" :to="{name: 'singleChip', params: {slug: component.chip.slug}}">
-                  {{ component.chip.name }}
+                <router-link class="hover:underline" :to="{name: 'singleChipset', params: {slug: component.chipset.slug}}">
+                  {{ component.chipset.name }}
                 </router-link>
               </p>
               <p><span class="font-bold">Date de création: </span>17 avril 2021</p>

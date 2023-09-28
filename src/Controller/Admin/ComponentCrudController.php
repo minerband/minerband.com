@@ -32,7 +32,7 @@ class ComponentCrudController extends AbstractCrudController
         $fields = [
             TextField::new('name', 'Nom'),
             AssociationField::new('brand', 'Marque'),
-            AssociationField::new('chip', 'Puce graphique'),
+            AssociationField::new('chipset', 'Puce graphique'),
             IntegerField::new('priceUSD', 'Prix (en $)'),
             DateTimeField::new('productedAt', 'Date de parution'),
             IntegerField::new('freqBase', 'Freq base (en MHz)'),
