@@ -61,7 +61,7 @@ class Hardware
     private $imageName;
 
     #[Assert\File(maxSize: '1024k', mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'])]
-    #[Vich\UploadableField(mapping: "hardwares", fileNameProperty: "imageName")]
+    #[Vich\UploadableField(mapping: "hardware", fileNameProperty: "imageName")]
     private $imageFile;
 
     public function __toString()
