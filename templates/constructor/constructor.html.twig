@@ -55,10 +55,8 @@
                                     {% for chipset in constructor.chipsets %}
                                         <tr class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
                                             <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
-                                                <a
-                                                        href="#"
-                                                        class="hover:underline"
-                                                >
+                                                <a href="{{ path('app_chipset', {slug: chipset.slug}) }}"
+                                                        class="hover:underline">
                                                     <h3>{{ chipset.name }}</h3>
                                                 </a>
                                             </th>

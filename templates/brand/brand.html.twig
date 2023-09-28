@@ -71,7 +71,7 @@
                                             </td>
                                             <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                                                 <a
-                                                        href="#"
+                                                        href="{{ path('app_hardware', {slug: hardware.slug}) }}"
                                                         class="hover:underline"
                                                 >
                                                     <h3>{{ hardware.name }}</h3>
@@ -82,7 +82,7 @@
                                             </td>
                                             <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                                                 <a
-                                                        href="#"
+                                                        href="{{ path('app_chipset', {slug: hardware.chipset.slug}) }}"
                                                         class="hover:underline"
                                                 >
                                                     {{ hardware.chipset.name }}
