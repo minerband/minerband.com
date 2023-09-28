@@ -91,19 +91,14 @@ class Brand
     }
 
     /**
-     * @return Collection<int, Component>
+     * @return Collection<int, Hardware>
      */
-    public function getComponents(): Collection
+    public function getHardwares(): Collection
     {
         return $this->hardwares;
     }
 
-    public function getComponentsLenght(): int
-    {
-        return $this->hardwares->count();
-    }
-
-    public function addComponent(Component $hardware): static
+    public function addHardware(Hardware $hardware): static
     {
         if (!$this->hardwares->contains($hardware)) {
             $this->hardwares->add($hardware);
@@ -113,7 +108,7 @@ class Brand
         return $this;
     }
 
-    public function removeComponent(Component $hardware): static
+    public function removeHardware(Hardware $hardware): static
     {
         if ($this->hardwares->removeElement($hardware)) {
             // set the owning side to null (unless already changed)
