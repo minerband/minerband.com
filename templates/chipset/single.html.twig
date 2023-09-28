@@ -29,7 +29,7 @@
                                 <span class="font-bold">{{ 'released_at'|trans({}, 'messages') }} : </span>{{ chipset.productedAt|date('d/m/Y') }}
                             </p>
                             <p>
-                                <span class="font-bold">{{ 'gpu_count'|trans({}, 'messages') }} : </span>{{ chipset.components.count }}
+                                <span class="font-bold">{{ 'gpu_count'|trans({}, 'messages') }} : </span>{{ chipset.hardwares.count }}
                             </p>
                         </div>
                     </div>
@@ -37,7 +37,7 @@
                 <div class="md:col-span-3 space-y-4">
                     <div class="rounded-xl p-4 md:p-8 space-y-4 bg-slate-900">
                         <h2 class="text-white capitalize w-full text-xl md:text-2xl font-bold leading-tight">
-                            {{ 'chipset_components'|trans({'%name%': chipset.name}, 'component') }}
+                            {{ 'chipset_hardwares'|trans({'%name%': chipset.name}, 'hardware') }}
                         </h2>
                         <div class="h-0.5 mx-auto w-full bg-slate-700"></div>
 
@@ -59,31 +59,31 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    {% for component in chipset.components %}
+                                    {% for hardware in chipset.hardwares %}
                                         <tr class="{{ not loop.last ? 'border-b' }} bg-gray-800 border-gray-700 hover:bg-gray-600">
                                             <td class="px-6 py-4">
-                                                <img src="{{ vich_uploader_asset(component, 'imageFile')|default(asset('assets/static/logo_minerband_2023.svg')) }}"
-                                                     alt="{{ component.name }}"
+                                                <img src="{{ vich_uploader_asset(hardware, 'imageFile')|default(asset('assets/static/logo_minerband_2023.svg')) }}"
+                                                     alt="{{ hardware.name }}"
                                                      class="h-16 w-16 object-cover">
                                             </td>
                                             <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
                                                 <a href="#"
                                                    class="hover:underline">
-                                                    <h3>{{ component.name }}</h3>
+                                                    <h3>{{ hardware.name }}</h3>
                                                 </a>
                                             </th>
                                             <td class="px-6 py-4">
-                                                {{ component.productedAt|date('d/m/Y') }}
+                                                {{ hardware.productedAt|date('d/m/Y') }}
                                             </td>
                                             <td class="px-6 py-4">
-                                                {{ component.priceUsd }}$
+                                                {{ hardware.priceUsd }}$
                                             </td>
                                         </tr>
                                     {% else %}
                                         <tr class="bg-gray-800 border-gray-700 hover:bg-gray-600 text-center">
                                             <th scope="row" colspan="4"
                                                 class="px-6 py-4 font-medium text-white whitespace-nowrap">
-                                                <h3>{{ 'noFound'|trans({}, 'component') }}</h3>
+                                                <h3>{{ 'noFound'|trans({}, 'hardware') }}</h3>
                                             </th>
                                         </tr>
                                     {% endfor %}

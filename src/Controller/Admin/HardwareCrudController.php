@@ -2,7 +2,7 @@
 
 namespace App\Controller\Admin;
 
-use App\Entity\Component;
+use App\Entity\Hardware;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ImageField;
@@ -16,11 +16,11 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use Vich\UploaderBundle\Form\Type\VichImageType;
 
-class ComponentCrudController extends AbstractCrudController
+class HardwareCrudController extends AbstractCrudController
 {
     public static function getEntityFqcn(): string
     {
-        return Component::class;
+        return Hardware::class;
     }
 
 

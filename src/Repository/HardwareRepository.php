@@ -2,27 +2,27 @@
 
 namespace App\Repository;
 
-use App\Entity\Component;
+use App\Entity\Hardware;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<Component>
+ * @extends ServiceEntityRepository<Hardware>
  *
- * @method Component|null find($id, $lockMode = null, $lockVersion = null)
- * @method Component|null findOneBy(array $criteria, array $orderBy = null)
- * @method Component[]    findAll()
- * @method Component[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ * @method Hardware|null find($id, $lockMode = null, $lockVersion = null)
+ * @method Hardware|null findOneBy(array $criteria, array $orderBy = null)
+ * @method Hardware[]    findAll()
+ * @method Hardware[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
-class ComponentRepository extends ServiceEntityRepository
+class HardwareRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
-        parent::__construct($registry, Component::class);
+        parent::__construct($registry, Hardware::class);
     }
 
 //    /**
-//     * @return Component[] Returns an array of Component objects
+//     * @return Hardware[] Returns an array of Hardware objects
 //     */
 //    public function findByExampleField($value): array
 //    {
@@ -36,7 +36,7 @@ class ComponentRepository extends ServiceEntityRepository
 //        ;
 //    }
 
-//    public function findOneBySomeField($value): ?Component
+//    public function findOneBySomeField($value): ?Hardware
 //    {
 //        return $this->createQueryBuilder('c')
 //            ->andWhere('c.exampleField = :val')

@@ -23,9 +23,9 @@ vich_uploader:
                 service: Vich\UploaderBundle\Naming\HashNamer
                 options: { algorithm: 'sha256', length: 50 }
             delete_on_remove: true
-        components:
-            uri_prefix: /images/components
-            upload_destination: '%kernel.project_dir%/public/images/components'
+        hardwares:
+            uri_prefix: /images/hardwares
+            upload_destination: '%kernel.project_dir%/public/images/hardwares'
             namer:
                 service: Vich\UploaderBundle\Naming\HashNamer
                 options: { algorithm: 'sha256', length: 50 }

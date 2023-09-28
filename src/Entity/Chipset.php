@@ -32,8 +32,8 @@ class Chipset
     #[ORM\JoinColumn(nullable: false)]
     private ?Constructor $constructor = null;
 
-    #[ORM\OneToMany(mappedBy: 'chipset', targetEntity: Component::class)]
-    private Collection $components;
+    #[ORM\OneToMany(mappedBy: 'chipset', targetEntity: Hardware::class)]
+    private Collection $hardwares;
 
     #[ORM\Column(type: 'string', length: 255, nullable: true)]
     private $imageName;
@@ -49,7 +49,7 @@ class Chipset
 
     public function __construct()
     {
-        $this->components = new ArrayCollection();
+        $this->hardwares = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -106,29 +106,29 @@ class Chipset
     }
 
     /**
-     * @return Collection<int, Component>
+     * @return Collection<int, Hardware>
      */
-    public function getComponents(): Collection
+    public function getHardwares(): Collection
     {
-        return $this->components;
+        return $this->hardwares;
     }
 
-    public function addComponent(Component $component): static
+    public function addHardware(Hardware $hardware): static
     {
-        if (!$this->components->contains($component)) {
-            $this->components->add($component);
-            $component->setChipset($this);
+        if (!$this->hardwares->contains($hardware)) {
+            $this->hardwares->add($hardware);
+            $hardware->setChipset($this);
         }
 
         return $this;
     }
 
-    public function removeComponent(Component $component): static
+    public function removeHardware(Hardware $hardware): static
     {
-        if ($this->components->removeElement($component)) {
+        if ($this->hardwares->removeElement($hardware)) {
             // set the owning side to null (unless already changed)
-            if ($component->getChipset() === $this) {
-                $component->setChipset(null);
+            if ($hardware->getChipset() === $this) {
+                $hardware->setChipset(null);
             }
         }
 

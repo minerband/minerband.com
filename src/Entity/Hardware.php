@@ -2,7 +2,7 @@
 
 namespace App\Entity;
 
-use App\Repository\ComponentRepository;
+use App\Repository\HardwareRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -11,8 +11,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 #[Vich\Uploadable]
-#[ORM\Entity(repositoryClass: ComponentRepository::class)]
-class Component
+#[ORM\Entity(repositoryClass: HardwareRepository::class)]
+class Hardware
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -46,22 +46,22 @@ class Component
     #[ORM\Column(nullable: true)]
     private ?float $priceUSD = null;
 
-    #[ORM\ManyToOne(inversedBy: 'components')]
+    #[ORM\ManyToOne(inversedBy: 'hardwares')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Brand $brand = null;
 
-    #[ORM\ManyToOne(inversedBy: 'components')]
+    #[ORM\ManyToOne(inversedBy: 'hardwares')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Chipset $chipset = null;
 
-    #[ORM\ManyToMany(targetEntity: Benchmark::class, inversedBy: 'components')]
+    #[ORM\ManyToMany(targetEntity: Benchmark::class, inversedBy: 'hardwares')]
     private Collection $benchmarks;
 
     #[ORM\Column(type: 'string', length: 255, nullable: true)]
     private $imageName;
 
     #[Assert\File(maxSize: '1024k', mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'])]
-    #[Vich\UploadableField(mapping: "components", fileNameProperty: "imageName")]
+    #[Vich\UploadableField(mapping: "hardwares", fileNameProperty: "imageName")]
     private $imageFile;
 
     public function __toString()

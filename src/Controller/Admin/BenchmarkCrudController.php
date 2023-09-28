@@ -23,7 +23,7 @@ class BenchmarkCrudController extends AbstractCrudController
         return [
             AssociationField::new('user'),
             IntegerField::new('hash'),
-            AssociationField::new('component'),
+            AssociationField::new('hardware'),
             AssociationField::new('coin'),
             AssociationField::new('pool'),
             DateTimeField::new('createdAt')->hideOnForm(),

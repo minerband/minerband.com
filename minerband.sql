@@ -71,19 +71,19 @@ INSERT INTO `benchmark` (`id`, `user_id`, `coin_id`, `pool_id`, `hash`, `created
 -- --------------------------------------------------------
 
 --
--- Structure de la table `benchmark_component`
+-- Structure de la table `benchmark_hardware`
 --
 
-CREATE TABLE `benchmark_component` (
+CREATE TABLE `benchmark_hardware` (
   `benchmark_id` int(11) NOT NULL,
-  `component_id` int(11) NOT NULL
+  `hardware_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Déchargement des données de la table `benchmark_component`
+-- Déchargement des données de la table `benchmark_hardware`
 --
 
-INSERT INTO `benchmark_component` (`benchmark_id`, `component_id`) VALUES
+INSERT INTO `benchmark_hardware` (`benchmark_id`, `hardware_id`) VALUES
 (1, 1),
 (3, 2),
 (3, 4),
@@ -317,10 +317,10 @@ INSERT INTO `coin_algorithm` (`coin_id`, `algorithm_id`) VALUES
 -- --------------------------------------------------------
 
 --
--- Structure de la table `component`
+-- Structure de la table `hardware`
 --
 
-CREATE TABLE `component` (
+CREATE TABLE `hardware` (
   `id` int(11) NOT NULL,
   `brand_id` int(11) NOT NULL,
   `chipset_id` int(11) NOT NULL,
@@ -337,10 +337,10 @@ CREATE TABLE `component` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Déchargement des données de la table `component`
+-- Déchargement des données de la table `hardware`
 --
 
-INSERT INTO `component` (`id`, `brand_id`, `chipset_id`, `name`, `producted_at`, `freq_oc`, `freq_base`, `bandwidth`, `memory_interface`, `power`, `price`, `slug`, `image_name`) VALUES
+INSERT INTO `hardware` (`id`, `brand_id`, `chipset_id`, `name`, `producted_at`, `freq_oc`, `freq_base`, `bandwidth`, `memory_interface`, `power`, `price`, `slug`, `image_name`) VALUES
 (1, 4, 3, 'Gigabyte GeForce RTX 3090 Ti GAMING OC', '2022-07-04 10:34:00', 1905, 1560, 21, 384, 850, 2250, 'gigabyte-geforce-rtx-3090-ti-gaming-oc', '03.jpg'),
 (2, 1, 1, 'RTX 3080 GAMING X TRIO', '2022-07-04 10:40:00', 1770, 1365, 19, 384, 350, 1599, 'rtx-3080-gaming-x-trio', '03 (1).jpg'),
 (3, 3, 2, 'RTX 2060 DUAL', '2022-07-04 10:59:00', 1755, 1365, 14000, 192, 500, 299, 'rtx-2060-dual', '04b.jpg'),
@@ -510,12 +510,12 @@ ALTER TABLE `benchmark`
   ADD KEY `IDX_B70C48FE7B3406DF` (`pool_id`);
 
 --
--- Index pour la table `benchmark_component`
+-- Index pour la table `benchmark_hardware`
 --
-ALTER TABLE `benchmark_component`
-  ADD PRIMARY KEY (`benchmark_id`,`component_id`),
+ALTER TABLE `benchmark_hardware`
+  ADD PRIMARY KEY (`benchmark_id`,`hardware_id`),
   ADD KEY `IDX_DDD0791EE80D127B` (`benchmark_id`),
-  ADD KEY `IDX_DDD0791EE2ABAFFF` (`component_id`);
+  ADD KEY `IDX_DDD0791EE2ABAFFF` (`hardware_id`);
 
 --
 -- Index pour la table `blog_article`
@@ -588,9 +588,9 @@ ALTER TABLE `coin_algorithm`
   ADD KEY `IDX_84CE322BBBEB6CF7` (`algorithm_id`);
 
 --
--- Index pour la table `component`
+-- Index pour la table `hardware`
 --
-ALTER TABLE `component`
+ALTER TABLE `hardware`
   ADD PRIMARY KEY (`id`),
   ADD KEY `IDX_49FEA15744F5D008` (`brand_id`),
   ADD KEY `IDX_49FEA157A588ADB3` (`chipset_id`);
@@ -702,9 +702,9 @@ ALTER TABLE `coin`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
--- AUTO_INCREMENT pour la table `component`
+-- AUTO_INCREMENT pour la table `hardware`
 --
-ALTER TABLE `component`
+ALTER TABLE `hardware`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
@@ -750,10 +750,10 @@ ALTER TABLE `benchmark`
   ADD CONSTRAINT `FK_B70C48FEA76ED395` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`);
 
 --
--- Contraintes pour la table `benchmark_component`
+-- Contraintes pour la table `benchmark_hardware`
 --
-ALTER TABLE `benchmark_component`
-  ADD CONSTRAINT `FK_DDD0791EE2ABAFFF` FOREIGN KEY (`component_id`) REFERENCES `component` (`id`) ON DELETE CASCADE,
+ALTER TABLE `benchmark_hardware`
+  ADD CONSTRAINT `FK_DDD0791EE2ABAFFF` FOREIGN KEY (`hardware_id`) REFERENCES `hardware` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `FK_DDD0791EE80D127B` FOREIGN KEY (`benchmark_id`) REFERENCES `benchmark` (`id`) ON DELETE CASCADE;
 
 --
@@ -797,9 +797,9 @@ ALTER TABLE `coin_algorithm`
   ADD CONSTRAINT `FK_84CE322BBBEB6CF7` FOREIGN KEY (`algorithm_id`) REFERENCES `algorithm` (`id`) ON DELETE CASCADE;
 
 --
--- Contraintes pour la table `component`
+-- Contraintes pour la table `hardware`
 --
-ALTER TABLE `component`
+ALTER TABLE `hardware`
   ADD CONSTRAINT `FK_49FEA15744F5D008` FOREIGN KEY (`brand_id`) REFERENCES `brand` (`id`),
   ADD CONSTRAINT `FK_49FEA157A588ADB3` FOREIGN KEY (`chipset_id`) REFERENCES `chipset` (`id`);
 

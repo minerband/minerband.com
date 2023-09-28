@@ -35,12 +35,12 @@ class Benchmark
     #[ORM\JoinColumn(nullable: false)]
     private ?Pool $pool = null;
 
-    #[ORM\ManyToMany(targetEntity: Component::class, mappedBy: 'benchmarks')]
-    private Collection $components;
+    #[ORM\ManyToMany(targetEntity: Hardware::class, mappedBy: 'benchmarks')]
+    private Collection $hardwares;
 
     public function __construct()
     {
-        $this->components = new ArrayCollection();
+        $this->hardwares = new ArrayCollection();
         $this->createdAt = new \DateTimeImmutable();
     }
 
@@ -110,27 +110,27 @@ class Benchmark
     }
 
     /**
-     * @return Collection<int, Component>
+     * @return Collection<int, Hardware>
      */
-    public function getComponents(): Collection
+    public function getHardwares(): Collection
     {
-        return $this->components;
+        return $this->hardwares;
     }
 
-    public function addComponent(Component $component): static
+    public function addHardware(Hardware $hardware): static
     {
-        if (!$this->components->contains($component)) {
-            $this->components->add($component);
-            $component->addBenchmark($this);
+        if (!$this->hardwares->contains($hardware)) {
+            $this->hardwares->add($hardware);
+            $hardware->addBenchmark($this);
         }
 
         return $this;
     }
 
-    public function removeComponent(Component $component): static
+    public function removeHardware(Hardware $hardware): static
     {
-        if ($this->components->removeElement($component)) {
-            $component->removeBenchmark($this);
+        if ($this->hardwares->removeElement($hardware)) {
+            $hardware->removeBenchmark($this);
         }
 
         return $this;

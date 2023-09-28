@@ -4,7 +4,7 @@ namespace App\DataFixtures;
 
 use App\Entity\Brand;
 use App\Entity\Chipset;
-use App\Entity\Component;
+use App\Entity\Hardware;
 use App\Entity\Constructor;
 use Cocur\Slugify\Slugify;
 use DateTimeImmutable;
@@ -61,23 +61,23 @@ class ComponentFixtures extends Fixture implements FixtureGroupInterface
         # Chipset
 
         # Component
-        $components = [];
+        $hardwares = [];
         for ($i = 0; $i < 100; $i++) {
-            $component = new Component();
-            $component->setName($faker->words(3, true));
-            $component->setSlug($slugify->slugify($component->getName()));
-            $component->setProductedAt(DateTimeImmutable::createFromMutable($faker->dateTimeBetween('-20 years')));
-            $component->setChipset($faker->randomElement($chipsets));
-            $component->setBrand($faker->randomElement($brands));
-            $component->setBandwidth($faker->randomNumber(3));
-            $component->setFreqBase($faker->randomNumber($faker->randomElement([3, 4])));
-            $component->setFreqOc($faker->randomNumber($faker->randomElement([3, 4])));
-            $component->setPower($faker->randomNumber(3));
-            $component->setPriceUSD($faker->randomNumber($faker->randomElement([2, 3, 4])));
-            $component->setMemoryInterface($faker->randomNumber(2));
+            $hardware = new Hardware();
+            $hardware->setName($faker->words(3, true));
+            $hardware->setSlug($slugify->slugify($hardware->getName()));
+            $hardware->setProductedAt(DateTimeImmutable::createFromMutable($faker->dateTimeBetween('-20 years')));
+            $hardware->setChipset($faker->randomElement($chipsets));
+            $hardware->setBrand($faker->randomElement($brands));
+            $hardware->setBandwidth($faker->randomNumber(3));
+            $hardware->setFreqBase($faker->randomNumber($faker->randomElement([3, 4])));
+            $hardware->setFreqOc($faker->randomNumber($faker->randomElement([3, 4])));
+            $hardware->setPower($faker->randomNumber(3));
+            $hardware->setPriceUSD($faker->randomNumber($faker->randomElement([2, 3, 4])));
+            $hardware->setMemoryInterface($faker->randomNumber(2));
 
-            $components[] = $component;
-            $manager->persist($component);
+            $hardwares[] = $hardware;
+            $manager->persist($hardware);
         }
         # Component
 
@@ -86,6 +86,6 @@ class ComponentFixtures extends Fixture implements FixtureGroupInterface
 
     public static function getGroups(): array
     {
-        return ['component'];
+        return ['hardware'];
     }
 }

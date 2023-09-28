@@ -5,17 +5,15 @@ namespace App\Controller\Admin;
 use App\Entity\Algorithm;
 use App\Entity\Benchmark;
 use App\Entity\Chipset;
+use App\Entity\Hardware;
 use App\Entity\Page;
 use App\Entity\User;
 use App\Entity\Brand;
-use App\Entity\Component;
 use App\Entity\Post;
 use App\Entity\Constructor;
 use App\Entity\Category;
 use App\Entity\Coin;
 use App\Entity\Pool;
-use App\Repository\NewsletterEmailRepository;
-use App\Repository\UserRepository;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
@@ -26,8 +24,6 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
-use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
-use Symfony\UX\Chartjs\Model\Chart;
 
 class DashboardController extends AbstractDashboardController
 {
@@ -77,7 +73,7 @@ class DashboardController extends AbstractDashboardController
             MenuItem::linkToCrud('Benchmarks', 'fa fa-fire', Benchmark::class),
 
             MenuItem::section('Hardware'),
-            MenuItem::linkToCrud('Composants', 'fa fa-microchipset', Component::class),
+            MenuItem::linkToCrud('Composants', 'fa fa-microchipset', Hardware::class),
             MenuItem::linkToCrud('Puces', 'fa fa-microchipset', Chipset::class),
             MenuItem::linkToCrud('Constructeurs', 'fa fa-microchipset', Constructor::class),
             MenuItem::linkToCrud('Marques', 'fa fa-microchipset', Brand::class),
