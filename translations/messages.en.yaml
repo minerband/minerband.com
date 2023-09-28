@@ -11,9 +11,13 @@ hardware: "Hardware"
 brand: "Brand"
 average_hashrate: "Average hashrate"
 chipset: "Chipset"
-constructor: "Constructor"
+constructor: "Constructeur"
+freqOCB: "Freq OC/Base"
+bandwidth: "Bandwidth"
+memory_interface: "Memory interface"
+power: "Power"
 released_at: "Released at"
-price: "price"
+price: "Price"
 per_hour: "Per hour (in $)"
 per_day: "Per day (in $)"
 per_week: "Per week (in $)"
@@ -23,6 +27,7 @@ coin_count: "Coins count"
 gpu_count: "Hardware count"
 chipset_count: "Chipsets count"
 createdAt: "Created at"
+date: 'Date'
 # Global
 
 # Navbar

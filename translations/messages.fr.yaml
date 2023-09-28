@@ -12,6 +12,10 @@ brand: "Marque"
 average_hashrate: "Hashrate moyen"
 chipset: "Puce"
 constructor: "Constructeur"
+freqOCB: "Fréquence OC/Base"
+bandwidth: "Bande passante"
+memory_interface: "Interface mémoire"
+power: "Consommation"
 released_at: "Date de sortie"
 price: "Prix"
 per_hour: "Par heure (en $)"
@@ -23,6 +27,7 @@ coin_count: "Nombre de coins"
 gpu_count: "Nombre de matériels"
 chipset_count: "Nombre de puces"
 createdAt: "Date de création"
+date: 'Date'
 # Global
 
 # Navbar
