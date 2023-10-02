@@ -2,7 +2,7 @@
 
 {% trans_default_domain "hardware" %}
 
-{% block title %}{{ hardware.name ~ parent() }}{% endblock %}
+{% block title %}{{ 'hardware'|trans({}, 'messages') }} : {{ hardware.name ~ parent() }}{% endblock %}
 {% block description %}{{ 'seo.description'|trans }}{% endblock %}
 
 {% block meta %}

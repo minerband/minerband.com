@@ -2,7 +2,7 @@
 
 {% trans_default_domain "algorithm" %}
 
-{% block title %}{{ algorithm.name }}{{ parent() }}{% endblock %}
+{% block title %}{{ 'algorithm'|trans({}, 'messages') }} : {{ algorithm.name }}{{ parent() }}{% endblock %}
 {% block description %}{{ 'seo.description'|trans }}{% endblock %}
 
 {% block meta %}

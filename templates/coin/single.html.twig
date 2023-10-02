@@ -2,7 +2,7 @@
 
 {% trans_default_domain "coin" %}
 
-{% block title %}{{ coin.name }}{{ parent() }}{% endblock %}
+{% block title %}{{ 'coin'|trans({}, 'messages') }} : {{ coin.name }}{{ parent() }}{% endblock %}
 {% block description %}{{ 'seo.description'|trans }}{% endblock %}
 
 {% block meta %}

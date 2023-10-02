@@ -2,7 +2,7 @@
 
 {% trans_default_domain "constructor" %}
 
-{% block title %}{{ constructor.name ~ parent() }}{% endblock %}
+{% block title %}{{ 'constructor'|trans({}, 'messages') }} : {{ constructor.name ~ parent() }}{% endblock %}
 {% block description %}{{ 'seo.description'|trans }}{% endblock %}
 
 {% block meta %}

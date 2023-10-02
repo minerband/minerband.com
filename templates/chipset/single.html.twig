@@ -2,7 +2,7 @@
 
 {% trans_default_domain "chipset" %}
 
-{% block title %}{{ chipset.name }}{{ parent() }}{% endblock %}
+{% block title %}{{ 'chipset'|trans({}, 'messages') }} : {{ chipset.name }}{{ parent() }}{% endblock %}
 {% block description %}{{ 'seo.description'|trans }}{% endblock %}
 
 {% block meta %}

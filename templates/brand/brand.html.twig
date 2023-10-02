@@ -2,7 +2,7 @@
 
 {% trans_default_domain "brand" %}
 
-{% block title %}{{ brand.name ~ parent() }}{% endblock %}
+{% block title %}{{ 'brand'|trans({}, 'messages') }} : {{ brand.name ~ parent() }}{% endblock %}
 {% block description %}{{ 'seo.description'|trans }}{% endblock %}
 
 {% block meta %}
