@@ -64,6 +64,9 @@ class Hardware
     #[Vich\UploadableField(mapping: "hardware", fileNameProperty: "imageName")]
     private $imageFile;
 
+    #[ORM\Column]
+    private ?\DateTimeImmutable $createdAt = null;
+
     public function __toString()
     {
         return $this->name;
@@ -72,6 +75,7 @@ class Hardware
     public function __construct()
     {
         $this->benchmarks = new ArrayCollection();
+        $this->createdAt = new \DateTimeImmutable();
     }
 
     public function getId(): ?int
@@ -257,5 +261,17 @@ class Hardware
     public function getImageName()
     {
         return $this->imageName;
+    }
+
+    public function getCreatedAt(): ?\DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+
+    public function setCreatedAt(\DateTimeImmutable $createdAt): static
+    {
+        $this->createdAt = $createdAt;
+
+        return $this;
     }
 }

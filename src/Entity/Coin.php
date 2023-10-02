@@ -44,6 +44,9 @@ class Coin
     #[Vich\UploadableField(mapping: "coins", fileNameProperty: "logoName")]
     private $logoFile;
 
+    #[ORM\Column]
+    private ?\DateTimeImmutable $createdAt = null;
+
     public function __toString()
     {
         return $this->name;
@@ -54,6 +57,7 @@ class Coin
         $this->benchmarks = new ArrayCollection();
         $this->algorithms = new ArrayCollection();
         $this->pools = new ArrayCollection();
+        $this->createdAt = new \DateTimeImmutable();
     }
 
     public function getId(): ?int
@@ -215,5 +219,17 @@ class Coin
     public function getLogoName()
     {
         return $this->logoName;
+    }
+
+    public function getCreatedAt(): ?\DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+
+    public function setCreatedAt(\DateTimeImmutable $createdAt): static
+    {
+        $this->createdAt = $createdAt;
+
+        return $this;
     }
 }

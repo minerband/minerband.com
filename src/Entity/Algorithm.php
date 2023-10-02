@@ -24,6 +24,9 @@ class Algorithm
     #[ORM\ManyToMany(targetEntity: Coin::class, mappedBy: 'algorithms')]
     private Collection $coins;
 
+    #[ORM\Column]
+    private ?\DateTimeImmutable $createdAt = null;
+
     public function __toString()
     {
         return $this->name;
@@ -32,6 +35,7 @@ class Algorithm
     public function __construct()
     {
         $this->coins = new ArrayCollection();
+        $this->createdAt = new \DateTimeImmutable();
     }
 
     public function getId(): ?int
@@ -86,6 +90,18 @@ class Algorithm
         if ($this->coins->removeElement($coin)) {
             $coin->removeAlgorithm($this);
         }
+
+        return $this;
+    }
+
+    public function getCreatedAt(): ?\DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+
+    public function setCreatedAt(\DateTimeImmutable $createdAt): static
+    {
+        $this->createdAt = $createdAt;
 
         return $this;
     }
