@@ -1,0 +1,23 @@
+<!-- Schema.org JSON-LD -->
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "{{ site.site_name }}",
+                "item": "{{ url('app_homepage') }}"
+            }{% if elements|length >= 1 %},{% endif %}
+    {% for element in elements %}
+    {
+        "@type": "ListItem",
+        "position": {{ loop.index + 1 }},
+                "name": "{{ element.name }}",
+                "item": "{{ element.url }}"
+            }{% if not loop.last %},{% endif %}
+    {% endfor %}
+    ]
+}
+</script>

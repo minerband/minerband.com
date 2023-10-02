@@ -5,6 +5,14 @@
 {% block title %}{{ 'login.seo.title'|trans }}{{ parent() }}{% endblock %}
 {% block description %}{{ 'login.seo.description'|trans }}{% endblock %}
 
+{% block breadcrumb %}
+    {{ include('_seo/_breadcrumb.html.twig', {
+        elements: [
+            { name: 'login.seo.title'|trans, url: url('app_login') },
+        ],
+    }) }}
+{% endblock %}
+
 {% block base_body %}
     <main
             {{ stimulus_controller('aos') }}

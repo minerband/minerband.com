@@ -16,6 +16,15 @@
     }) }}
 {% endblock %}
 
+{% block breadcrumb %}
+    {{ include('_seo/_breadcrumb.html.twig', {
+        elements: [
+            { name: 'seo.title'|trans, url: url('app_blog_index') },
+            { name: post.title, url: url('app_blog_article', {slug: post.slug}) },
+        ],
+    }) }}
+{% endblock %}
+
 {% block schema %}
     <!-- Schema.org JSON-LD -->
     <script type="application/ld+json">

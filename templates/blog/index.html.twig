@@ -5,6 +5,14 @@
 {% block title %}{{ 'seo.title'|trans }}{{ parent() }}{% endblock %}
 {% block description %}{{ 'seo.description'|trans }}{% endblock %}
 
+{% block breadcrumb %}
+    {{ include('_seo/_breadcrumb.html.twig', {
+        elements: [
+            { name: 'seo.title'|trans, url: url('app_blog_index') },
+        ],
+    }) }}
+{% endblock %}
+
 {% block body %}
     <div class="space-y-24 py-24">
         <div class="container px-4 mx-auto space-y-16 pt-12">
