@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\NewsletterEmail;
+use App\Entity\Page;
 use App\Form\NewsletterType;
 use App\Repository\PostRepository;
 use App\Service\Status;
@@ -54,6 +55,16 @@ class HomepageController extends AbstractController
 
         return $this->render('contributors/index.html.twig', [
             'contributors' => $contributors,
+        ]);
+    }
+
+    #[Route('/{slug}', name: 'app_page', priority: -1)]
+    public function page(Page $page): Response
+    {
+        if ($page->getStatus() === Status::STATUS_PRIVATE && !$this->isGranted('ROLE_ADMIN')) throw $this->createNotFoundException();
+
+        return $this->render('page/index.html.twig', [
+            'page' => $page,
         ]);
     }
 

@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ page.title }}{{ parent() }}{% endblock %}
+
+{% block body %}
+    <div class="space-y-24 py-24">
+        <div class="container px-4 mx-auto space-y-16 pt-12">
+            {{ include('_components/title.html.twig', {
+                word_in_title: page.title,
+                keyword: 'page',
+            }) }}
+
+            <div class="antialiased text-summary text-white">
+                <div class="max-w-8xl mx-auto">
+                    <div class="col-span-2 w-full mx-auto space-y-4">
+                        <p class="text-justify text-xl">
+                            {{ page.content|raw }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -30,10 +30,6 @@ class Page
     #[Assert\NotBlank]
     private ?string $content;
 
-    #[ORM\ManyToMany(targetEntity: User::class)]
-    #[ORM\JoinColumn(nullable: false)]
-    private ?User $author;
-
     #[ORM\Column(type: "datetime_immutable")]
     private \DateTimeImmutable $createdAt;
 
@@ -45,6 +41,10 @@ class Page
 
     #[ORM\Column(type: "string", length: 255, unique: true)]
     private ?string $slug;
+
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?User $author = null;
 
     public function __construct()
     {
@@ -82,18 +82,6 @@ class Page
         return $this;
     }
 
-    public function getAuthor(): ?User
-    {
-        return $this->author;
-    }
-
-    public function setAuthor(?User $author): self
-    {
-        $this->author = $author;
-
-        return $this;
-    }
-
     public function getCreatedAt(): ?\DateTimeImmutable
     {
         return $this->createdAt;
@@ -104,7 +92,7 @@ class Page
         return $this->updatedAt;
     }
 
-    public function isStatus(): ?string
+    public function getStatus(): ?string
     {
         return $this->status;
     }
@@ -124,6 +112,18 @@ class Page
     public function setSlug(string $slug): self
     {
         $this->slug = $slug;
+
+        return $this;
+    }
+
+    public function getAuthor(): ?User
+    {
+        return $this->author;
+    }
+
+    public function setAuthor(?User $author): static
+    {
+        $this->author = $author;
 
         return $this;
     }
