@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% trans_default_domain "contributor" %}
+
+{% block title %}{{ 'seo.title'|trans }}{% endblock %}
+
+{% block body %}
+    <div class="space-y-24 py-24">
+        <div class="container px-4 mx-auto space-y-16 pt-12">
+            {{ include('_components/title.html.twig', {
+                word_in_title: 'word_in_title'|trans,
+            }) }}
+
+            <div class="max-w-8xl mx-auto flex justify-center">
+                <div class="flex flex-wrap gap-8 justify-center">
+                    {% for contributor in contributors %}
+                        <a href="{{ contributor.github }}"
+                           target="_blank"
+                           class="flex flex-col w-36 items-center"
+                        >
+                            <img src="{{ contributor.github ~ '.png' }}"
+                                 alt="{{ contributor.name }}"
+                                 loading="lazy"
+                                 class="h-24 w-24 rounded-full">
+                            <p class="light:text-sky-darker dark:text-white font-semibold pt-4">{{ contributor.name }}</p>
+                            <p class="text-gray-500 dark:text-gray-400">{{ contributor.location }}</p>
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

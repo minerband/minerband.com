@@ -26,11 +26,42 @@ class HomepageController extends AbstractController
         ]);
     }
 
+    #[Route('/contributors', name: 'app_contributors')]
+    public function contributors(): Response
+    {
+        $contributors = [
+            [
+                'github' => "https://github.com/Gumbraise",
+                'name' => "Gumbraise",
+                'location' => "Saint-Lô, France",
+            ],
+            [
+                'github' => "https://github.com/Makou46",
+                'name' => "Makou",
+                'location' => "Saint-Lô, France",
+            ],
+            [
+                'github' => "https://github.com/cubikean",
+                'name' => "Cubikean",
+                'location' => "Saint-Lô, France",
+            ],
+            [
+                'github' => "https://github.com/Phobetore",
+                'name' => "π-thagore",
+                'location' => "France",
+            ],
+        ];
+
+        return $this->render('contributors/index.html.twig', [
+            'contributors' => $contributors,
+        ]);
+    }
+
     #[Route('/newsletter', name: 'app_newsletter', methods: ['POST'])]
     public function newsletterFragment(
         Request                $request,
         EntityManagerInterface $entityManager,
-        TranslatorInterface   $translator,
+        TranslatorInterface    $translator,
     ): Response
     {
         $newsletterEmail = new NewsletterEmail();
@@ -44,24 +75,24 @@ class HomepageController extends AbstractController
                 try {
                     $entityManager->flush();
                 } catch (\Exception $e) {
-                    return new Response('<span class="text-red-600">'.Heroicons::get("x-circle", Heroicons::STYLE_OUTLINE, [
+                    return new Response('<span class="text-red-600">' . Heroicons::get("x-circle", Heroicons::STYLE_OUTLINE, [
                             "class" => "inline-block w-5 h-5",
                             "stroke" => "currentColor",
                             "fill" => "transparent",
-                        ]).$translator->trans('error_message', [], 'newsletter').'</span>', Response::HTTP_CONFLICT);
+                        ]) . $translator->trans('error_message', [], 'newsletter') . '</span>', Response::HTTP_CONFLICT);
                 }
 
-                return new Response('<span class="text-green-500">'.Heroicons::get("check-circle", Heroicons::STYLE_OUTLINE, [
+                return new Response('<span class="text-green-500">' . Heroicons::get("check-circle", Heroicons::STYLE_OUTLINE, [
                         "class" => "inline-block w-5 h-5",
                         "stroke" => "currentColor",
                         "fill" => "transparent",
-                    ]).$translator->trans('success_message', [], 'newsletter').'</span>', Response::HTTP_CREATED);
+                    ]) . $translator->trans('success_message', [], 'newsletter') . '</span>', Response::HTTP_CREATED);
             } else {
-                return new Response('<span class="text-red-600">'.Heroicons::get("x-circle", Heroicons::STYLE_OUTLINE, [
+                return new Response('<span class="text-red-600">' . Heroicons::get("x-circle", Heroicons::STYLE_OUTLINE, [
                         "class" => "inline-block w-5 h-5",
                         "stroke" => "currentColor",
                         "fill" => "transparent",
-                    ]).$translator->trans('error_message', [], 'newsletter').'</span>', Response::HTTP_BAD_REQUEST);
+                    ]) . $translator->trans('error_message', [], 'newsletter') . '</span>', Response::HTTP_BAD_REQUEST);
             }
         }
 
