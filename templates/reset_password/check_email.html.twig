@@ -1,11 +1,37 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Password Reset Email Sent{% endblock %}
+{% trans_default_domain "auth" %}
 
-{% block body %}
-    <p>
-        If an account matching your email exists, then an email was just sent that contains a link that you can use to reset your password.
-        This link will expire in {{ resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') }}.
-    </p>
-    <p>If you don't receive an email please check your spam folder or <a href="{{ path('app_forgot_password_request') }}">try again</a>.</p>
+{% block title %}{{ 'password_reset.seo.title'|trans }}{{ parent() }}{% endblock %}
+
+{% block base_body %}
+    <main
+            {{ stimulus_controller('aos') }}
+            class="p-6 md:p-12 space-y-20"
+    >
+        <div data-aos="fade-in"
+             class="w-full flex justify-start items-center">
+            <a href="{{ path('app_login') }}"
+               class="block bg-slate-900 hover:bg-slate-800 focus:bg-slate-900 py-2 px-6 rounded-xl text-sm shadow-lg">
+                {{ 'login.go_back'|trans }}
+            </a>
+        </div>
+        <div data-aos="zoom-in-down"
+             class="max-w-sm mx-auto space-y-12">
+            <div class="flex flex-col items-center gap-2">
+                <img src="{{ asset('assets/static/logo_minerband_2023.svg') }}"
+                     alt="minerband"
+                     class="w-16 h-16 mb-4">
+                <h1 class="text-2xl md:text-3xl text-center font-gilroy-bold">
+                    {{ 'password_reset.title'|trans }}
+                </h1>
+            </div>
+            <p>
+                {{ 'password_reset.mail_sent.first_paragraph'|trans({"%date%": resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') }) }}
+            </p>
+            <p>
+                {{ 'password_reset.mail_sent.second_paragraph'|trans }}
+            </p>
+        </div>
+    </main>
 {% endblock %}

@@ -7,6 +7,7 @@ login:
   subtitle: "No account ?"
   next: "Log in"
   forget_password: "Forgot password ?"
+  go_back: "Back to login"
 
 register:
   seo:
@@ -27,3 +28,15 @@ form:
   password_confirm: "Confirm password"
   password_confirm_placeholder: "Retype your password"
   cgu_checkbox: "Accept terms and conditions"
+
+password_reset:
+  seo:
+    title: "Reset my password"
+  title: "Reset my password"
+  subtitle: "Enter your e-mail address and we will send you a link to change your password"
+  next: "Reset"
+  success_message: "Your password has been changed successfully !"
+  error_message: "An error occured while changing your password. Please try again."
+  mail_sent:
+    first_paragraph: "If an account matching your email exists, then an email was just sent that contains a link that you can use to reset your password. This link will expire in %date%."
+    second_paragraph: "If you don't receive an email please check your spam folder or try again."

@@ -7,6 +7,7 @@ login:
   subtitle: "Pas de compte ?"
   next: "Se connecter"
   forget_password: "Mot de passe oublié ?"
+  go_back: "Retour à la connexion"
 
 register:
   seo:
@@ -27,3 +28,15 @@ form:
   password_confirm: "Confirmer le mot de passe"
   password_confirm_placeholder: "Retaper votre mot de passe"
   cgu_checkbox: "Accepter les termes et conditions"
+
+password_reset:
+  seo:
+    title: "Réinitialiser mon mot de passe"
+  title: "Réinitialiser mon mot de passe"
+  subtitle: "Entrez votre mail et on vous enverra un lien pour changer votre mot de passe"
+  next: "Réinitialiser"
+  success_message: "Votre mot de passe a été changé avec succès !"
+  error_message: "Une erreur est survenue lors du changement de votre mot de passe. Veuillez réessayer."
+  mail_sent:
+    first_paragraph: "Si un compte correspondant à votre adresse mail existe, alors un mail vient d'être envoyé contenant un lien que vous pouvez utiliser pour réinitialiser votre mot de passe. Ce lien expirera dans %date%."
+    second_paragraph: "Si vous ne recevez pas de mail, vérifiez votre dossier spam ou réessayez."
