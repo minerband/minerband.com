@@ -6,30 +6,6 @@
     background-color: #16a34a1a;
     background-image: linear-gradient(135deg,#16a34a80 10%,transparent 0,transparent 50%,#16a34a80 0,#16a34a80 60%,transparent 0,transparent);
     background-size: 7.07px 7.07px;
-}
-
-.go-up, .article a {
-    text-decoration: none;
-    position: relative;
-    z-index: 1;
-}
-
-.go-up:after, .article a:after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    top: 60%;
-    left: -0.1em;
-    right: -0.1em;
-    bottom: 0;
-    transition: top 200ms cubic-bezier(0, 0.8, 0.13, 1);
-    background-color: #4F46E5
-}
-
-.go-up:hover:after, .article a:hover:after {
-    top: 0;
-}
-
 .v-enter-active,
 .v-leave-active {
     transition: opacity .3s ease;

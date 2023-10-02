@@ -11,60 +11,53 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class ContactType extends AbstractType
 {
+
+    public function __construct(
+        private readonly TranslatorInterface $translator,
+    )
+    {
+    }
+
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('fullname', TextType::class, array(
-                'label' => 'Nom / Prénom',
+            ->add('fullname', TextType::class, [
                 'required' => true,
-                'attr' => array(
-                    'id' => 'name',
-                    'class' => 'w-full bg-white bg-opacity-10 rounded border border-gray-300 focus:border-white focus:bg-opacity-70 text-base outline-none text-gray-300 focus:text-gray-900 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out',
-                )
-            ))
-            ->add('email', EmailType::class, array(
-                'label' => 'Email',
+            ])
+            ->add('email', EmailType::class, [
                 'required' => true,
-                'attr' => array(
-                    'class' => 'w-full bg-white bg-opacity-10 rounded border border-gray-300 focus:border-white focus:bg-opacity-70 text-base outline-none text-gray-300 focus:text-gray-900 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out',
-                )
-            ))
-            ->add('subject', ChoiceType::class, array(
-                'label' => 'Sujet',
+            ])
+            ->add('subject', ChoiceType::class, [
                 'required' => true,
-                'attr' => array(
-                    'class' => 'w-full bg-white bg-opacity-10 rounded border border-gray-300 focus:border-white focus:bg-opacity-70 text-base outline-none text-gray-300 focus:text-gray-900 p-3 leading-8 transition-colors duration-200 ease-in-out',
-                ),
                 'choices' => [
-                    'J\'ai une demande' => 2,
-                    'J\'ai un problème' => 3,
-                    'Je souhaite collaborer' => 4,
-                    'Je souhaite contribuer au développement de minerband' => 5,
-                    'Autre' => 1,
+                    $this->trans('form.choices.i_have_a_request') => 'i_have_a_request',
+                    $this->trans('form.choices.i_have_an_issue') => 'i_have_an_issue',
+                    $this->trans('form.choices.i_wanna_collaborate') => 'i_wanna_collaborate',
+                    $this->trans('form.choices.i_wanna_dev_minerband') => 'i_wanna_dev_minerband',
+                    $this->trans('form.choices.other') => 'other',
                 ],
-            ))
-            ->add('message', TextareaType::class, array(
-                'label' => 'Message',
+            ])
+            ->add('message', TextareaType::class, [
                 'required' => true,
-                'attr' => array(
-                    'class' => 'w-full bg-white bg-opacity-10 rounded border border-gray-300 focus:border-white focus:bg-opacity-70 text-base outline-none text-gray-300 focus:text-gray-900 py-1 px-3 resize-y leading-6 h-36 transition-colors duration-200 ease-in-out',
-                )
-            ))
+            ])
             ->add('captcha', Recaptcha3Type::class, [
                 'constraints' => new Recaptcha3(),
                 'action_name' => 'contact',
                 'locale' => 'fr',
-            ]);
-        ;
+            ]);;
     }
 
     public function configureOptions(OptionsResolver $resolver): void
     {
-        $resolver->setDefaults([
-            // Configure your form options here
-        ]);
+        $resolver->setDefaults([]);
+    }
+
+    private function trans($message): string
+    {
+        return $this->translator->trans($message, [], 'contact');
     }
 }

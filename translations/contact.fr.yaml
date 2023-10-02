@@ -1,0 +1,26 @@
+seo:
+  title: "Contactez l'équipe de minerband"
+  description: "Contactez-nous facilement et rapidement. Remplissez notre formulaire de contact en ligne pour poser vos questions, faire des commentaires ou demander de l'assistance. Nous sommes là pour vous aider !"
+before_title: "Formulaire de"
+word_in_title: "Contact"
+after_title: ""
+sub_title: "Nous tenons compte de tous les messages que vous nous envoyez !"
+
+form:
+  success_message: "Votre message a bien été envoyé. Nous vous répondrons dans les plus brefs délais."
+  error_message: "Une erreur est survenue lors de l'envoi de votre message. Veuillez réessayer plus tard."
+  next: "Envoyer le message"
+  fullname: "Nom / Prénom"
+  fullname_placeholder: "Votre prénom et nom"
+  email: "Email"
+  email_placeholder: "Votre adresse mail"
+  subject: "Sujet"
+  subject_placeholder: ""
+  message: "Message"
+  message_placeholder: "Votre message"
+  choices:
+    i_have_a_request: "J'ai une demande"
+    i_have_an_issue: "J'ai un problème"
+    i_wanna_collaborate: "Je souhaite collaborer"
+    i_wanna_dev_minerband: "Je souhaite contribuer au développement de minerband"
+    other: "Autre"
