@@ -86,6 +86,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         return $this->id;
     }
+
     public function getUsername(): string
     {
         return (string)$this->username;
@@ -97,10 +98,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
         return $this;
     }
+
     public function getUserIdentifier(): string
     {
         return (string)$this->username;
     }
+
     public function getRoles(): array
     {
         $roles = $this->roles;
@@ -238,19 +241,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         return $this->createdAt;
     }
-    public function getCreatedAtAgo(): string
-    {
-        return Carbon::instance($this->getCreatedAt())->diffForHumans();
-    }
 
     public function getUpdatedAt(): ?\DateTimeImmutable
     {
         return $this->updatedAt;
-    }
-
-    public function getUpdatedAtAgo(): string
-    {
-        return Carbon::instance($this->getUpdatedAt())->diffForHumans();
     }
 
     public function getLastConnexionAt(): ?\DateTimeImmutable
@@ -258,9 +252,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->lastConnexionAt;
     }
 
-    public function getLastConnexionAtAgo(): string
+
+    public function setLastConnexionAt(\DateTimeImmutable $lastConnexionAt): self
     {
-        return Carbon::instance($this->getLastConnexionAt())->diffForHumans();
+        $this->lastConnexionAt = $lastConnexionAt;
+
+        return $this;
     }
 
     /**
