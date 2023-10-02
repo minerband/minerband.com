@@ -68,58 +68,11 @@
                     </div>
                 </div>
                 <div class="md:col-span-3 space-y-4">
-                    <div class="rounded-xl p-4 md:p-8 space-y-4 bg-slate-900">
-                        <h2 class="text-white capitalize w-full text-xl md:text-2xl font-bold leading-tight">
-                            {{ 'hardware_benchmarks'|trans({"%name%": hardware.name}, 'benchmark') }}
-                        </h2>
-
-                        <div class="h-0.5 mx-auto w-full bg-slate-700"></div>
-
-                        <div class="relative space-y-4">
-                            <div class="overflow-x-auto relative rounded-lg">
-                                <table class="table-auto w-full text-sm text-left text-gray-400">
-                                    <thead class="text-xs uppercase bg-gray-700 text-gray-400">
-                                    <tr>
-                                        <th scope="col" class="px-6 py-3">
-                                            ID
-                                        </th>
-                                        <th scope="col" class="px-6 py-3">
-                                            {{ 'average_hashrate'|trans({}, 'messages') }}
-                                        </th>
-                                        <th scope="col" class="px-6 py-3">
-                                            {{ 'date'|trans({}, 'messages') }}
-                                        </th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    {% for benchmark in hardware.benchmarks %}
-                                        <tr class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
-                                            <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">
-                                                <a href="{{ path('app_benchmark', {id: benchmark.id}) }}"
-                                                   class="hover:underline">
-                                                    <h3>#{{ benchmark.id }}</h3>
-                                                </a>
-                                            </th>
-                                            <td class="px-6 py-4">
-                                                {{ benchmark.hash }}
-                                            </td>
-                                            <td class="px-6 py-4">
-                                                {{ benchmark.createdAt|date('d/m/Y H:i') }}
-                                            </td>
-                                        </tr>
-                                    {% else %}
-                                        <tr class="bg-gray-800 border-gray-700 hover:bg-gray-600 text-center">
-                                            <th scope="row" colspan="6"
-                                                class="px-6 py-4 font-medium text-white whitespace-nowrap">
-                                                <h3>{{ 'noFound'|trans({}, 'benchmark') }}</h3>
-                                            </th>
-                                        </tr>
-                                    {% endfor %}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
+                    {{ include('_components/benchmark/benchmark-table.html.twig', {
+                        title: 'hardware_benchmarks',
+                        title_element: hardware.name,
+                        benchmarks: hardware.benchmarks,
+                    }) }}
                 </div>
             </div>
         </div>

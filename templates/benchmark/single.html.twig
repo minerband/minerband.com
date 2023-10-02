@@ -12,27 +12,9 @@
 
             <div class="w-full grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-4">
                 <div class="col-span-1 order-2 md:order-first">
-                    <div class="rounded-xl bg-slate-900 p-4 space-y-4">
-                        <img src="{{ benchmark.user.avatarUrl }}"
-                             alt="{{ benchmark.user.username }}"
-                             class="rounded-full">
-                        <p class="text-center text-xl md:text-2xl font-bold leading-tight">{{ benchmark.user.username }}</p>
-                        <p class="text-center text-md">{{ benchmark.user.biography }}</p>
-                        <div class="w-full py-2">
-                            <div class="h-0.5 mx-auto w-full bg-minerband-blue-600"></div>
-                        </div>
-                        <div>
-                            <p>
-                                <span class="font-bold">
-                                    {{ 'register_since'|trans({}, 'user') }} :
-                                </span>{{ benchmark.user.createdAt|dateHR(getLocale(app.request.locale)) }}</p>
-                            <p>
-                                <span class="font-bold">
-                                    {{ 'benchmark_count'|trans({}, 'messages') }} :
-                                </span>{{ benchmark.user.benchmarks.count }}
-                            </p>
-                        </div>
-                    </div>
+                    {{ include('_components/user/sidebar.html.twig', {
+                        user: benchmark.user,
+                    }) }}
                 </div>
                 <div class="md:col-span-2 space-y-4">
                     <div class="rounded-xl p-4 md:p-8 space-y-4 bg-slate-900">

@@ -1,5 +1,6 @@
 keyword: "benchmarks"
 hardware_benchmarks: "Derniers benchmarks avec %name%"
+user_benchmarks: "Derniers benchmarks de %name%"
 noFound: "Aucun benchmark trouvé"
 
 results: "Résultats"

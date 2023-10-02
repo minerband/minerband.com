@@ -1,0 +1,32 @@
+{% trans_default_domain "user" %}
+
+<div class="rounded-xl bg-slate-900 p-4 space-y-4">
+    <img src="{{ user.avatarUrl }}"
+         alt="{{ user.username }}"
+         class="rounded-full w-full aspect-square">
+    <p class="text-center text-xl md:text-2xl font-bold leading-tight">{{ user.username }}</p>
+    <p class="text-center text-md">{{ user.biography }}</p>
+    <div class="w-full py-2">
+        <div class="h-0.5 mx-auto w-full bg-minerband-blue-600"></div>
+    </div>
+    <div>
+        <p>
+            <span class="font-bold">
+                {{ 'register_since'|trans }}
+            </span>
+            {{ user.createdAt|dateHR(getLocale(app.request.locale)) }}
+        </p>
+        <p>
+            <span class="font-bold">
+                {{ 'last_login_at'|trans }}
+            </span>
+            {{ user.createdAt|dateHR(getLocale(app.request.locale)) }}
+        </p>
+        <p>
+            <span class="font-bold">
+                {{ 'benchmark_count'|trans({}, 'messages') }} :
+            </span>
+            {{ user.benchmarks.count }}
+        </p>
+    </div>
+</div>

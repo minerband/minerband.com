@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% trans_default_domain "user" %}
+
+{% block title %}{{ 'seo.title'|trans({'%user%': user.username}) }}{{ parent() }}{% endblock %}
+
+{% block body %}
+    <div class="space-y-24 py-24">
+        <div class="container px-4 mx-auto space-y-16 pt-12">
+            {{ include('_components/title.html.twig', {
+                word_in_title: user.username,
+                keyword: 'keyword'|trans,
+            }) }}
+
+            <div class="w-full grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-4">
+                <div class="col-span-1">
+                    {{ include('_components/user/sidebar.html.twig') }}
+                </div>
+
+                <div class="col-span-3">
+                    {{ include('_components/benchmark/benchmark-table.html.twig', {
+                        title: 'user_benchmarks',
+                        title_element: user.username,
+                        benchmarks: user.benchmarks,
+                    }) }}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

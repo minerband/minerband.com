@@ -1,1 +1,6 @@
+seo:
+  title: "Profile of %user%"
+  description: "Come and discover the latest benchmarks of %user%'s machines on minerband!"
 register_since: "Member since"
+last_login_at: "Last login"
+keyword: "profile"
