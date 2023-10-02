@@ -10,8 +10,52 @@
         title: block('title'),
         description: block('description'),
         page_type: 'article',
+        authors: post.authors,
+        categories: post.categories,
         image: vich_uploader_asset(post, 'imageFile')|default(asset('assets/static/logo_minerband_2023.svg')),
     }) }}
+{% endblock %}
+
+{% block schema %}
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            "headline": "{{ post.title }}",
+                "description": "{{ post.shortContent }}",
+                "url": "{{ url('app_blog_article', {slug: post.slug}) }}",
+                "datePublished": "{{ post.createdAt|date('c') }}",
+                "dateModified": "{{ post.updatedAt|date('c') }}",
+        {% for author in post.authors %}
+        "author": {
+            "@type": "Person",
+            "name": "{{ author.username }}",
+                    "url": "{{ url('app_profile', {username : author.username}) }}",
+                    "description": "{{ author.getTextBiography }}",
+                    "image": "{{ author.avatarUrl }}"
+                },
+        {% endfor %}
+        "publisher": {
+            "@type": "Organization",
+            "name": "{{ site.site_name }}",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "{{ app.request.schemeAndHttpHost ~ asset('assets/static/logo_minerband_2023.svg') }}"
+                    }
+                },
+                "image": {
+                    "@type": "ImageObject",
+                    "url": "{{ vich_uploader_asset(post, 'imageFile')|imagine_filter('article') }}",
+                    "height": 600,
+                    "width": 800
+                },
+                "mainEntityOfPage": {
+                    "@type": "WebPage",
+                    "@id": "{{ url('app_blog_article', {slug: post.slug}) }}"
+                }
+            }
+    </script>
 {% endblock %}
 
 {% block body %}

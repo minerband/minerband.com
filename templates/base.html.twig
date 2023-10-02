@@ -40,6 +40,13 @@
 
 {% block javascripts %}
     {{ encore_entry_script_tags('app') }}
+
+    {% block schema %}
+        {{ include('_seo/_schema.html.twig', {
+            title: block('title'),
+            description: block('description'),
+        }) }}
+    {% endblock %}
 {% endblock %}
 </body>
 </html>
