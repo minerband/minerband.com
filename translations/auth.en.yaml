@@ -27,5 +27,3 @@ form:
   password_confirm: "Confirm password"
   password_confirm_placeholder: "Retype your password"
   cgu_checkbox: "Accept terms and conditions"
-
-go_back: "Back to minerband"
