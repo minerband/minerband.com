@@ -1,6 +1,5 @@
 const Encore = require('@symfony/webpack-encore');
 
-const {PurgeCssPlugin} = require('purgecss-webpack-plugin');
 const glob = require('glob-all');
 const path = require('path');
 
@@ -64,12 +63,10 @@ Encore
     // enables Sass/SCSS support
     .enableSassLoader()
 
+    .enablePostCssLoader()
+
     .enableVueLoader()
-    .enablePostCssLoader((options) => {
-        options.postcssOptions = {
-            config: './postcss.config.js'
-        }
-    })
+
     .addAliases({
         '@': path.resolve(__dirname, 'assets'),
     })
@@ -87,20 +84,5 @@ Encore
 // uncomment if you're having problems with a jQuery plugin
 //.autoProvidejQuery()
 ;
-
-if (Encore.isProduction()) {
-    Encore.addPlugin(new PurgeCssPlugin({
-        paths: glob.sync([
-            path.join(__dirname, 'templates/**/*.html.twig'),
-            path.join(__dirname, 'templates/**/**/*.html.twig'),
-            path.join(__dirname, 'assets/vue/**/*.vue'),
-            path.join(__dirname, 'assets/vue/**/**/*.vue'),
-        ]),
-        content: ["**/*.twig", "**/*.vue"],
-        defaultExtractor: (content) => {
-            return content.match(/[\w-/:]+(?<!:)/g) || [];
-        }
-    }))
-}
 
 module.exports = Encore.getWebpackConfig();
