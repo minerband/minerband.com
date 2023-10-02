@@ -3,6 +3,16 @@
 {% trans_default_domain "blog" %}
 
 {% block title %}{{ post.title }}{{ parent() }}{% endblock %}
+{% block description %}{{ post.shortContent }}{% endblock %}
+
+{% block meta %}
+    {{ include('_seo/_meta-default.html.twig', {
+        title: block('title'),
+        description: block('description'),
+        page_type: 'article',
+        image: vich_uploader_asset(post, 'imageFile')|default(asset('assets/static/logo_minerband_2023.svg')),
+    }) }}
+{% endblock %}
 
 {% block body %}
     <div class="space-y-24 py-24">

@@ -3,6 +3,15 @@
 {% trans_default_domain "calculator" %}
 
 {% block title %}{{ 'seo.title'|trans }}{{ parent() }}{% endblock %}
+{% block description %}{{ 'seo.description'|trans }}{% endblock %}
+
+{% block meta %}
+    {{ include('_seo/_meta-default.html.twig', {
+        title: block('title'),
+        description: block('description'),
+        page_type: 'minerband:app',
+    }) }}
+{% endblock %}
 
 {% block body %}
     <div class="space-y-24 py-24">

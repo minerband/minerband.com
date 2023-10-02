@@ -2,6 +2,17 @@
 
 {% trans_default_domain "benchmark" %}
 
+{% block title %}Benchmark : {{ benchmark.id }}{{ parent() }}{% endblock %}
+{% block description %}{{ 'social_network_message'|trans({'%name%': benchmark.user.username}) }}{% endblock %}
+
+{% block meta %}
+    {{ include('_seo/_meta-default.html.twig', {
+        title: block('title'),
+        description: block('description'),
+        page_type: 'minerband:benchmark',
+    }) }}
+{% endblock %}
+
 {% block body %}
     <div class="space-y-24 py-24">
         <div class="container px-4 mx-auto space-y-16 pt-12">
@@ -163,8 +174,3 @@
         </div>
     </div>
 {% endblock %}
-
-{% block title %}
-    {{ benchmark.id }}{{ parent() }}
-{% endblock %}
-

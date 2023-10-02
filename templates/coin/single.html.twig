@@ -2,6 +2,18 @@
 
 {% trans_default_domain "coin" %}
 
+{% block title %}{{ coin.name }}{{ parent() }}{% endblock %}
+{% block description %}{{ 'seo.description'|trans }}{% endblock %}
+
+{% block meta %}
+    {{ include('_seo/_meta-default.html.twig', {
+        title: block('title'),
+        description: block('description'),
+        page_type: 'minerband:coin',
+        image: vich_uploader_asset(coin, 'logoFile')|default(asset('assets/static/logo_minerband_2023.svg')),
+    }) }}
+{% endblock %}
+
 {% block body %}
     <div class="space-y-24 py-24">
         <div class="container px-4 mx-auto space-y-16 pt-12">
@@ -56,7 +68,4 @@
     </div>
 {% endblock %}
 
-{% block title %}
-    {{ coin.name }}{{ parent() }}
-{% endblock %}
 
