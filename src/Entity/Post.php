@@ -33,12 +33,12 @@ class Post
     private ?string $content;
 
     #[ORM\ManyToMany(targetEntity: Category::class, inversedBy: "posts")]
-    private Collection $category;
+    private Collection $categories;
 
     #[ORM\ManyToMany(targetEntity: User::class, inversedBy: "posts")]
     #[ORM\JoinColumn(nullable: false)]
     #[Assert\NotBlank]
-    private Collection $author;
+    private Collection $authors;
 
     #[ORM\Column(type: "datetime_immutable")]
     private \DateTimeImmutable $createdAt;
@@ -67,8 +67,8 @@ class Post
 
     public function __construct()
     {
-        $this->author = new ArrayCollection();
-        $this->category = new ArrayCollection();
+        $this->authors = new ArrayCollection();
+        $this->categories = new ArrayCollection();
         $this->status = Status::STATUS_PENDING;
 
         $this->createdAt = new \DateTimeImmutable();
@@ -123,15 +123,15 @@ class Post
     /**
      * @return Collection<int, Category>
      */
-    public function getCategory(): Collection
+    public function getCategories(): Collection
     {
-        return $this->category;
+        return $this->categories;
     }
 
     public function addCategory(Category $category): self
     {
-        if (!$this->category->contains($category)) {
-            $this->category[] = $category;
+        if (!$this->categories->contains($category)) {
+            $this->categories[] = $category;
         }
 
         return $this;
@@ -139,7 +139,7 @@ class Post
 
     public function removeCategory(Category $category): self
     {
-        $this->category->removeElement($category);
+        $this->categories->removeElement($category);
 
         return $this;
     }
@@ -147,15 +147,15 @@ class Post
     /**
      * @return Collection<int, User>
      */
-    public function getAuthor(): Collection
+    public function getAuthors(): Collection
     {
-        return $this->author;
+        return $this->authors;
     }
 
     public function addAuthor(User $author): self
     {
-        if (!$this->author->contains($author)) {
-            $this->author[] = $author;
+        if (!$this->authors->contains($author)) {
+            $this->authors[] = $author;
         }
 
         return $this;
@@ -163,7 +163,7 @@ class Post
 
     public function removeAuthor(User $author): self
     {
-        $this->author->removeElement($author);
+        $this->authors->removeElement($author);
 
         return $this;
     }

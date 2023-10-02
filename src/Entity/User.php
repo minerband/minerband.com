@@ -41,7 +41,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[Assert\Length(min: 8, minMessage: "Votre mot de passe doit faire {{ limit }} caractères minimum")]
     private string $password;
 
-    #[ORM\ManyToMany(targetEntity: Post::class, mappedBy: "author")]
+    #[ORM\ManyToMany(targetEntity: Post::class, mappedBy: "authors")]
     private Collection $posts;
 
     #[ORM\Column(type: "boolean")]

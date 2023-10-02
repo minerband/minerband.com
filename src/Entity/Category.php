@@ -32,7 +32,7 @@ class Category
     #[ORM\Column(type: "datetime_immutable")]
     private \DateTimeImmutable $updatedAt;
 
-    #[ORM\ManyToMany(targetEntity: Post::class, inversedBy: "category")]
+    #[ORM\ManyToMany(targetEntity: Post::class, inversedBy: "categories")]
     private Collection $posts;
 
     public function __toString()
