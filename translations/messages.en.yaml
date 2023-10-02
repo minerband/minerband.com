@@ -86,3 +86,6 @@ all_rights_reserved: "All rights reserved"
 # Footer
 
 go_back: "Back to minerband"
+support_contact: "Contact support"
+not_found: "Page not found"
+not_found_message: "The page you are looking for does not exist."

@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ parent() }}{% endblock %}
+
+{% block body %}
+    <div class="container px-4 mx-auto flex flex-wrap flex-col md:flex-row items-center py-24 md:py-48">
+        <div class="m-auto">
+            <p class="text-5xl text-minerband-blue-500 font-grandis-bold">{{ exception.getStatusCode }}</p>
+            <h1 class="text-6xl">{{ 'not_found'|trans }}</h1>
+            <p class="mt-4 text-gray-200 text-lg">{{ 'not_found_message'|trans }}</p>
+            <div class="flex flex-col md:flex-row gap-4 pt-8">
+                <a href="{{ path('app_homepage') }}"
+                   class="w-full md:w-auto self-center items-baseline block rounded-md bg-gradient-to-br from-minerband-blue-400 to-minerband-blue-600 hover:from-minerband-blue-500 hover:to-minerband-blue-700 focus:from-minerband-blue-600 focus:to-minerband-blue-800 text-white font-bold py-4 px-8">
+                    {{ 'go_back'|trans }}
+                </a>
+                <a href="{{ path('app_contact') }}"
+                   class="w-full md:w-auto self-center items-baseline block rounded-md border-2 border-minerband-blue-700 hover:bg-minerband-blue-700/20 focus:bg-minerband-blue-700/40 text-white font-bold py-4 px-8">
+                    {{ 'support_contact'|trans }}
+                </a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

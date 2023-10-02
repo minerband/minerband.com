@@ -86,3 +86,6 @@ all_rights_reserved: "Tous droits réservés"
 # Footer
 
 go_back: "Retourner sur minerband"
+support_contact: "Contacter le support"
+not_found: "Page introuvable"
+not_found_message: "Vérifiez l'URL et réessayez"
