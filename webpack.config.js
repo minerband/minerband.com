@@ -1,6 +1,6 @@
 const Encore = require('@symfony/webpack-encore');
 
-const PurgeCssPlugin = require('purgecss-webpack-plugin');
+const {PurgeCssPlugin} = require('purgecss-webpack-plugin');
 const glob = require('glob-all');
 const path = require('path');
 
