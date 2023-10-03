@@ -20,8 +20,11 @@ class CategoryCrudController extends AbstractCrudController
         return [
             TextField::new('title'),
             TextEditorField::new('description'),
-            DateTimeField::new('created_at')->hideOnForm(),
-            DateTimeField::new('updated_at')->hideOnForm(),
+            DateTimeField::new('createdAt')
+                ->hideOnIndex()
+                ->hideWhenCreating(),
+            DateTimeField::new('updatedAt')
+                ->hideOnForm(),
         ];
     }
 }
