@@ -6,12 +6,10 @@ use App\Entity\Page;
 use App\Service\Status;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\SlugField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
 class PageCrudController extends AbstractCrudController
@@ -40,10 +38,12 @@ class PageCrudController extends AbstractCrudController
             SlugField::new('slug')
                 ->setTargetFieldName('title')
                 ->hideOnIndex(),
-            DateTimeField::new('created_at')
-                ->hideOnForm(),
-            DateTimeField::new('updated_at')
-                ->hideOnForm(),
+            DateTimeField::new('createdAt')
+                ->hideOnIndex()
+                ->hideWhenCreating(),
+            DateTimeField::new('updatedAt')
+                ->hideOnIndex()
+                ->hideWhenCreating(),
         ];
     }
 }
