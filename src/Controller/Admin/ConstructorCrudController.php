@@ -4,7 +4,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\Constructor;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
-use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ImageField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\SlugField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
@@ -22,13 +22,22 @@ class ConstructorCrudController extends AbstractCrudController
 
     public function configureFields(string $pageName): iterable
     {
-        $imageFile = TextareaField::new('imageFile')->setFormType(VichImageType::class)->setLabel('Miniature');
-        $image = ImageField::new('imageName')->setBasePath('/images/default');
+        $imageFile = TextareaField::new('logoFile')
+            ->setFormType(VichImageType::class)
+            ->setLabel('Miniature');
+        $image = ImageField::new('logoName')
+            ->setBasePath('/images/constructors');
 
         $fields = [
             TextField::new('name'),
-            TextEditorField::new('description'),
-            SlugField::new('slug')->setTargetFieldName('name'),
+            TextEditorField::new('description')
+                ->hideOnIndex(),
+            SlugField::new('slug')
+                ->setTargetFieldName('name')
+                ->hideOnIndex(),
+            DateTimeField::new('createdAt')
+                ->hideOnIndex()
+                ->hideWhenCreating(),
         ];
 
         if ($pageName == Crud::PAGE_INDEX || $pageName == Crud::PAGE_DETAIL) {
