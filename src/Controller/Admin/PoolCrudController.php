@@ -22,10 +22,10 @@ class PoolCrudController extends AbstractCrudController
 
     public function configureFields(string $pageName): iterable
     {
-        $imageFile = TextareaField::new('imageFile')
+        $imageFile = TextareaField::new('logoFile')
             ->setFormType(VichImageType::class)
             ->setLabel('Miniature');
-        $image = ImageField::new('imageName')
+        $image = ImageField::new('logoName')
             ->setBasePath('/images/pools');
 
         $fields = [
