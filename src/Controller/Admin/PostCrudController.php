@@ -26,14 +26,21 @@ class PostCrudController extends AbstractCrudController
 
     public function configureFields(string $pageName): iterable
     {
-        $imageFile = TextareaField::new('imageFile')->setFormType(VichImageType::class)->setLabel('Miniature');
-        $image = ImageField::new('imageName')->setBasePath('/images/posts');
+        $imageFile = TextareaField::new('imageFile')
+            ->setFormType(VichImageType::class)
+            ->setLabel('Miniature');
+        $image = ImageField::new('imageName')
+            ->setBasePath('/images/posts');
 
         $fields = [
             TextField::new('title'),
-            TextEditorField::new('content')->hideOnIndex()->setFormType(CKEditorType::class),
-            AssociationField::new('categories'),
-            AssociationField::new('authors'),
+            TextEditorField::new('content')
+                ->hideOnIndex()
+                ->setFormType(CKEditorType::class),
+            AssociationField::new('categories')
+                ->hideOnIndex(),
+            AssociationField::new('authors')
+                ->hideOnIndex(),
             ChoiceField::new('status')
                 ->setChoices([
                     'Publié' => Status::STATUS_PUBLISHED,
@@ -43,7 +50,10 @@ class PostCrudController extends AbstractCrudController
                 ->renderExpanded()
                 ->allowMultipleChoices(false)
                 ->setValue(Status::STATUS_PENDING),
-            SlugField::new('slug')->setTargetFieldName('title'),
+            SlugField::new('slug')
+                ->setTargetFieldName('title'),
+            DateTimeField::new('createdAt')
+                ->hideOnForm(),
         ];
 
         if ($pageName == Crud::PAGE_INDEX || $pageName == Crud::PAGE_DETAIL) {
