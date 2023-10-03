@@ -5,12 +5,12 @@ namespace App\Controller\Admin;
 use App\Entity\Brand;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ImageField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\SlugField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
-use EasyCorp\Bundle\EasyAdminBundle\Form\Type\TextEditorType;
 use Vich\UploaderBundle\Form\Type\VichImageType;
 
 class BrandCrudController extends AbstractCrudController
@@ -22,13 +22,21 @@ class BrandCrudController extends AbstractCrudController
 
     public function configureFields(string $pageName): iterable
     {
-        $imageFile = TextareaField::new('logoFile')->setFormType(VichImageType::class)->setLabel('Miniature');
-        $image = ImageField::new('logoName')->setBasePath('/images/brands');
+        $imageFile = TextareaField::new('logoFile')
+            ->setFormType(VichImageType::class)
+            ->setLabel('Miniature');
+        $image = ImageField::new('logoName')
+            ->setBasePath('/images/brands');
 
         $fields = [
             TextField::new('name'),
-            TextEditorField::new('description'),
-            SlugField::new('slug')->setTargetFieldName('name'),
+            TextEditorField::new('description')
+                ->hideOnIndex(),
+            SlugField::new('slug')
+                ->setTargetFieldName('name'),
+            DateTimeField::new('createdAt')
+                ->hideOnIndex()
+                ->hideWhenCreating(),
         ];
 
         if ($pageName == Crud::PAGE_INDEX || $pageName == Crud::PAGE_DETAIL) {
