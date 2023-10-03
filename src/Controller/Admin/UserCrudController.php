@@ -23,13 +23,18 @@ class UserCrudController extends AbstractCrudController
         return [
             TextField::new('username'),
             EmailField::new('email'),
-            TextField::new('password'),
+            TextField::new('password')
+                ->onlyWhenCreating(),
             ArrayField::new('roles'),
-            BooleanField::new('is_verified'),
-            TextEditorField::new('biography'),
-            DateTimeField::new('createdAt')->hideOnForm(),
-            DateTimeField::new('updatedAt')->hideOnForm(),
-            DateTimeField::new('lastConnexionAt')->hideOnForm(),
+            BooleanField::new('isVerified'),
+            TextEditorField::new('biography')
+                ->hideOnIndex(),
+            DateTimeField::new('createdAt')
+                ->hideOnIndex(),
+            DateTimeField::new('updatedAt')
+                ->hideOnIndex(),
+            DateTimeField::new('lastConnexionAt')
+                ->hideOnForm(),
         ];
     }
 }
