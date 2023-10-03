@@ -4,8 +4,6 @@ namespace App\Controller\Admin;
 
 use App\Entity\Benchmark;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
@@ -21,12 +19,15 @@ class BenchmarkCrudController extends AbstractCrudController
     public function configureFields(string $pageName): iterable
     {
         return [
+            IdField::new('id')
+                ->onlyOnDetail(),
             AssociationField::new('user'),
             IntegerField::new('hash'),
-            AssociationField::new('hardware'),
+            AssociationField::new('hardwares'),
             AssociationField::new('coin'),
             AssociationField::new('pool'),
-            DateTimeField::new('createdAt')->hideOnForm(),
+            DateTimeField::new('createdAt')
+                ->hideWhenCreating(),
         ];
     }
 }
