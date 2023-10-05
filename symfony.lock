@@ -400,9 +400,6 @@
             "./config/packages/uid.yaml"
         ]
     },
-    "symfony/ux-chartjs": {
-        "version": "v2.11.1"
-    },
     "symfony/ux-translator": {
         "version": "2.12",
         "recipe": {
