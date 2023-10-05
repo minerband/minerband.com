@@ -6,13 +6,7 @@ framework:
 
   disallow_search_engine_index: false
 
-  http_cache:
-    enabled: true
-    # See https://symfony.com/doc/current/reference/configuration/framework.html#http-cache
-    #etag: true
-    #max_age: 0
-    #shared_max_age: null
-    #vary: { accept_encoding: false }
+  http_cache: true
 
   # Enables session support. Note that the session will ONLY be started if you read or write from it.
   # Remove or comment this section to explicitly disable session support.
