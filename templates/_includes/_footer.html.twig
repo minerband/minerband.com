@@ -10,112 +10,120 @@
             </div>
             <div class="sm:flex sm:flex-wrap sm:-mx-4 md:py-4 space-y-8 xl:space-y-0">
                 <div class="px-4 sm:w-1/2 md:w-1/4 xl:w-1/6">
-                    <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">{{ site.site_name }}</h4>
+                    <h3 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">{{ site.site_name }}</h3>
                     <ul class="list-none footer-links border-b border-solid border-transparent font-light text-gray-300">
                         <li class="mb-2">
-                            <a href="{{ asset('files/minerband-branding-2022.pdf') }}" target="_blank"
-                               download>{{ 'branding'|trans }}</a>
+                            <h4><a href="{{ asset('files/minerband-branding-2022.pdf') }}" target="_blank"
+                                   download>{{ 'branding'|trans }}</a></h4>
                         </li>
                         <li class="mb-2">
                             {% if is_granted('IS_AUTHENTICATED') %}
-                                <a href="{{ path('app_profile', {username:app.user.username}) }}">{{ 'profile'|trans }}</a>/
-                                <a href="{{ path('app_logout') }}">{{ 'logout'|trans }}</a>
+                                <h4>
+                                    <a href="{{ path('app_profile', {username:app.user.username}) }}">{{ 'profile'|trans }}</a>
+                                </h4>/
+                                <h4><a href="{{ path('app_logout') }}">{{ 'logout'|trans }}</a></h4>
                             {% else %}
-                                <a href="{{ path('app_login') }}">{{ 'login'|trans }}</a>/
-                                <a href="{{ path('app_register') }}">{{ 'register'|trans }}</a>
+                                <h4><a href="{{ path('app_login') }}">{{ 'login'|trans }}</a></h4>/
+                                <h4><a href="{{ path('app_register') }}">{{ 'register'|trans }}</a></h4>
                             {% endif %}
                         </li>
                         <li class="mb-2">
-                            <a href="https://status.minerband.com/" target="_blank"
-                               rel="nofollow">{{ 'server_status'|trans }}</a>
+                            <h4><a href="https://status.minerband.com/" target="_blank"
+                                   rel="nofollow">{{ 'server_status'|trans }}</a></h4>
                         </li>
                         <li class="mb-2">
-                            <a href="{{ path('app_page', {slug: "eula"}) }}">{{ 'EULA'|trans }}</a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="px-4 sm:w-1/2 md:w-1/4 xl:w-1/6">
-                    <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">{{ 'fonctionnalities'|trans }}</h4>
-                    <ul class="list-none footer-links border-b border-solid border-transparent font-light text-gray-300">
-                        <li class="mb-2">
-                            <a href="{{ path('app_calculator') }}">{{ 'calculator'|trans }}</a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="/compare">{{ 'compare'|trans }}</a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="{{ path('app_blog_index') }}">{{ 'news'|trans }}</a>
+                            <h4><a href="{{ path('app_page', {slug: "eula"}) }}">{{ 'EULA'|trans }}</a></h4>
                         </li>
                     </ul>
                 </div>
                 <div class="px-4 sm:w-1/2 md:w-1/4 xl:w-1/6">
-                    <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">{{ 'developer'|trans }}</h4>
+                    <h3 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">{{ 'fonctionnalities'|trans }}</h3>
                     <ul class="list-none footer-links border-b border-solid border-transparent font-light text-gray-300">
                         <li class="mb-2">
-                            <a href="{{ path('api_doc') }}">{{ 'api'|trans }}</a>
+                            <h4><a href="{{ path('app_calculator') }}">{{ 'calculator'|trans }}</a></h4>
+                        </li>
+                        <li class="mb-2">
+                            <h4><a href="/compare">{{ 'compare'|trans }}</a></h4>
+                        </li>
+                        <li class="mb-2">
+                            <h4><a href="{{ path('app_blog_index') }}">{{ 'news'|trans }}</a></h4>
+                        </li>
+                    </ul>
+                </div>
+                <div class="px-4 sm:w-1/2 md:w-1/4 xl:w-1/6">
+                    <h3 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">{{ 'developer'|trans }}</h3>
+                    <ul class="list-none footer-links border-b border-solid border-transparent font-light text-gray-300">
+                        <li class="mb-2">
+                            <h4><a href="{{ path('api_doc') }}">{{ 'api'|trans }}</a></h4>
                         </li>
                         <!--              <li class="mb-2">-->
-                        <!--                <a to="/">Programme bug hunter</a>-->
+                        <!--                <a to="/">Programme bug hunter</a></h4>-->
                         <!--              </li>-->
                         <!--              <li class="mb-2">-->
-                        <!--                <a to="/">Développement commercial</a>-->
+                        <!--                <a to="/">Développement commercial</a></h4>-->
                         <!--              </li>-->
                     </ul>
                 </div>
                 <div class="px-4 sm:w-1/2 md:w-1/4 xl:w-1/6">
-                    <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">{{ 'collections'|trans }}</h4>
+                    <h3 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">{{ 'collections'|trans }}</h3>
                     <ul class="list-none footer-links border-b border-solid border-transparent font-light text-gray-300">
                         <li class="mb-2">
-                            <a href="{{ path('app_brands') }}">{{ 'brands'|trans }}</a>
+                            <h4><a href="{{ path('app_brands') }}">{{ 'brands'|trans }}</a></h4>
                         </li>
                         <li class="mb-2">
-                            <a href="{{ path('app_constructors') }}">{{ 'constructors'|trans }}</a>
+                            <h4><a href="{{ path('app_constructors') }}">{{ 'constructors'|trans }}</a></h4>
                         </li>
                         <li class="mb-2">
-                            <a href="{{ path('app_chipsets') }}">{{ 'chipsets'|trans }}</a>
+                            <h4><a href="{{ path('app_chipsets') }}">{{ 'chipsets'|trans }}</a></h4>
                         </li>
                         <li class="mb-2">
-                            <a href="{{ path('app_hardwares') }}">{{ 'hardwares'|trans }}</a>
+                            <h4><a href="{{ path('app_hardwares') }}">{{ 'hardwares'|trans }}</a></h4>
                         </li>
                         <li class="mb-2">
-                            <a href="{{ path('app_pools') }}">{{ 'pools'|trans }}</a>
+                            <h4><a href="{{ path('app_pools') }}">{{ 'pools'|trans }}</a></h4>
                         </li>
                         <li class="mb-2">
-                            <a href="{{ path('app_coins') }}">{{ 'coins'|trans }}</a>
+                            <h4><a href="{{ path('app_coins') }}">{{ 'coins'|trans }}</a></h4>
                         </li>
                         <li class="mb-2">
-                            <a href="{{ path('app_algorithms') }}">{{ 'algorithms'|trans }}</a>
+                            <h4><a href="{{ path('app_algorithms') }}">{{ 'algorithms'|trans }}</a></h4>
                         </li>
                     </ul>
                 </div>
                 <div class="px-4 sm:w-1/2 md:w-1/4 xl:w-1/6">
-                    <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">{{ 'content'|trans }}</h4>
+                    <h3 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">{{ 'content'|trans }}</h3>
                     <ul class="list-none footer-links border-b border-solid border-transparent font-light text-gray-300">
                         <li class="mb-2">
-                            <a href="{{ path('app_blog_index') }}">{{ 'blog'|trans }}</a>
+                            <h4><a href="{{ path('app_blog_index') }}">{{ 'blog'|trans }}</a></h4>
                         </li>
                         <li class="mb-2">
-                            <a href="{{ path('app_contact') }}">{{ 'help'|trans }}</a>
+                            <h4><a href="{{ path('app_contact') }}">{{ 'help'|trans }}</a></h4>
                         </li>
                         <li class="mb-2">
-                            <a href="{{ path('app_page', {slug: "about"}) }}">{{ 'who_are_we'|trans }}</a>
+                            <h4><a href="{{ path('app_page', {slug: "about"}) }}">{{ 'who_are_we'|trans }}</a></h4>
                         </li>
                         <li class="mb-2">
-                            <a href="{{ path('app_contact') }}">{{ 'contact'|trans }}</a>
+                            <h4><a href="{{ path('app_contact') }}">{{ 'contact'|trans }}</a></h4>
                         </li>
                     </ul>
                 </div>
                 <div class="px-4 sm:w-1/2 md:w-1/4 xl:w-1/6">
-                    <h4 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">{{ 'other_links'|trans }}</h4>
+                    <h3 class="text-lg font-gilroy-bold tracking-wider text-gray-500 mb-4 sm:mb-6">{{ 'other_links'|trans }}</h3>
                     <ul class="list-none footer-links border-b border-solid border-transparent font-light text-gray-300">
                         <li class="mb-2">
-                            <a href="{{ path('app_page', {slug: "whats-minerband"}) }}">{{ 'what_is_minerband'|trans }}</a>
+                            <h4>
+                                <a href="{{ path('app_page', {slug: "whats-minerband"}) }}">{{ 'what_is_minerband'|trans }}</a>
+                            </h4>
                         </li>
                         <li class="mb-2">
-                            <a href="{{ path('app_blog_article', {slug: "begin-crypto-mining"}) }}">{{ 'begin_mining'|trans }}</a>
+                            <h4>
+                                <a href="{{ path('app_blog_article', {slug: "begin-crypto-mining"}) }}">{{ 'begin_mining'|trans }}</a>
+                            </h4>
                         </li>
                         <li class="mb-2">
-                            <a href="{{ path('app_blog_article', {slug: "begin-crypto-trading"}) }}">{{ 'begin_trading'|trans }}</a>
+                            <h4>
+                                <a href="{{ path('app_blog_article', {slug: "begin-crypto-trading"}) }}">{{ 'begin_trading'|trans }}</a>
+                            </h4>
                         </li>
                     </ul>
                 </div>
