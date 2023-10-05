@@ -73,47 +73,47 @@
             >
                 <div class="pt-8">
                     <div class="w-full rounded-3xl shadow-lg p-1 bg-gradient-to-br from-minerband-blue-500 to-minerband-blue-700 shadow-minerband-blue-600/50">
-                        <img src="{{ asset('assets/static/minerband_benchmark_app.webp') }}"
+                        <img src="{{ asset('assets/static/minerband_benchmark_app.webp')|imagine_filter('default', {"thumbnail": {"size": [952,539]}}) }}"
                              alt="{{ 'default.minerband_benchmark_alt'|trans }}"
-                             class="rounded-3xl">
+                             class="rounded-3xl w-full h-full">
                     </div>
                 </div>
 
                 <div class="space-y-6 pt-12">
                     <div class="flex flex-wrap items-center justify-evenly gap-y-6 max-w-md md:max-w-screen-lg mt-20 mx-auto">
                         <div class="basis-[10%] sm:basis-1/4 md:basis-[15%]">
-                            <img class="object-contain grayscale invert max-h-[max(50px,min(5vw,100px))] w-[max(150px,min(10vw,250px))] max-w-[calc(100vw-32px)] opacity-100 p-4"
+                            <img class="object-contain grayscale invert max-h-[max(50px,min(5vw,100px))] h-auto w-[max(150px,min(10vw,250px))] max-w-[calc(100vw-32px)] opacity-100 p-4"
                                  src="{{ asset('assets/static/partners/bitcoin.svg') }}"
                                  alt="Bictoin">
                         </div>
                         <div class="basis-[10%] sm:basis-1/4 md:basis-[15%]">
-                            <img class="object-contain grayscale invert max-h-[max(50px,min(5vw,100px))] w-[max(150px,min(10vw,250px))] max-w-[calc(100vw-32px)] opacity-100 p-4"
+                            <img class="object-contain grayscale invert max-h-[max(50px,min(5vw,100px))] h-auto w-[max(150px,min(10vw,250px))] max-w-[calc(100vw-32px)] opacity-100 p-4"
                                  src="{{ asset('assets/static/partners/ethereum.svg') }}"
                                  alt="Ethereum">
                         </div>
                         <div class="basis-[10%] sm:basis-1/4 md:basis-[15%]">
-                            <img class="object-contain grayscale invert max-h-[max(50px,min(5vw,100px))] w-[max(150px,min(10vw,250px))] max-w-[calc(100vw-32px)] opacity-100 p-4"
+                            <img class="object-contain grayscale invert max-h-[max(50px,min(5vw,100px))] h-auto w-[max(150px,min(10vw,250px))] max-w-[calc(100vw-32px)] opacity-100 p-4"
                                  src="{{ asset('assets/static/partners/bancor.svg') }}"
                                  alt="Bancor">
                         </div>
                         <div class="basis-[10%] sm:basis-1/4 md:basis-[15%]">
-                            <img class="object-contain grayscale max-h-[max(50px,min(5vw,100px))] w-[max(150px,min(10vw,250px))] max-w-[calc(100vw-32px)] opacity-100 p-4"
+                            <img class="object-contain grayscale max-h-[max(50px,min(5vw,100px))] h-auto w-[max(150px,min(10vw,250px))] max-w-[calc(100vw-32px)] opacity-100 p-4"
                                  src="{{ asset('assets/static/partners/solana.svg') }}"
                                  alt="Solana Foundation">
                         </div>
                         <div class="basis-[10%] sm:basis-1/4 md:basis-[15%]">
-                            <img class="object-contain grayscale invert max-h-[max(50px,min(5vw,100px))] w-[max(150px,min(10vw,250px))] max-w-[calc(100vw-32px)] opacity-100 p-4"
+                            <img class="object-contain grayscale invert max-h-[max(50px,min(5vw,100px))] h-auto w-[max(150px,min(10vw,250px))] max-w-[calc(100vw-32px)] opacity-100 p-4"
                                  src="{{ asset('assets/static/partners/gigabyte.svg') }}"
                                  alt="Gigabyte">
                         </div>
                         <div class="basis-[10%] sm:basis-1/4 md:basis-[15%]">
-                            <img class="object-contain grayscale invert max-h-[max(50px,min(5vw,100px))] w-[max(150px,min(10vw,250px))] max-w-[calc(100vw-32px)] opacity-100 p-4"
+                            <img class="object-contain grayscale invert max-h-[max(50px,min(5vw,100px))] h-auto w-[max(150px,min(10vw,250px))] max-w-[calc(100vw-32px)] opacity-100 p-4"
                                  src="{{ asset('assets/static/partners/msi.svg') }}"
                                  alt="MSI">
                         </div>
                         <div class="basis-[10%] sm:basis-1/4 md:basis-[15%]">
                             <img class="object-contain grayscale invert h-[max(50px,min(5vw,100px))] w-[max(150px,min(10vw,250px))] max-w-[calc(100vw-32px)] opacity-100 p-4"
-                                 src="{{ asset('assets/static/partners/nanopool.png') }}"
+                                 src="{{ asset('assets/static/partners/nanopool.png'|imagine_filter('default', {"thumbnail": {"size": [192,96]}})) }}"
                                  alt="Nanopool">
                         </div>
                     </div>
@@ -192,13 +192,13 @@
                         <h3 class="text-white text-xl md:text-2xl font-bold">{{ 'sections.2.subsections.0.title'|trans }}</h3>
                         <p class="text-gray-300 text-sm font-semibold">{{ 'sections.2.subsections.0.content'|trans }}</p>
                     </div>
-                    <img src="{{ asset('assets/static/optimized_app.webp') }}"
+                    <img src="{{ asset('assets/static/optimized_app.webp')|imagine_filter('default', {"thumbnail": {"size": [675,241]}}) }}"
                          alt="{{ 'sections.2.subsections.0.alt'|trans }}"
-                         class="pl-4 md:pl-8 w-full rounded-br-3xl">
+                         class="pl-4 md:pl-8 w-full h-auto rounded-br-3xl">
                 </div>
                 <div class="h-full flex flex-col content-between rounded-3xl border border-neutral-800 border-t-transparent bg-gradient-to-b from-transparent to-neutral-900/50">
                     <img src="{{ asset('assets/static/chart.svg') }}" alt="{{ 'sections.2.subsections.1.alt'|trans }}"
-                         class="w-full">
+                         class="w-full h-auto">
                     <div class="p-4 md:p-8 w-full space-y-2 grow flex flex-col justify-end">
                         <h3 class="text-white text-xl md:text-2xl font-bold">{{ 'sections.2.subsections.1.title'|trans }}</h3>
                         <p class="text-gray-300 text-sm font-semibold">{{ 'sections.2.subsections.1.content'|trans }}</p>
@@ -207,7 +207,7 @@
                 <div class="md:order-last h-full lg:col-span-2 flex flex-col content-between rounded-3xl border border-neutral-800 border-t-transparent bg-gradient-to-b from-transparent to-neutral-900/50">
                     <img src="{{ asset('assets/static/undraw_bitcoin_re_urgq.svg') }}"
                          alt="{{ 'sections.2.subsections.2.alt'|trans }}"
-                         class="w-full p-16 pb-0">
+                         class="w-full h-full p-16 pb-0">
                     <div class="p-4 md:p-8 w-full md:w-2/3 mx-auto space-y-2 grow flex flex-col justify-end">
                         <h3 class="text-white text-xl md:text-2xl font-bold">{{ 'sections.2.subsections.3.title'|trans }}</h3>
                         <p class="text-gray-300 text-sm font-semibold">{{ 'sections.2.subsections.3.content'|trans }}</p>
@@ -215,7 +215,7 @@
                 </div>
                 <div class="h-full flex flex-col content-between rounded-3xl border border-neutral-800 border-t-transparent bg-gradient-to-b from-transparent to-neutral-900/50">
                     <img src="{{ asset('assets/static/storm.webp') }}" alt="{{ 'sections.2.subsections.3.alt'|trans }}"
-                         class="w-full">
+                         class="w-full h-auto">
                     <div class="p-4 md:p-8 w-full space-y-2 grow flex flex-col justify-end">
                         <h3 class="text-white text-xl md:text-2xl font-bold">{{ 'sections.2.subsections.2.title'|trans }}</h3>
                         <p class="text-gray-300 text-sm font-semibold">{{ 'sections.2.subsections.2.content'|trans }}</p>
@@ -240,8 +240,9 @@
                     </div>
                 </div>
                 <div class="max-w-screen-lg mx-auto text-lg pt-4 justify-center order-last md:order-first">
-                    <img src="{{ asset('assets/static/mockups.webp') }}"
-                         alt="{{ 'sections.3.image_alt'|trans }}">
+                    <img src="{{ asset('assets/static/mockups.webp')|imagine_filter('default', {"thumbnail": {"size": [752,490]}}) }}"
+                         alt="{{ 'sections.3.image_alt'|trans }}"
+                    class="w-full h-auto">
                 </div>
             </div>
         </section>
