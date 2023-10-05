@@ -1,3 +1,5 @@
+const defaultTheme = require('tailwindcss/defaultTheme')
+
 module.exports = {
     content: [
         'templates/**/*.html.twig',
@@ -65,12 +67,12 @@ module.exports = {
             },
         },
         fontFamily: {
-            'sans': ['GilroyLight', 'system-ui'],
-            'grandis-bold': ['GrandisBold', 'system-ui'],
-            'grandis-medium': ['GrandisMedium', 'system-ui'],
-            'grandis': ['GrandisLight', 'system-ui'],
-            'gilroy-bold': ['GilroyExtraBold', 'system-ui'],
-            'gilroy': ['GilroyLight', 'system-ui'],
+            'sans': ['GilroyLight', ...defaultTheme.fontFamily.sans],
+            'grandis-bold': ['GrandisBold', ...defaultTheme.fontFamily.sans],
+            'grandis-medium': ['GrandisMedium', ...defaultTheme.fontFamily.sans],
+            'grandis': ['GrandisLight', ...defaultTheme.fontFamily.sans],
+            'gilroy-bold': ['GilroyExtraBold', ...defaultTheme.fontFamily.sans],
+            'gilroy': ['GilroyLight', ...defaultTheme.fontFamily.sans],
         },
     },
     variants: {
