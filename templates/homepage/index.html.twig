@@ -59,7 +59,7 @@
                 >
                     {{ 'default.download'|trans }}
                 </button>
-                <a href="#"
+                <a href="{{ path('app_calculator') }}"
                    class="w-full md:w-auto self-center items-baseline block rounded-md border-2 border-minerband-blue-700 hover:bg-minerband-blue-700/20 focus:bg-minerband-blue-700/40 text-white font-bold py-4 px-8">
                     {{ 'default.convert'|trans }}
                 </a>
@@ -242,7 +242,7 @@
                 <div class="max-w-screen-lg mx-auto text-lg pt-4 justify-center order-last md:order-first">
                     <img src="{{ asset('assets/static/mockups.webp')|imagine_filter('default', {"thumbnail": {"size": [752,490]}}) }}"
                          alt="{{ 'sections.3.image_alt'|trans }}"
-                    class="w-full h-auto">
+                         class="w-full h-auto">
                 </div>
             </div>
         </section>
