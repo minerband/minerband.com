@@ -5,7 +5,7 @@ services:
     image: adminer
     restart: always
     ports:
-      - "8080:8080"
+      - "666:8080"
 
 ###> doctrine/doctrine-bundle ###
   database:
