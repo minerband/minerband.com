@@ -15,7 +15,7 @@ use Symfony\Component\Serializer\Annotation\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
-#[ORM\Table(name: 'user')]
+#[ORM\Table(name: "`user`")]
 #[UniqueEntity(fields: ['username'], message: "Ce pseudo est déjà utilisé")]
 #[UniqueEntity(fields: ['email'], message: "Cette adresse email est déjà utilisé")]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
