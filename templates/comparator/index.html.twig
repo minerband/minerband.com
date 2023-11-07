@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% trans_default_domain "comparator" %}
+
+{% block title %}{{ 'seo.title'|trans }}{{ parent() }}{% endblock %}
+{% block description %}{{ 'seo.description'|trans }}{% endblock %}
+
+{% block meta %}
+    {{ include('_seo/_meta-default.html.twig', {
+        title: block('title'),
+        description: block('description'),
+        page_type: 'minerband:app',
+    }) }}
+{% endblock %}
+
+{% block breadcrumb %}
+    {{ include('_seo/_breadcrumb.html.twig', {
+        elements: [
+            { name: 'seo.title'|trans, url: url('app_calculator') },
+        ],
+    }) }}
+{% endblock %}
+
+{% block body %}
+    <div class="space-y-24 py-24">
+        <div class="container px-4 mx-auto space-y-16 pt-12">
+            {{ include('_components/title.html.twig', {
+                'before_title': 'title'|trans,
+                'word_in_title': 'word_in_title'|trans,
+            }) }}
+            {% for hardware in hardwares %}
+                <ul>
+                    <li>{{ hardware.name }}</li>
+                    <li>{{ hardware.productedAt|dateHR }}</li>
+                    <li>{{ hardware.priceUSD }}</li>
+                </ul>
+            {% endfor %}
+
+            {{ form_start(form, {
+                'attr': stimulus_controller('form-reload').toArray(),
+            }) }}
+            {{ form_row(form.hardware, {
+                'attr': stimulus_action('form-reload', 'update', 'onInput').toArray(),
+            }) }}
+            {{ form_end(form) }}
+
+            {#            <div #}
+            {#                    {{ vue_component('Calculator', { #}
+            {#                        'coins': coins, #}
+            {#                        'coinPath': path('app_coin', {'slug': '0'})[:-1], #}
+            {#                        'algorithmPath': path('app_algorithm', {'slug': '0'})[:-1], #}
+            {#                    }) }} #}
+            {#                    class="w-full space-y-4 rounded-xl" #}
+            {#            > #}
+
+            {#            </div> #}
+        </div>
+    </div>
+{% endblock %}
