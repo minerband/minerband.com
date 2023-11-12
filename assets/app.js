@@ -1,5 +1,6 @@
-import { registerVueControllerComponents } from '@symfony/ux-vue';
+import {registerVueControllerComponents} from '@symfony/ux-vue';
 import './bootstrap.js';
+import {createRouter, createWebHistory} from 'vue-router';
 /*
  * Welcome to your app's main JavaScript file!
  *
@@ -11,6 +12,7 @@ import './bootstrap.js';
 import './css/app.css';
 import "./services/ga";
 
+registerVueControllerComponents(require.context('./vue/controllers', true, /\.vue$/));
 
 // Vuetify
 import { createVuetify } from 'vuetify'
@@ -32,4 +34,18 @@ document.addEventListener('vue:before-mount', (event) => {
     } = event.detail;
 
     // Example with Vue Router
+    const router = createRouter({
+        history: createWebHistory(),
+        routes: [
+            {
+                path: '/compare/:slugs',
+                name: componentName,
+                component,
+                props,
+            },
+        ],
+    });
+
+    app.use(router);
+    app.use(vuetify);
 });

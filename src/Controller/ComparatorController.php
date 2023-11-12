@@ -11,21 +11,15 @@ use Symfony\Component\Routing\Annotation\Route;
 class ComparatorController extends AbstractController
 {
     #[Route('/compare/{slugs}', name: 'app_comparator', requirements: ['slugs' => '([\w-]+)(-vs-([\w-]+))*'], defaults: ['slugs' => ''])]
-    public function index(
-        string             $slugs,
-        HardwareRepository $hardwareRepository,
-    ): Response
+    public function index(string $slugs): Response
     {
-        $hardware = explode('-vs-', $slugs);
-        $slugArray = [];
-        foreach ($hardware as $slug) {
-            if ($hard = $hardwareRepository->findOneBy(['slug' => $slug])) $slugArray[] = $hard;
-        }
+        $hardwares = [];
+        if (!empty($slugs)) $hardwares = explode('-vs-', $slugs);
 
         $form = $this->createForm(ComparatorInputFormType::class);
 
         return $this->render('comparator/index.html.twig', [
-            'hardwares' => $slugArray,
+            'hardwares' => $hardwares,
             'form' => $form->createView(),
         ]);
     }
