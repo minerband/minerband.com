@@ -1,0 +1,8 @@
+seo:
+  title: "Comparateur de GPU - Plus de %count% cartes graphiques à comparer !"
+  description: "Comparez les cartes graphiques pour le minage de crypto-monnaie. Comparez les performances, la consommation électrique, le prix et plus encore !"
+before_title: "Comparateur de "
+word_in_title: "GPU"
+after_title: ""
+keyword: "comparateur"
+search_hardware: "Rechercher une carte graphique..."

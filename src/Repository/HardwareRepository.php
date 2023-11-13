@@ -21,6 +21,16 @@ class HardwareRepository extends ServiceEntityRepository
         parent::__construct($registry, Hardware::class);
     }
 
+    public function findByName(string $value): array
+    {
+        return $this->createQueryBuilder('c')
+            ->andWhere('c.name LIKE :val')
+            ->setParameter('val', "%".$value."%")
+            ->orderBy('c.name', 'ASC')
+            ->setMaxResults(10)
+            ->getQuery()
+            ->getResult();
+    }
 //    /**
 //     * @return Hardware[] Returns an array of Hardware objects
 //     */
