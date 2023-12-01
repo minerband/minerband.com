@@ -14,7 +14,7 @@ class CoinController extends AbstractController
     public function coins(CoinRepository $coinRepository): Response
     {
         return $this->render('coin/index.html.twig', [
-            'coins' => $coinRepository->findAll(),
+            'coins' => $coinRepository->findBy([], ['name' => 'ASC']),
         ]);
     }
 

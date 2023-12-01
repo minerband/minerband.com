@@ -14,7 +14,7 @@ class AlgorithmController extends AbstractController
     public function algorithms(AlgorithmRepository $algorithmRepository): Response
     {
         return $this->render('algorithm/index.html.twig', [
-            'algorithms' => $algorithmRepository->findAll(),
+            'algorithms' => $algorithmRepository->findBy([], ['name' => 'ASC']),
         ]);
     }
 

@@ -18,7 +18,7 @@ class ConstructorController extends AbstractController
                 "name" => "constructor",
                 "slug" => "app_constructor",
             ],
-            'contents' => $constructorRepository->findAll(),
+            'contents' => $constructorRepository->findBy([], ['name' => 'ASC']),
         ]);
     }
 

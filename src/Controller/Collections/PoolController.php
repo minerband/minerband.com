@@ -14,7 +14,7 @@ class PoolController extends AbstractController
     public function pools(PoolRepository $poolRepository): Response
     {
         return $this->render('pool/index.html.twig', [
-            'pools' => $poolRepository->findAll(),
+            'pools' => $poolRepository->findBy([], ['name' => 'ASC']),
         ]);
     }
 

@@ -14,7 +14,7 @@ class ChipsetController extends AbstractController
     public function chipsets(ChipsetRepository $chipsetRepository): Response
     {
         return $this->render('chipset/index.html.twig', [
-            'chipsets' => $chipsetRepository->findAll(),
+            'chipsets' => $chipsetRepository->findBy([], ['productedAt' => 'DESC'])
         ]);
     }
 

@@ -18,7 +18,7 @@ class BrandController extends AbstractController
                 "name" => "brand",
                 "slug" => "app_brand",
             ],
-            'contents' => $brandRepository->findAll(),
+            'contents' => $brandRepository->findBy([], ['name' => 'ASC']),
         ]);
     }
 

@@ -14,7 +14,7 @@ class HardwareController extends AbstractController
     public function hardwares(HardwareRepository $hardwareRepository): Response
     {
         return $this->render('hardware/index.html.twig', [
-            'hardwares' => $hardwareRepository->findAll(),
+            'hardwares' => $hardwareRepository->findBy([], ['productedAt' => 'DESC']),
         ]);
     }
 

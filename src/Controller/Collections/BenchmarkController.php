@@ -14,7 +14,7 @@ class BenchmarkController extends AbstractController
     public function benchmarks(BenchmarkRepository $benchmarkRepository): Response
     {
         return $this->render('benchmark/index.html.twig', [
-            'benchmarks' => $benchmarkRepository->findAll(),
+            'benchmarks' => $benchmarkRepository->findBy([], ['createdAt' => 'DESC']),
         ]);
     }
 
