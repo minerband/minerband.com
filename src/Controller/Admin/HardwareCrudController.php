@@ -39,7 +39,7 @@ class HardwareCrudController extends AbstractCrudController
             DateTimeField::new('productedAt', 'Date'),
             IntegerField::new('freqBase', 'Freq base'),
             IntegerField::new('freqOc', 'Freq OC'),
-            IntegerField::new('bandwidth', 'Freq mem'),
+            NumberField::new('bandwidth', 'Freq mem'),
             IntegerField::new('memoryInterface', 'Bits'),
             IntegerField::new('power', 'Watt'),
             SlugField::new('slug')

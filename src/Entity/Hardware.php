@@ -35,7 +35,7 @@ class Hardware
     private ?int $freqBase = null;
 
     #[ORM\Column(nullable: true)]
-    private ?int $bandwidth = null;
+    private ?float $bandwidth = null;
 
     #[ORM\Column(nullable: true)]
     private ?int $memoryInterface = null;
@@ -143,12 +143,12 @@ class Hardware
         return $this;
     }
 
-    public function getBandwidth(): ?int
+    public function getBandwidth(): ?float
     {
         return $this->bandwidth;
     }
 
-    public function setBandwidth(?int $bandwidth): static
+    public function setBandwidth(?float $bandwidth): static
     {
         $this->bandwidth = $bandwidth;
 
