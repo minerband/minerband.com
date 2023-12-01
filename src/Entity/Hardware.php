@@ -55,6 +55,7 @@ class Hardware
     private ?Chipset $chipset = null;
 
     #[ORM\ManyToMany(targetEntity: Benchmark::class, inversedBy: 'hardwares')]
+    #[ORM\OrderBy(['createdAt' => 'DESC'])]
     private Collection $benchmarks;
 
     #[ORM\Column(type: 'string', length: 255, nullable: true)]

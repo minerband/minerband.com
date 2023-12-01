@@ -30,6 +30,7 @@ class Constructor
     private ?string $description = null;
 
     #[ORM\OneToMany(mappedBy: 'constructor', targetEntity: Chipset::class)]
+    #[ORM\OrderBy(['productedAt' => 'DESC'])]
     private Collection $chipsets;
 
     #[ORM\Column(type: 'string', length: 255, nullable: true)]

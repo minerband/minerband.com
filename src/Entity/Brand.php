@@ -30,6 +30,7 @@ class Brand
     private ?string $slug = null;
 
     #[ORM\OneToMany(mappedBy: 'brand', targetEntity: Hardware::class)]
+    #[ORM\OrderBy(['productedAt' => 'DESC'])]
     private Collection $hardwares;
 
     #[ORM\Column(type: 'string', length: 255, nullable: true)]
