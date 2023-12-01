@@ -5,6 +5,7 @@ namespace App\Controller\Admin;
 use App\Entity\Hardware;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ImageField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\NumberField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\SlugField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
@@ -34,7 +35,7 @@ class HardwareCrudController extends AbstractCrudController
             TextField::new('name', 'Nom'),
             AssociationField::new('brand', 'Marque'),
             AssociationField::new('chipset', 'Chipset'),
-            IntegerField::new('priceUSD', '$'),
+            NumberField::new('priceUSD', '$'),
             DateTimeField::new('productedAt', 'Date'),
             IntegerField::new('freqBase', 'Freq base'),
             IntegerField::new('freqOc', 'Freq OC'),
