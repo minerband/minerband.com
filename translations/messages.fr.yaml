@@ -32,6 +32,7 @@ gpu_count: "Nombre de matériels"
 chipset_count: "Nombre de puces"
 createdAt: "Date de création"
 date: 'Date'
+score: "Score"
 # Global
 
 # Navbar

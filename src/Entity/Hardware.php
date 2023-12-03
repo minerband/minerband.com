@@ -275,4 +275,23 @@ class Hardware
 
         return $this;
     }
+
+    public function getScore(): ?int
+    {
+        $freqBaseWeight = 0.15;
+        $freqOCWeight = 0.15;
+        $bandwidthWeight = 25;
+        $memoryInterfaceWeight = 1;
+        $powerWeight = 0.2;
+        $priceWeight = 0.15;
+
+        return round((
+                ($this->freqBase * $freqBaseWeight) +
+                ($this->freqOc * $freqOCWeight) +
+                ($this->bandwidth * $bandwidthWeight) +
+                ($this->memoryInterface * $memoryInterfaceWeight) -
+                ($this->power * $powerWeight) -
+                ($this->priceUSD * $priceWeight)
+            ) * 0.1);
+    }
 }
