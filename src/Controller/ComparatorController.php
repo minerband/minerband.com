@@ -58,6 +58,7 @@ class ComparatorController extends AbstractController
                     "memoryInterface" => $hardwareEntity->getMemoryInterface(),
                     "power" => $hardwareEntity->getPower(),
                     "priceUSD" => $hardwareEntity->getPriceUSD(),
+                    "score" => $hardwareEntity->getScore(),
                     "brand" => $hardwareEntity->getBrand()->getName(),
                     "image" => $uploaderHelper->asset($hardwareEntity, 'imageFile'),
                     "slug" => $hardwareEntity->getSlug(),

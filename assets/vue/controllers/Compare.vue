@@ -79,6 +79,11 @@
              :title="`${trans(PRICE)} ($)`"
              suffix="$"
       />
+      <Chart :chart-config-props="chartData['score']"
+             :labels="['']"
+             :title="`${trans(SCORE)}`"
+             suffix=" pts"
+      />
     </div>
   </div>
 </template>
@@ -88,7 +93,7 @@ import loading from "@/utils/loading";
 import fetchHardware from "@/vue/services/fetchHardware";
 import {PlusCircleIcon} from '@heroicons/vue/24/solid'
 import Chart from "@/vue/components/Chart.vue";
-import {BANDWIDTH, FREQ, FREQ_B, FREQ_OC, MEMORY_INTERFACE, POWER, PRICE, trans} from "@/translator";
+import {BANDWIDTH, FREQ, FREQ_B, FREQ_OC, MEMORY_INTERFACE, POWER, PRICE, SCORE, trans} from "@/translator";
 import randomColor from "randomcolor";
 import CompareAdd from "@/vue/components/CompareAdd.vue";
 import addCompareSlug from "@/vue/services/addCompareSlug";
@@ -107,6 +112,8 @@ export default {
       return FREQ_B
     }, FREQ_OC() {
       return FREQ_OC
+    }, SCORE() {
+      return SCORE
     },
     FREQ() {
       return FREQ
@@ -212,6 +219,15 @@ export default {
             label: hardware.hardware.name,
             data: [
               hardware.hardware.priceUSD,
+            ],
+            backgroundColor: this.hardwaresColors[hardware.hardware.slug],
+          }
+      ));
+      this.chartData["score"] = data.map((hardware) => (
+          {
+            label: hardware.hardware.name,
+            data: [
+              hardware.hardware.score,
             ],
             backgroundColor: this.hardwaresColors[hardware.hardware.slug],
           }
