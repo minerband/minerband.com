@@ -2,7 +2,6 @@
 
 namespace App\Controller;
 
-use App\Form\ComparatorInputFormType;
 use App\Repository\HardwareRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -21,11 +20,8 @@ class ComparatorController extends AbstractController
         $hardwares = [];
         if (!empty($slugs)) $hardwares = explode('-vs-', $slugs);
 
-        $form = $this->createForm(ComparatorInputFormType::class);
-
         return $this->render('comparator/index.html.twig', [
             'hardwares' => $hardwares,
-            'form' => $form->createView(),
             'hardwareCount' => $hardwareRepository->count([]),
         ]);
     }
