@@ -24,6 +24,13 @@ class HomepageController extends AbstractController
     {
         return $this->render('homepage/index.html.twig', [
             'posts' => $postRepository->findBy(['status' => Status::STATUS_PUBLISHED], ['createdAt' => 'DESC'], 12)
+        ])->setCache([
+            'public' => true,
+            'max_age' => 31536000,
+            's_maxage' => 31536000,
+            'immutable' => true,
+            'last_modified' => new \DateTime('now'),
+            'etag' => md5('homepage'),
         ]);
     }
 
