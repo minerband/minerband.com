@@ -25,7 +25,7 @@ class Hardware
     #[ORM\Column]
     private ?\DateTimeImmutable $productedAt = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, unique: true)]
     private ?string $slug = null;
 
     #[ORM\Column(nullable: true)]
@@ -113,7 +113,7 @@ class Hardware
         return $this->slug;
     }
 
-    public function setSlug(string $slug): static
+    public function setSlug(string $slug): self
     {
         $this->slug = $slug;
 

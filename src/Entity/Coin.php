@@ -2,16 +2,20 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Post as ApiPost;
 use App\Repository\CoinRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\HttpFoundation\File\File;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 #[Vich\Uploadable]
 #[ORM\Entity(repositoryClass: CoinRepository::class)]
+#[ApiPost(denormalizationContext: ['groups' => ['coin.write']])]
 class Coin
 {
     #[ORM\Id]
@@ -20,18 +24,21 @@ class Coin
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Groups('coin.write')]
     private ?string $name = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, unique: true)]
+    #[Groups('coin.write')]
     private ?string $slug = null;
 
     #[ORM\Column(nullable: true)]
     private ?float $usdPerHash = null;
 
-    #[ORM\OneToMany(mappedBy: 'coin', targetEntity: Benchmark::class)]
+    #[ORM\OneToMany(mappedBy: 'coin', targetEntity: Benchmark::class, cascade: ['persist'], orphanRemoval: true)]
     private Collection $benchmarks;
 
-    #[ORM\ManyToMany(targetEntity: Algorithm::class, inversedBy: 'coins')]
+    #[ORM\ManyToMany(targetEntity: Algorithm::class, inversedBy: 'coins', cascade: ['persist'])]
+    #[Groups('coin.write')]
     private Collection $algorithms;
 
     #[ORM\ManyToMany(targetEntity: Pool::class, mappedBy: 'coins')]
@@ -42,6 +49,7 @@ class Coin
 
     #[Assert\File(maxSize: '1024k', mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'])]
     #[Vich\UploadableField(mapping: "coins", fileNameProperty: "logoName")]
+    #[Groups('coin.write')]
     private $logoFile;
 
     #[ORM\Column]
@@ -82,7 +90,7 @@ class Coin
         return $this->slug;
     }
 
-    public function setSlug(string $slug): static
+    public function setSlug(string $slug): self
     {
         $this->slug = $slug;
 

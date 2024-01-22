@@ -23,13 +23,13 @@ class Constructor
     #[ORM\Column(length: 255)]
     private ?string $name = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, unique: true)]
     private ?string $slug = null;
 
     #[ORM\Column(type: Types::TEXT)]
     private ?string $description = null;
 
-    #[ORM\OneToMany(mappedBy: 'constructor', targetEntity: Chipset::class)]
+    #[ORM\OneToMany(mappedBy: 'constructor', targetEntity: Chipset::class, cascade: ['persist', 'remove'], orphanRemoval: true)]
     #[ORM\OrderBy(['productedAt' => 'DESC'])]
     private Collection $chipsets;
 
@@ -76,7 +76,7 @@ class Constructor
         return $this->slug;
     }
 
-    public function setSlug(string $slug): static
+    public function setSlug(string $slug): self
     {
         $this->slug = $slug;
 

@@ -22,10 +22,10 @@ class Pool
     #[ORM\Column(length: 255)]
     private ?string $name = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, unique: true)]
     private ?string $slug = null;
 
-    #[ORM\OneToMany(mappedBy: 'pool', targetEntity: Benchmark::class)]
+    #[ORM\OneToMany(mappedBy: 'pool', targetEntity: Benchmark::class, cascade: ['persist'], orphanRemoval: true)]
     private Collection $benchmarks;
 
     #[ORM\ManyToMany(targetEntity: Coin::class, inversedBy: 'pools')]
@@ -78,7 +78,7 @@ class Pool
         return $this->slug;
     }
 
-    public function setSlug(string $slug): static
+    public function setSlug(string $slug): self
     {
         $this->slug = $slug;
 

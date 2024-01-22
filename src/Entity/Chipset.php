@@ -25,14 +25,14 @@ class Chipset
     #[ORM\Column]
     private ?\DateTimeImmutable $productedAt = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, unique: true)]
     private ?string $slug = null;
 
     #[ORM\ManyToOne(inversedBy: 'chipsets')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Constructor $constructor = null;
 
-    #[ORM\OneToMany(mappedBy: 'chipset', targetEntity: Hardware::class)]
+    #[ORM\OneToMany(mappedBy: 'chipset', targetEntity: Hardware::class, cascade: ['persist', 'remove'], orphanRemoval: true)]
     #[ORM\OrderBy(['productedAt' => 'DESC'])]
     private Collection $hardwares;
 
@@ -91,7 +91,7 @@ class Chipset
         return $this->slug;
     }
 
-    public function setSlug(string $slug): static
+    public function setSlug(string $slug): self
     {
         $this->slug = $slug;
 

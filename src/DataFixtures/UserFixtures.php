@@ -65,9 +65,10 @@ class UserFixtures extends Fixture
 
         # Pool
         $pools = [];
+        $faker->unique(true);
         for ($i = 0; $i < 20; $i++) {
             $pool = new Pool();
-            $pool->setName($faker->word());
+            $pool->setName($faker->unique()->word());
             $pool->setSlug($slugify->slugify($pool->getName()));
             $pool->setFoundedAt(\DateTimeImmutable::createFromMutable($faker->dateTimeBetween('-2 years')));
 
@@ -78,9 +79,10 @@ class UserFixtures extends Fixture
 
         # Algorithm
         $algorithms = [];
+        $faker->unique(true);
         for ($i = 0; $i < 20; $i++) {
             $algorithm = new Algorithm();
-            $algorithm->setName($faker->word());
+            $algorithm->setName($faker->unique()->word());
             $algorithm->setSlug($slugify->slugify($algorithm->getName()));
 
             $algorithms[] = $algorithm;
@@ -90,9 +92,10 @@ class UserFixtures extends Fixture
 
         # Coin
         $coins = [];
+        $faker->unique(true);
         for ($i = 0; $i < 20; $i++) {
             $coin = new Coin();
-            $coin->setName($faker->word());
+            $coin->setName($faker->unique()->word());
             $coin->setSlug($slugify->slugify($coin->getName()));
             $coin->setUsdPerHash($faker->randomFloat(2, 0.01, 0.1));
             for ($j = 0; $j < $faker->numberBetween(0, 3); $j++) $coin->addPool($faker->randomElement($pools));
@@ -105,9 +108,10 @@ class UserFixtures extends Fixture
 
         # Brand
         $brands = [];
+        $faker->unique(true);
         for ($i = 0; $i < 20; $i++) {
             $brand = new Brand();
-            $brand->setName($faker->word());
+            $brand->setName($faker->unique()->word());
             $brand->setSlug($slugify->slugify($brand->getName()));
             $brand->setDescription($faker->paragraphs(3, true));
 
@@ -118,9 +122,10 @@ class UserFixtures extends Fixture
 
         # Constructor
         $constructors = [];
+        $faker->unique(true);
         for ($i = 0; $i < 20; $i++) {
             $constructor = new Constructor();
-            $constructor->setName($faker->word());
+            $constructor->setName($faker->unique()->word());
             $constructor->setSlug($slugify->slugify($constructor->getName()));
             $constructor->setDescription($faker->paragraphs(3, true));
 
@@ -131,9 +136,10 @@ class UserFixtures extends Fixture
 
         # Chipset
         $chipsets = [];
+        $faker->unique(true);
         for ($i = 0; $i < 100; $i++) {
             $chipset = new Chipset();
-            $chipset->setName($faker->word);
+            $chipset->setName($faker->unique()->word);
             $chipset->setSlug($slugify->slugify($chipset->getName()));
             $chipset->setProductedAt(DateTimeImmutable::createFromMutable($faker->dateTimeBetween('-20 years')));
             $chipset->setConstructor($faker->randomElement($constructors));
@@ -145,9 +151,10 @@ class UserFixtures extends Fixture
 
         # Component
         $hardwares = [];
+        $faker->unique(true);
         for ($i = 0; $i < 100; $i++) {
             $hardware = new Hardware();
-            $hardware->setName($faker->words(3, true));
+            $hardware->setName($faker->unique()->words(3, true));
             $hardware->setSlug($slugify->slugify($hardware->getName()));
             $hardware->setProductedAt(DateTimeImmutable::createFromMutable($faker->dateTimeBetween('-20 years')));
             $hardware->setChipset($faker->randomElement($chipsets));
@@ -165,6 +172,7 @@ class UserFixtures extends Fixture
         # Component
 
         # Benchmark
+        $faker->unique(true);
         for ($i = 0; $i < 500; $i++) {
             $benchmark = new Benchmark();
             $benchmark->setUser($faker->randomElement([$admin, ...$users]));

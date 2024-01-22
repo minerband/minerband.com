@@ -26,10 +26,10 @@ class Brand
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $description = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, unique: true)]
     private ?string $slug = null;
 
-    #[ORM\OneToMany(mappedBy: 'brand', targetEntity: Hardware::class)]
+    #[ORM\OneToMany(mappedBy: 'brand', targetEntity: Hardware::class, cascade: ['persist', 'remove'], orphanRemoval: true)]
     #[ORM\OrderBy(['productedAt' => 'DESC'])]
     private Collection $hardwares;
 
@@ -88,7 +88,7 @@ class Brand
         return $this->slug;
     }
 
-    public function setSlug(string $slug): static
+    public function setSlug(string $slug): self
     {
         $this->slug = $slug;
 
