@@ -35,7 +35,7 @@ readonly class RequestSubscriber implements EventSubscriberInterface
         $log->setIp($request->getClientIp());
         $log->setSession($request->getSession()->getId());
         $log->setUser($this->security->getUser());
-        $log->setUrl($request->getUri());
+        $log->setUrl($request->getPathInfo());
         $log->setUserAgent($request->headers->get('User-Agent'));
 
         $route = $request->attributes->get('_route');
