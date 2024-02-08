@@ -236,7 +236,11 @@ export default {
       this.loading = false;
     },
     addCompareFunction(e, hardwareE) {
-      this.$router.push({name: 'Compare', params: {'slugs': addCompareSlug(this.hardwares, hardwareE)}})
+      const url = {name: 'Compare', params: {'slugs': addCompareSlug(this.hardwares, hardwareE)}};
+      this.$router.push(url)
+
+      fetch(`${this.$router.resolve(url).href}?fetch=1`);
+
       this.getHardwares();
       this.addCompare = false;
     }

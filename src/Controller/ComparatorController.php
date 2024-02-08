@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Repository\HardwareRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Vich\UploaderBundle\Templating\Helper\UploaderHelper;
@@ -13,10 +14,15 @@ class ComparatorController extends AbstractController
 {
     #[Route('/compare/{slugs}', name: 'app_comparator', requirements: ['slugs' => '([\w-]+)(-vs-([\w-]+))*'], defaults: ['slugs' => ''])]
     public function index(
-        string $slugs,
+        string             $slugs,
         HardwareRepository $hardwareRepository,
+        Request            $request,
     ): Response
     {
+        if ($request->query->get('fetch')) {
+            return new Response();
+        }
+
         $hardwares = [];
         if (!empty($slugs)) $hardwares = explode('-vs-', $slugs);
 
