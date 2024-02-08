@@ -47,10 +47,10 @@ readonly class RequestSubscriber implements EventSubscriberInterface
             default => "app",
         }) {
             $log->setType($logType);
-        }
 
-        $this->entityManager->persist($log);
-        $this->entityManager->flush();
+            $this->entityManager->persist($log);
+            $this->entityManager->flush();
+        }
     }
 
     public static function getSubscribedEvents(): array
