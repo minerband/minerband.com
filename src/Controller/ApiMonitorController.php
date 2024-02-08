@@ -10,7 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Config\ApiPlatformConfig;
 
-#[Route('/api/monitor', name: '_monitor_')]
+#[Route('/api/monitor', name: 'api_monitor_')]
 class ApiMonitorController extends AbstractController
 {
     #[Route('/website', name: 'website')]
