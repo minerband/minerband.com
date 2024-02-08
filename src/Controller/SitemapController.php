@@ -8,6 +8,7 @@ use App\Repository\ChipsetRepository;
 use App\Repository\CoinRepository;
 use App\Repository\ConstructorRepository;
 use App\Repository\HardwareRepository;
+use App\Repository\LogRepository;
 use App\Repository\PageRepository;
 use App\Repository\PoolRepository;
 use App\Repository\PostRepository;
@@ -74,6 +75,9 @@ class SitemapController extends AbstractController
         $urls[] = [
             'loc' => $this->generateUrl('sitemap', ['name' => 'users']),
         ];
+        $urls[] = [
+            'loc' => $this->generateUrl('sitemap', ['name' => 'comparisons']),
+        ];
 
         return new Response(
             $this->renderView('sitemap/sitemap_index.html.twig', [
@@ -102,6 +106,7 @@ class SitemapController extends AbstractController
         PostRepository        $postRepository,
         PageRepository        $pageRepository,
         UserRepository        $userRepository,
+        LogRepository         $logRepository,
 
         string                $name,
     ): Response
@@ -298,6 +303,18 @@ class SitemapController extends AbstractController
                         'loc' => $user->getAvatarUrl(),
                         'title' => $user->getUsername()
                     ]
+                ];
+            }
+        }
+
+        if ($name === 'comparisons') {
+            $comparisons = $logRepository->findBest('/compare/', ['-vs-'], ['api', 'fetch']);
+            foreach ($comparisons as $comparison) {
+                $urls[] = [
+                    'loc' => str_replace($hostname, "", $comparison->getUrl()),
+                    'lastmod' => $comparison->getDate()->format('c'),
+                    'changefreq' => 'weekly',
+                    'priority' => 0.8,
                 ];
             }
         }
