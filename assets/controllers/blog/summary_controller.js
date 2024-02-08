@@ -5,7 +5,6 @@ export default class extends Controller {
 
     connect() {
         this.balisesHn = this.contentTarget.querySelectorAll('h1, h2, h3, h4, h5, h6');
-        console.log(this.summaryTarget)
         this.putSummary();
     }
 
