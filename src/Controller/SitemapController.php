@@ -174,7 +174,6 @@ class SitemapController extends AbstractController
                 ];
             }
         }
-
         if ($name === 'posts') {
             foreach ($postRepository->findBy(['status' => Status::STATUS_PUBLISHED]) as $post) {
                 $urls[] = [
@@ -183,13 +182,14 @@ class SitemapController extends AbstractController
                     'changefreq' => 'daily',
                     'priority' => 0.7,
                     'image' => [
-                        'loc' => $uploaderHelper->asset($post, 'imageFile'),
-                        'title' => $post->getTitle()
+                        [
+                            'loc' => $uploaderHelper->asset($post, 'imageFile'),
+                            'title' => $post->getTitle()
+                        ]
                     ]
                 ];
             }
         }
-
         if ($name === 'brands') {
             foreach ($brandRepository->findAll() as $brand) {
                 $urls[] = [
@@ -198,13 +198,14 @@ class SitemapController extends AbstractController
                     'changefreq' => 'weekly',
                     'priority' => 0.8,
                     'image' => [
-                        'loc' => $uploaderHelper->asset($brand, 'logoFile'),
-                        'title' => $brand->getName()
+                        [
+                            'loc' => $uploaderHelper->asset($brand, 'logoFile'),
+                            'title' => $brand->getName()
+                        ]
                     ]
                 ];
             }
         }
-
         if ($name === 'constructors') {
             foreach ($constructorRepository->findAll() as $constructor) {
                 $urls[] = [
@@ -213,13 +214,14 @@ class SitemapController extends AbstractController
                     'changefreq' => 'weekly',
                     'priority' => 0.8,
                     'image' => [
-                        'loc' => $uploaderHelper->asset($constructor, 'logoFile'),
-                        'title' => $constructor->getName()
+                        [
+                            'loc' => $uploaderHelper->asset($constructor, 'logoFile'),
+                            'title' => $constructor->getName()
+                        ]
                     ]
                 ];
             }
         }
-
         if ($name === 'chipsets') {
             foreach ($chipsetRepository->findAll() as $chipset) {
                 $urls[] = [
@@ -228,13 +230,14 @@ class SitemapController extends AbstractController
                     'changefreq' => 'weekly',
                     'priority' => 0.8,
                     'image' => [
-                        'loc' => $uploaderHelper->asset($chipset, 'imageFile'),
-                        'title' => $chipset->getName()
+                        [
+                            'loc' => $uploaderHelper->asset($chipset, 'imageFile'),
+                            'title' => $chipset->getName()
+                        ]
                     ]
                 ];
             }
         }
-
         if ($name === 'hardwares') {
             foreach ($hardwareRepository->findAll() as $hardware) {
                 $urls[] = [
@@ -243,13 +246,14 @@ class SitemapController extends AbstractController
                     'changefreq' => 'weekly',
                     'priority' => 0.8,
                     'image' => [
-                        'loc' => $uploaderHelper->asset($hardware, 'imageFile'),
-                        'title' => $hardware->getName()
+                        [
+                            'loc' => $uploaderHelper->asset($hardware, 'imageFile'),
+                            'title' => $hardware->getName()
+                        ]
                     ]
                 ];
             }
         }
-
         if ($name === 'pools') {
             foreach ($poolRepository->findAll() as $pool) {
                 $urls[] = [
@@ -258,13 +262,14 @@ class SitemapController extends AbstractController
                     'changefreq' => 'weekly',
                     'priority' => 0.8,
                     'image' => [
-                        'loc' => $uploaderHelper->asset($pool, 'logoFile'),
-                        'title' => $pool->getName()
+                        [
+                            'loc' => $uploaderHelper->asset($pool, 'logoFile'),
+                            'title' => $pool->getName()
+                        ]
                     ]
                 ];
             }
         }
-
         if ($name === 'coins') {
             foreach ($coinRepository->findAll() as $coin) {
                 $urls[] = [
@@ -273,13 +278,14 @@ class SitemapController extends AbstractController
                     'changefreq' => 'weekly',
                     'priority' => 0.8,
                     'image' => [
-                        'loc' => $uploaderHelper->asset($coin, 'logoFile'),
-                        'title' => $coin->getName()
+                        [
+                            'loc' => $uploaderHelper->asset($coin, 'logoFile'),
+                            'title' => $coin->getName()
+                        ]
                     ]
                 ];
             }
         }
-
         if ($name === 'algorithms') {
             foreach ($algorithmRepository->findAll() as $algorithm) {
                 $urls[] = [
@@ -290,7 +296,6 @@ class SitemapController extends AbstractController
                 ];
             }
         }
-
         if ($name === 'users') {
             foreach ($userRepository->findAll() as $user) {
                 $urls[] = [
@@ -299,9 +304,11 @@ class SitemapController extends AbstractController
                     'changefreq' => 'daily',
                     'priority' => 0.6,
                     'image' => [
-                        'local' => false,
-                        'loc' => $user->getAvatarUrl(),
-                        'title' => $user->getUsername()
+                        [
+                            'local' => false,
+                            'loc' => $user->getAvatarUrl(),
+                            'title' => $user->getUsername()
+                        ]
                     ]
                 ];
             }

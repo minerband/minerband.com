@@ -35,10 +35,12 @@
 
             {# Si il y a une image #}
             {% if url.image is defined and url.image is not empty %}
-                <image:image>
-                    <image:loc>{{ url.image.loc|replace({hostname:''}) == url.image.loc and url.image.local is not defined ? hostname ~ url.image.loc : url.image.loc }}</image:loc>
-                    <image:title>{{ url.image.title }}</image:title>
-                </image:image>
+                {% for image in url.image %}
+                    <image:image>
+                        <image:loc>{{ image.loc|replace({hostname:''}) == image.loc and image.local is not defined ? hostname ~ image.loc : image.loc }}</image:loc>
+                        <image:title>{{ image.title }}</image:title>
+                    </image:image>
+                {% endfor %}
             {% endif %}
         </url>
     {% endfor %}
