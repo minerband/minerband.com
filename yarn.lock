@@ -1218,9 +1218,6 @@
 "@symfony/stimulus-bundle@file:vendor/symfony/stimulus-bundle/assets":
   version "1.0.0"
 
-"@symfony/ux-autocomplete@file:vendor/symfony/ux-autocomplete/assets":
-  version "1.0.0"
-
 "@symfony/ux-translator@file:vendor/symfony/ux-translator/assets":
   version "1.0.0"
 
