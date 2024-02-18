@@ -177,6 +177,8 @@ export default {
         });
       }
 
+      document.title = this.hardwaresData.map(item => item.hardware.name).join(' vs ');
+
       this.chartData["frequency"] = data.map((hardware) => (
           {
             label: hardware.hardware.name,

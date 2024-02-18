@@ -25,11 +25,21 @@ class HardwareRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('c')
             ->andWhere('c.name LIKE :val')
-            ->setParameter('val', "%".$value."%")
+            ->setParameter('val', "%" . $value . "%")
             ->orderBy('c.name', 'ASC')
             ->setMaxResults(10)
             ->getQuery()
             ->getResult();
+    }
+
+    public function findBySlugs(array $slugs): array
+    {
+        $query = $this->createQueryBuilder('h')
+            ->where('h.slug IN (:slugs)')
+            ->setParameter('slugs', $slugs)
+            ->getQuery();
+
+        return $query->getResult();
     }
 //    /**
 //     * @return Hardware[] Returns an array of Hardware objects

@@ -24,11 +24,22 @@ class ComparatorController extends AbstractController
         }
 
         $hardwares = [];
-        if (!empty($slugs)) $hardwares = explode('-vs-', $slugs);
+        $hardwareEntities = [];
+
+        if (!empty($slugs)) {
+            $hardwares = explode('-vs-', $slugs);
+
+            $hardwareEntitiesFetch = $hardwareRepository->findBySlugs($hardwares);
+
+            foreach ($hardwareEntitiesFetch as $hardware) {
+                $hardwareEntities[] = $hardware->getName();
+            }
+        }
 
         return $this->render('comparator/index.html.twig', [
             'hardwares' => $hardwares,
             'hardwareCount' => $hardwareRepository->count([]),
+            'hardwareEntities' => $hardwareEntities,
         ]);
     }
 

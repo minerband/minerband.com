@@ -2,7 +2,14 @@
 
 {% trans_default_domain "compare" %}
 
-{% block title %}{{ 'seo.title'|trans({"%count%": hardwareCount}) }}{{ parent() }}{% endblock %}
+{% block title %}
+    {% if hardwareEntities|length > 0 %}
+        {{ hardwareEntities|join(' vs ') }}
+    {% else %}
+        {{ 'seo.title'|trans({"%count%": hardwareCount}) ~ parent() }}
+    {% endif %}
+{% endblock %}
+
 {% block description %}{{ 'seo.description'|trans }}{% endblock %}
 
 {% block meta %}
