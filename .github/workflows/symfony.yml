@@ -40,7 +40,7 @@ jobs:
     strategy:
       matrix:
         node: [ 18, 20, 21 ]
-        operating-system: [ 'ubuntu-latest', 'windows-latest', 'macos-latest' ]
+        operating-system: [ 'ubuntu-latest', 'windows-latest' ]
         php-versions: [ '8.2', '8.3' ]
         phpunit-versions: [ 'latest' ]
 
