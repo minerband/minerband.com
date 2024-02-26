@@ -6,6 +6,7 @@ doctrine:
         # either here or in the DATABASE_URL env var (see .env file)
         #server_version: '13'
     orm:
+        enable_lazy_ghost_objects: true
         dql:
             datetime_functions:
                 date: Oro\ORM\Query\AST\Functions\SimpleFunction
