@@ -15,3 +15,5 @@ api_platform:
     csv: [ 'text/csv' ]
     html: [ 'text/html' ]
     myformat: [ 'application/vnd.myformat' ]
+  graphql:
+    graphql_playground: false
