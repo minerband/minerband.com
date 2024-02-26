@@ -19,11 +19,14 @@ framework:
     storage_factory_id: session.storage.factory.native
 
   handle_all_throwables: true
-  
+
   #esi: true
   #fragments: true
   php_errors:
     log: true
+
+  annotations:
+    enabled: false
 
 when@test:
   framework:
