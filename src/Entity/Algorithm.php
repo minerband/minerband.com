@@ -2,9 +2,6 @@
 
 namespace App\Entity;
 
-use ApiPlatform\Metadata\ApiResource;
-use ApiPlatform\Metadata\Get;
-use ApiPlatform\Metadata\Link;
 use App\Repository\AlgorithmRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -12,14 +9,6 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: AlgorithmRepository::class)]
-#[ApiResource(
-    operations: [
-        new Get(
-            uriTemplate: '/algorithms/{slug}',
-            uriVariables: ['slug' => new Link(fromClass: Algorithm::class)],
-        ),
-    ],
-)]
 class Algorithm
 {
     #[ORM\Id]
