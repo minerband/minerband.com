@@ -17,3 +17,4 @@ api_platform:
     myformat: [ 'application/vnd.myformat' ]
   graphql:
     graphql_playground: false
+  keep_legacy_inflector: false
