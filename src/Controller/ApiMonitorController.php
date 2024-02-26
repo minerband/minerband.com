@@ -25,7 +25,7 @@ class ApiMonitorController extends AbstractController
     ): Response
     {
         try {
-            $entityManager->getConnection()->connect();
+            $entityManager->getConnection()->isConnected();
         } catch (\Exception $exception) {
             return new Response($exception->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
