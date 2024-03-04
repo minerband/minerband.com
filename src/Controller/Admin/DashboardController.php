@@ -6,6 +6,7 @@ use App\Entity\Algorithm;
 use App\Entity\Benchmark;
 use App\Entity\Chipset;
 use App\Entity\Hardware;
+use App\Entity\Log;
 use App\Entity\Page;
 use App\Entity\User;
 use App\Entity\Brand;
@@ -44,7 +45,8 @@ class DashboardController extends AbstractDashboardController
     {
         return [
             MenuItem::linkToDashboard('Dashboard', 'fa fa-dashboard'),
-            MenuItem::linkToCrud('Posts', 'fa fa-file-text', Page::class),
+            MenuItem::linkToCrud('Pages', 'fa fa-file-text', Page::class),
+            MenuItem::linkToCrud('Logs', 'fa fa-file-text', Log::class),
             MenuItem::subMenu('Utilisateurs', 'fa fa-user')->setSubItems([
                 MenuItem::linkToCrud('Tous les utilisateurs', 'fa fa-users', User::class),
                 MenuItem::linkToCrud('Ajouter un nouvel utilisateur', 'fa fa-plus', User::class)
