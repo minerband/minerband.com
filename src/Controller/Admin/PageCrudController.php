@@ -4,13 +4,16 @@ namespace App\Controller\Admin;
 
 use App\Entity\Page;
 use App\Service\Status;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\SlugField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use FOS\CKEditorBundle\Form\Type\CKEditorType;
 
 class PageCrudController extends AbstractCrudController
 {
@@ -23,8 +26,9 @@ class PageCrudController extends AbstractCrudController
     {
         return [
             TextField::new('title'),
-            TextareaField::new('content')
-                ->hideOnIndex(),
+            TextEditorField::new('content', 'Contenu')
+                ->hideOnIndex()
+                ->setFormType(CKEditorType::class),
             ChoiceField::new('status')
                 ->setPermission('ROLE_ADMIN')
                 ->setChoices([
@@ -45,5 +49,12 @@ class PageCrudController extends AbstractCrudController
                 ->hideOnIndex()
                 ->hideWhenCreating(),
         ];
+    }
+
+    public function configureCrud(Crud $crud): Crud
+    {
+        return $crud
+            ->addFormTheme('@FOSCKEditor/Form/ckeditor_widget.html.twig')
+            ->setDefaultSort(['createdAt' => 'DESC']);
     }
 }

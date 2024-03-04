@@ -34,7 +34,7 @@ class PostCrudController extends AbstractCrudController
 
         $fields = [
             TextField::new('title'),
-            TextEditorField::new('content')
+            TextEditorField::new('content', 'Contenu')
                 ->hideOnIndex()
                 ->setFormType(CKEditorType::class),
             AssociationField::new('categories')
