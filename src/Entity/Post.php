@@ -214,6 +214,10 @@ class Post
 
     public function setImageFile(File $imageFile = null): static
     {
+        if ($imageFile) {
+            $this->updatedAt = new \DateTimeImmutable();
+        }
+
         $this->imageFile = $imageFile;
 
         return $this;
@@ -226,6 +230,10 @@ class Post
 
     public function setImageName($imageName): static
     {
+        if ($imageName) {
+            $this->updatedAt = new \DateTimeImmutable();
+        }
+
         $this->imageName = $imageName;
 
         return $this;
