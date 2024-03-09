@@ -30,7 +30,7 @@ readonly class RequestSubscriber implements EventSubscriberInterface
             return;
         }
 
-        if (null !== $userAgent = $request->headers->get('User-Agent')) return;
+        if (null === $userAgent = $request->headers->get('User-Agent')) return;
 
         $log = new Log();
         $log->setMethod($request->getMethod());
