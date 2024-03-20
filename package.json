@@ -10,6 +10,7 @@
         "@symfony/ux-typed": "file:vendor/symfony/ux-typed/assets",
         "@symfony/ux-vue": "file:vendor/symfony/ux-vue/assets",
         "@symfony/webpack-encore": "^4.4.0",
+        "@tailwindcss/typography": "^0.5.10",
         "@vue/compiler-sfc": "^3.3.4",
         "autoprefixer": "^10.4.15",
         "core-js": "^3.32.2",
