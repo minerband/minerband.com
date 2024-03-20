@@ -94,12 +94,12 @@
                                      alt="L'image de l'article"
                                      class="w-full rounded-xl aspect-[16/7] object-cover">
                             </figure>
-                            <div
+                            <article
                                     {{ stimulus_target('blog--summary', 'content') }}
-                                    class="md:text-justify text-left text-xl"
+                                    class="prose lg:prose-xl w-full mx-auto"
                             >
                                 {{ post.content|raw }}
-                            </div>
+                            </article>
                         </div>
                     </div>
                 </div>
