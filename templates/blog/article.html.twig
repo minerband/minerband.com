@@ -88,7 +88,7 @@
                             </div>
                         </div>
 
-                        <div class="col-span-2 w-full mx-auto space-y-4 article">
+                        <div class="col-span-2 w-full mx-auto space-y-4 prose-invert lg:prose-xl">
                             <figure>
                                 <img src="{{ vich_uploader_asset(post, 'imageFile') }}"
                                      alt="L'image de l'article"
@@ -96,7 +96,7 @@
                             </figure>
                             <article
                                     {{ stimulus_target('blog--summary', 'content') }}
-                                    class="prose lg:prose-xl w-full mx-auto"
+                                    class="article w-full mx-auto"
                             >
                                 {{ post.content|raw }}
                             </article>
